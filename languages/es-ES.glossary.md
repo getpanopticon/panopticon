@@ -277,3 +277,13 @@ Forbidden IP Ranges | Rangos de IP prohibidos |
 Secret Word | palabra secreta | Akeeba Backup
 Colour | Color | 
 Teal | Verde azulado | Colour
+
+## Files and Uploads
+
+English Term | Spanish Translation | Notes
+-------------|---------------------|-------
+package file | archivo de paquete |
+upload (verb) | subir |
+download URL | URL de descarga |
+host / hosting provider | proveedor de alojamiento |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

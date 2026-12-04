@@ -310,3 +310,13 @@ Teal | Blågrön | Colour
 ## Core file integrity status pass
 Core Integrity | Kärnintegritet | Short column heading
 most recent check attempt | senaste kontrollförsöket | 
+
+## Files and Uploads
+
+English Term | Swedish Translation | Notes
+-------------|---------------------|-------
+package file | paketfil |
+upload (verb) | ladda upp |
+download URL | nedladdnings-URL |
+host / hosting provider | webbhotellsleverantör |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

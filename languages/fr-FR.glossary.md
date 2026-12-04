@@ -305,3 +305,13 @@ Secret Word | mot secret | Akeeba Backup
 Debug logging | journalisation de débogage | 
 Teal | Sarcelle | Colour
 Authentication | Authentification | Never “authentication”
+
+## Files and Uploads
+
+English Term | French Translation | Notes
+-------------|---------------------|-------
+package file | fichier de paquet |
+upload (verb) | téléverser |
+download URL | URL de téléchargement |
+host / hosting provider | hébergeur |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

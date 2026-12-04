@@ -9,7 +9,25 @@
    the old one and update `msgstr` if the meaning changed. For a removed key, delete the entry. Then run
    `phing language`, which compiles every `.po` into its `LANG.ini`.
 
-Per-language glossaries are `languages/LANG.glossary.md`.
+## One glossary per language, in `languages/`
+
+The only glossaries are `languages/LANG.glossary.md`. This overrides the `machine-translation` skill, which says to
+keep them under `build/glossaries`: never create that folder in this repository. Keep one rendering per English term;
+when it changes, edit the existing row and the strings which still use the old rendering.
+
+**Why:** the operator wants a single glossary. Two sets existed and disagreed with each other.
+
+**How to apply:** consult and extend `languages/LANG.glossary.md` on every translation change.
+
+## Translators may send an edited `.ini`
+
+A translator's pull request may change `languages/LANG.ini`, often starting from an older release. Don't keep the INI
+as submitted. Compare it three ways, with the file at that release's tag as the base, port the translator's own changes
+into `LANG.po`, and compile the INI again. The translation source is the `.po`, but an edited INI is fine to receive.
+
+**Why:** PR #1121 edited a 2.5.0 `tr-TR.ini`; merged as-is, it silently dropped the 26 strings added since.
+
+**How to apply:** run the language tests on the result, and tell the translator what was not taken and why.
 
 **Why:** the `.ini` translations are build output; a hand edit is overwritten by the next `phing language`. Updating
 only `msgstr` and never the `msgid` let 8–28 keys per language drift from en-GB, and about 1,300 duplicate entries

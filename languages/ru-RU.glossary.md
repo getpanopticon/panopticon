@@ -319,3 +319,12 @@ Extraction | Распаковка | Script/endpoint
 Core Integrity (column) | Целостность ядра | 
 Core file integrity status | Состояние целостности основных файлов | 
 N modified core files (generic) | Изменённых основных файлов: %d | Count-after-colon avoids declension
+
+## Files and Uploads
+
+English Term | Russian Translation | Notes
+-------------|---------------------|-------
+package file | файл пакета |
+upload (verb) | загрузить |
+download URL | URL для скачивания |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

@@ -322,3 +322,12 @@ Cyan | Κυανό | Colour
 ## Core file integrity status pass
 Core Integrity | Ακεραιότητα πυρήνα | Short column heading
 most recent check attempt | πιο πρόσφατη προσπάθεια ελέγχου | 
+
+## Files and Uploads
+
+English Term | Greek Translation | Notes
+-------------|---------------------|-------
+package file | αρχείο πακέτου |
+upload (verb) | μεταφόρτωση |
+download URL | URL λήψης |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

@@ -293,3 +293,13 @@ Secret Word | Secret Word | Akeeba Backup term, not translated
 ## Core file integrity status pass
 Core Integrity | Kernintegriteit | Short column heading
 most recent check attempt | meest recente controlepoging | 
+
+## Files and Uploads
+
+English Term | Dutch Translation | Notes
+-------------|---------------------|-------
+package file | pakketbestand |
+upload (verb) | uploaden |
+download URL | download-URL |
+host / hosting provider | hostingprovider |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

@@ -287,3 +287,13 @@ Forbidden IP Ranges | Verbotene IP-Bereiche |
 Colour | Farbe | 
 Toolbar | Werkzeugleiste | 
 Secret Word | Secret Word | Akeeba Backup term, not translated
+
+## Files and Uploads
+
+English Term | German Translation | Notes
+-------------|---------------------|-------
+package file | Paketdatei |
+upload (verb) | hochladen |
+download URL | Download-URL |
+host / hosting provider | Hoster |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

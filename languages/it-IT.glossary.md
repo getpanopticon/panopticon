@@ -311,3 +311,13 @@ Colour | Colore |
 Secret Word | Secret Word | Akeeba Backup term, not translated
 Teal | Verde acqua | Colour
 Stuck-task threshold | soglia delle attività bloccate | 
+
+## Files and Uploads
+
+English Term | Italian Translation | Notes
+-------------|---------------------|-------
+package file | file pacchetto |
+upload (verb) | caricare |
+download URL | URL di download |
+host / hosting provider | provider di hosting |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

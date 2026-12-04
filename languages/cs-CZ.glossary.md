@@ -280,3 +280,13 @@ Debug logging | protokolování úrovně Ladění |
 Colour | Barva | 
 Core Integrity (column) | Integrita jádra | 
 Core file integrity status | Stav integrity základních souborů | 
+
+## Files and Uploads
+
+English Term | Czech Translation | Notes
+-------------|---------------------|-------
+package file | soubor balíčku |
+upload (verb) | nahrát |
+download URL | URL ke stažení |
+host / hosting provider | poskytovatel hostingu |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

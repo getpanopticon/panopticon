@@ -63,12 +63,12 @@ Site Name | Site Adı |
 CMS | CMS | Not translated
 CMS Version | CMS Sürümü |
 PHP Version | PHP Sürümü |
-Extension | Uzantı | Singular (Joomla)
-Extensions | Uzantılar | Plural (Joomla)
-Extension Name | Uzantı Adı |
-Extension Author | Uzantı Yazarı |
-Extension Updates | Uzantı Güncellemeleri |
-Author URL | Yazar URL'si |
+Extension | Eklenti | Singular (Joomla); same word as the WordPress "plugin"
+Extensions | Eklentiler | Plural (Joomla)
+Extension Name | Eklenti Adı |
+Extension Author | Eklenti Yazarı |
+Extension Updates | Eklenti Güncellemeleri |
+Author URL | Yazar Bağlantısı |
 Out of Date | Güncel Değil | Extension update status: has available updates
 Up to Date | Güncel | Extension update status: no updates needed
 Update Status | Güncelleme Durumu |
@@ -77,10 +77,10 @@ Plugins | Eklentiler | WordPress plugins
 Theme | Tema | WordPress theme
 Component | Bileşen | Joomla component
 Install | Yükle |
-Install Extension | Uzantı Yükle |
-Remote Extension Installation | Uzaktan Uzantı Yüklemesi |
-Extension Package File | Uzantı Paketi Dosyası |
-Extension Download URL | Uzantı İndirme URL'si |
+Install Extension | Eklenti Yükle |
+Remote Extension Installation | Uzaktan Eklenti Kurulumu |
+Extension Package File | Eklenti Paketi Dosyası |
+Extension Download URL | Eklenti İndirme Bağlantısı |
 Selected Sites | Seçilen Siteler |
 Danger Zone | Tehlike Bölgesi |
 
@@ -111,13 +111,13 @@ User | Kullanıcı |
 Users | Kullanıcılar |
 Superuser | Süper Kullanıcı |
 Username | Kullanıcı adı |
-Password | Şifre |
+Password | Şifre | Everywhere; do not use "Parola"
 Login | Giriş |
 Log out | Çıkış Yap |
 Token | Belirteç | Authentication token
 API Token | API Belirteci |
 API Tokens | API Belirteçleri |
-API Token Limit | API Belirteci Limiti |
+API Token Limit | API Belirteci Sınırı |
 Token Value | Belirteç Değeri |
 Create Token | Belirteç Oluştur |
 Show Token | Belirteci Göster |
@@ -133,7 +133,7 @@ Register New Account | Yeni Hesap Kaydet |
 Activation Token | Etkinleştirme Belirteci |
 Activate Account | Hesabı Etkinleştir |
 Activation period | Etkinleştirme süresi |
-Maximum activation attempts | Maksimum etkinleştirme denemesi |
+Maximum activation attempts | En fazla etkinleştirme denemesi |
 Admin approval | Yönetici onayı |
 Self-approval | Kendi kendine onay |
 Allowed email domains | İzin verilen e-posta etki alanları |
@@ -156,14 +156,14 @@ Hours | Saat |
 Day of the Month | Ayın Günü |
 Month | Ay |
 Day of the Week | Haftanın Günü |
-Run Check | Kontrolü Çalıştır |
+Run Check | Denetleyin | Button label
 
 ## Security / Integrity
-Core File Integrity | Çekirdek Dosya Bütünlüğü |
-Core File Integrity Check | Çekirdek Dosya Bütünlük Kontrolü |
+Core File Integrity | Temel Dosya Bütünlüğü |
+Core File Integrity Check | Temel Dosya Bütünlük Denetimi |
 Modified Files | Değiştirilmiş Dosyalar |
 File Path | Dosya Yolu |
-All core files are intact | Tüm çekirdek dosyalar bütün |
+All core files are intact | Tüm temel dosyalar sağlamdır |
 PHP File Change Scanner | PHP Dosya Değişiklik Tarayıcısı |
 SSL/TLS Certificate | SSL/TLS Sertifikası |
 SSL/TLS Certificate Expiring | SSL/TLS Sertifikası Sona Eriyor |
@@ -209,15 +209,15 @@ Registration: Admin Notification | Kayıt: Yönetici Bildirimi |
 Registration: Activation Required | Kayıt: Etkinleştirme Gerekli |
 Registration: Account Approved | Kayıt: Hesap Onaylandı |
 Registration: Account Expired | Kayıt: Hesap Süresi Doldu |
-Core File Integrity: Modified Files Found | Çekirdek Dosya Bütünlüğü: Değiştirilmiş Dosyalar Bulundu |
+Core File Integrity: Modified Files Found | Temel Dosya Bütünlüğü: Değiştirilmiş Dosyalar Bulundu |
 PHP File Change Scanner: Task Failure | PHP Dosya Değişiklik Tarayıcısı: Görev Başarısızlığı |
-Remote Extension Installation: Summary | Uzaktan Uzantı Yüklemesi: Özet |
+Remote Extension Installation: Summary | Uzaktan Eklenti Kurulumu: Özet |
 Password Reset | Şifre Sıfırlama |
 Scheduled Update Summary | Zamanlanmış Güncelleme Özeti |
 
 ## Reports
-Core file integrity check ran | Çekirdek dosya bütünlük kontrolü çalıştı |
-Core file integrity check failed | Çekirdek dosya bütünlük kontrolü başarısız oldu |
+Core file integrity check ran | Temel dosya bütünlük denetimi çalıştı |
+Core file integrity check failed | Temel dosya bütünlük denetimi başarısız oldu |
 
 ## Common Error Messages
 Access Forbidden | Erişim Yasak |
@@ -247,7 +247,7 @@ Last check | Son kontrol |
 ## Non-translated Terms (keep in English)
 Akeeba Panopticon | — | Product name
 Akeeba Backup | — | Product name
-Akeeba Backup Professional | — | Product name
+Akeeba Backup Pro | — | Product name; "Professional" is written "Pro"
 Akeeba Backup Core | — | Product name
 Joomla | — | CMS name
 WordPress | — | CMS name
@@ -281,7 +281,7 @@ English Term | Turkish Translation | Notes
 host name | host adı | Network term
 uptime monitoring | çalışma süresi izlemesi | System monitoring
 uptime | çalışma süresi |
-extraction script | ayıklama betiği | Joomla update context
+extraction script | dosya ayıklama betiği | Joomla update context; "dosya ayıklama komut dosyası" also used
 relink | yeniden bağla | Akeeba Backup reconnect
 self-signed (certificate) | öz imzalı (sertifika) |
 nameservers | ad sunucuları |
@@ -295,7 +295,7 @@ extranet | extranet | Keep in English
 Certification Authority | Sertifika Otoritesi |
 revoked (certificate) | iptal edilmiş (sertifika) |
 dirty output | kirli çıktı | Not translated; described in context
-password-protect | parola ile koru |
+password-protect | şifre ile koru |
 administrator directory | yönetici dizini |
 web application firewall | web uygulaması güvenlik duvarı |
 exception (firewall) | istisna |
@@ -313,7 +313,7 @@ Human translator revisions to tr-TR.po. These supersede earlier machine-translat
 
 English Term | Turkish Translation | Notes
 -------------|---------------------|-------
-third party | üçüncü parti | Superseding "üçüncü taraf" (older term still present in untouched strings; prefer "parti" going forward)
+third party | üçüncü parti |
 Professional (product edition) | Pro | Product edition names abbreviated, e.g. "Akeeba Backup Professional" → "Akeeba Backup Pro", "Admin Tools Professional" → "Admin Tools Pro"
 Maximum (UI label/adjective) | En Çok / En Fazla | Superseding the loanword "Maksimum", e.g. "Maximum Backup Age" → "En Çok Yedekleme Ömrü", "Maximum tokens per user" → "Kullanıcı başına en fazla belirteç sayısı"
 Limit (as in token/quota limit) | Sınır | Preferred over "Limit" as a loanword, e.g. "API Token Limit" → "API Belirteci Sınırı"
@@ -333,53 +333,58 @@ endpoint URL | uç nokta bağlantısı | Consistent with existing "API endpoint 
 kill-switch | acil kapatma anahtarı | Figurative "absolute kill-switch" for a hard override control
 mirror (self-hosted download mirror) | ayna sunucu | "If you host your own mirror" → "Kendi ayna sunucunuzu barındırıyorsanız"
 Connector (Panopticon connector extension) | Connector | Kept in English/capitalized as the product component name, per existing usage at PANOPTICON_SITES_LBL_INSTRUCTIONS_DOWNLOAD_HERE
-Core File Integrity (base URL context) | Çekirdek Dosya Bütünlüğü | Reused verbatim from the existing Security/Integrity glossary entry
 
 ## Connection Doctor, Forbidden IP Ranges, Extensions, Appearance
 Update Doctor | Güncelleme Doktoru | 
 Connection Doctor | Bağlantı Doktoru | 
 Forbidden IP Ranges | Yasaklı IP Aralıkları | 
 Sticky header and toolbar | sabit başlık ve araç çubuğu | 
-Secret Word | Gizli Sözcük | Akeeba Backup
 Checksum | sağlama toplamı | 
-Reverse proxy | ters vekil sunucu | 
+Reverse proxy | ters proxy |
 Debug logging | hata ayıklama günlüğü | 
 Stuck-task threshold | takılı görev eşiği | 
 Colour | Renk | 
 
 ## Core file integrity status pass
-Core Integrity | Çekirdek Bütünlüğü | Short column heading
+Core Integrity | Temel Bütünlük | Short column heading
 most recent check attempt | son denetim girişimi | 
 
-## Human revisions (PR #1121)
-Revisions by the Turkish translator. These supersede earlier entries, including the "Extension" rows under "CMS / Sites" and the "Core File Integrity" rows. Older renderings are still present in strings the translator did not touch.
+## Translator Revisions (PR #1121)
 
 English Term | Turkish Translation | Notes
 -------------|---------------------|-------
-Extension / Extensions | Eklenti / Eklentiler | Supersedes "Uzantı"; same word as WordPress "plugin"
-Extension Name | Eklenti Adı |
-Extension Author | Eklenti Yazarı |
-Core (files, integrity, updates) | Temel | Supersedes "Çekirdek", e.g. "Temel dosyalar"
-Core File Integrity | Temel Dosya Bütünlüğü |
-Core Integrity | Temel Bütünlük | Short column heading
-check (verify) | denetlemek / denetim | Preferred over "kontrol etmek" / "kontrol"
-Run Check | Denetleyin |
-benchmark | değerlendirme | Supersedes "karşılaştırma"
-extraction (script, endpoint) | dosya ayıklama | e.g. "dosya ayıklama betiği", "dosya ayıklama komut dosyası"
-sleep / maintenance mode | kip | e.g. "uyku kipi"; "mod" still occurs
-Dashboard | Kontrol Paneli | Supersedes "Yönetim Paneli" for the main layout
+core (files, integrity, updates) | temel | e.g. "temel dosyalar", "temel güncellemeler"
+benchmark | değerlendirme |
+extraction (of update files) | dosya ayıklama |
+Dashboard | Kontrol Paneli | A site's administrator backend stays "yönetim paneli"
 Table (layout) | Tablo | Not "Sekme", which means "tab"
-Password (user field) | Şifre | The login page still uses "Parola"
-Author URL | Yazar Bağlantısı |
 Installed Version | Yüklenmiş Sürüm |
-reschedule (update) | yeniden planlamak | Supersedes "yeniden zamanlamak"
+reschedule (update) | yeniden planlamak |
 resume (tasks) | devam ettirmek / yeniden başlatmak |
 toolbar actions | araç çubuğu işlevleri |
-reverse proxy | ters proxy | Supersedes "ters vekil sunucu"
 Self-service (password reset) | Kendi Kendine | "Self servis kullanıcılar" for self-service users
 badge (group) | amblem |
-Forbidden IP Ranges | Engellenen IP Aralıkları | Field label
+Forbidden IP Ranges | Engellenen IP Aralıkları |
 Indigo | İndigo | Colour name
 Teal | Turkuaz | Colour name
 Expires (column heading) | Süre Sonu |
 Buttons and field labels | Title Case, polite imperative (-in / -yin) | e.g. "IP Aralığı Ekleyin", "Güncellemeyi Tamamlayın"
+
+## Open Choices
+Both forms are in use; keep the one a string already has until the translator decides.
+
+English Term | Turkish Translation | Notes
+-------------|---------------------|-------
+check (verify) | denetlemek / kontrol etmek |
+sleep mode | uyku modu / uyku kipi |
+Secret Word | Gizli Sözcük / Gizli Kelime | Akeeba Backup
+
+## Files and Uploads
+
+English Term | Turkish Translation | Notes
+-------------|---------------------|-------
+package file | paket dosyası |
+upload (verb) | yüklemek |
+download URL | indirme bağlantısı |
+host / hosting provider | barındırma sağlayıcısı |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |

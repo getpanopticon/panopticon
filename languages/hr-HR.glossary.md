@@ -324,3 +324,13 @@ Secret Word | Tajna riječ | Akeeba Backup
 Debug logging | zapisivanje za otklanjanje pogrešaka | 
 Core Integrity (column) | Integritet jezgre | 
 Core file integrity status | Status integriteta datoteka jezgre | 
+
+## Files and Uploads
+
+English Term | Croatian Translation | Notes
+-------------|---------------------|-------
+package file | paketna datoteka |
+upload (verb) | prenijeti |
+download URL | URL za preuzimanje |
+host / hosting provider | davatelj usluge hostinga |
+PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
