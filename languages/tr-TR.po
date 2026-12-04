@@ -13,11 +13,11 @@ msgstr ""
 
 msgctxt "LANGUAGE_NAME_IN_ENGLISH"
 msgid "English – United Kingdom"
-msgstr "Türkçe - Türkiye"
+msgstr "Türkçe – Türkiye"
 
 msgctxt "LANGUAGE_NAME_TRANSLATED"
 msgid "English – United Kingdom"
-msgstr "Türkçe - Türkiye"
+msgstr "Türkçe – Türkiye"
 
 msgctxt "AWF_100"
 msgid "100"
@@ -561,7 +561,7 @@ msgstr "Araç Çubuğu"
 #, phpformat
 msgctxt "PANOPTICON_APP_LBL_TOGGLE_TOOLBAR"
 msgid "Toggle toolbar actions"
-msgstr "Araç çubuğu eylemlerini aç/kapat"
+msgstr "Araç Çubuğu İşlevlerini Aç/Kapat"
 
 msgctxt "PANOPTICON_APP_LBL_MESSAGES"
 msgid "Messages"
@@ -906,9 +906,7 @@ msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_ERR_FINALISE_FAILED"
 msgid ""
 "Finalising the update has failed. You may want to go to System, Maintenance, "
 "Database and check if Joomla itself appears as up-to-date."
-msgstr ""
-"Güncellemenin sonlandırılması başarısız oldu. Sistem, Bakım, Veri Tabanı'na "
-"gidip Joomla'nın güncel görünüp görünmediğini kontrol etmek isteyebilirsiniz."
+msgstr "Güncellemenin sonlandırılması başarısız oldu. Sistem, Bakım, Veri Tabanı'na gidip Joomla'nın güncel görünüp görünmediğini denetlemek isteyebilirsiniz."
 
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_ERR_NOT_J40"
 msgid ""
@@ -1077,11 +1075,11 @@ msgstr ""
 
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_ENABLE_EXTRACT"
 msgid "Enabling Joomla Update's extraction script for site %d (%s)"
-msgstr "%d (%s) sitesi için Joomla Güncellemenin ayıklama betiği etkinleştiriliyor"
+msgstr "%d (%s) sitesi için Joomla Güncellemenin dosya ayıklama betiği etkinleştiriliyor"
 
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_EXTRACT_START"
 msgid "Starting the update package extraction for site %d (%s)"
-msgstr "%d (%s) sitesi için güncelleme paketi ayıklama işlemi başlatılıyor"
+msgstr "%d (%s) sitesi için güncelleme paketi dosya ayıklama işlemi başlatılıyor"
 
 msgctxt "PANOPTICON_TASK_JOOMLAUPDATE_LOG_EXTRACT_CONTINUE"
 msgid "Continuing the update package extraction for site %d (%s)"
@@ -1196,7 +1194,7 @@ msgstr "Kurulum"
 
 msgctxt "PANOPTICON_SETUP_SUBTITLE_PRECHECK"
 msgid "Check Requirements"
-msgstr "Gereksinimleri Kontrol Edin"
+msgstr "Gereksinimleri Denetleyin"
 
 msgctxt "PANOPTICON_SETUP_SUBTITLE_DATABASE"
 msgid "Database Configuration"
@@ -2376,7 +2374,7 @@ msgid ""
 "don't feed your <em title=\"These are the gremlins before they become gremlins. "
 "Are we showing our age with this outdated popular culture reference?\">mogwai</"
 "em> after midnight. Pretty straightforward, right?"
-msgstr "CRON işinizi ayarladıktan birkaç saniye ile bir dakika sonra bu sayfa bir performans testine dönüşecektir. Bu tarayıcı sekmesini kapatmayın, başka bir tarayıcı sekmesine / penceresine veya uygulamaya geçmeyin, cihazınızı kapatmayın ya da uyku moduna girmesine izin vermeyin, gece yarısından sonra <em title=\"Bunlar, gremlin olmadan önceki gremlinlerdir. Eskimiş bir popüler kültür göndermesi yaparak yaşımızı mı belli ediyoruz?\">mogwai</em>'nizi beslemeyin. Oldukça basit, değil mi?"
+msgstr "CRON işlevini ayarladıktan birkaç saniye ile bir dakika sonra bu sayfa bir performans testi sayfasına dönüşecektir. Bu tarayıcı sekmesini kapatmayın, başka bir tarayıcı sekmesine/penceresine veya uygulamaya geçmeyin, cihazınızı kapatmayın ya da uyku kipine almayın, gece yarısından sonra <em title=\"Bunlar, gremlin olmadan önceki gremlinlerdir. Eskimiş bir popüler kültür göndermesi yaparak yaşımızı mı belli ediyoruz?\">mogwai</em>'nizi beslemeyin. Oldukça basit, değil mi?"
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_WHAT_NEXT_YOU_CAN_COME_BACK_LATER"
 msgid ""
@@ -2402,7 +2400,7 @@ msgstr "CRON yapılandırmasını atlayın (önerilmez)."
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_IN_PROGRESS"
 msgid "Benchmark in progress"
-msgstr "Karşılaştırma işlemi devam ediyor"
+msgstr "Değerlendirme işlemi devam ediyor"
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_WHAT_IS_THIS"
 msgid "Panopticon is measuring how long a CRON task can run"
@@ -2412,29 +2410,25 @@ msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_DO_NOT_CLOSE"
 msgid ""
 "Please do not switch tabs, or windows, and make sure that your device does not "
 "turn off or go to sleep. The benchmark takes up to 3 minutes."
-msgstr ""
-"Lütfen sekmeleri veya pencereleri değiştirmeyin ve cihazınızın kapanmadığından "
-"veya uyku moduna geçmediğinden emin olun. Karşılaştırma 3 dakika kadar sürer."
+msgstr "Lütfen sekmeleri veya pencereleri değiştirmeyin ve cihazınızın kapanmadığından veya uyku moduna geçmediğinden emin olun. Değerlendirme 3 dakika kadar sürer."
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_PROGRESS_HINT"
 msgid "Benchmark progress, in seconds"
-msgstr "Karşılaştırma ilerlemesi, saniyeler içinde"
+msgstr "Değerlendirme ilerlemesi, saniyeler içinde"
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_UPDATES_EVERY"
 msgid ""
 "The progress bar updates every 5 seconds. The benchmark may finish before the "
 "progress bar fills up."
-msgstr ""
-"İlerleme çubuğu her 5 saniyede bir güncellenir. Karşılaştırma, ilerleme çubuğu "
-"dolmadan bitebilir."
+msgstr "İlerleme çubuğu her 5 saniyede bir güncellenir. Değerlendirme, ilerleme çubuğu dolmadan bitebilir."
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_FAILED_HEAD"
 msgid "Benchmark failed"
-msgstr "Karşılaştırma Başarısız"
+msgstr "Değerlendirme Başarısız"
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_FAILED_SUBHEAD"
 msgid "There was an error which prevented the benchmark from completing."
-msgstr "Karşılaştırmanın tamamlanmasını engelleyen bir hata oluştu."
+msgstr "Değerlendirmenin tamamlanmasını engelleyen bir hata oluştu."
 
 msgctxt "PANOPTICON_SETUP_LBL_CRON_BENCHMARK_FAILED_BTN_RETRY"
 msgid "Retry"
@@ -2446,18 +2440,14 @@ msgstr "Bu adımı atlayın (önerilmez)"
 
 msgctxt "PANOPTICON_SETUP_CRON_ERR_NO_MAXEXEC_TASK"
 msgid "The CRON benchmark task has not been installed. Please reload this page."
-msgstr "CRON karşılaştırma görevi yüklenmedi. Lütfen bu sayfayı yeniden yükleyin."
+msgstr "CRON değerlendirme görevi yüklenmedi. Lütfen bu sayfayı yeniden yükleyin."
 
 msgctxt "PANOPTICON_SETUP_CRON_ERR_XHR_ABORT"
 msgid ""
 "The AJAX request was aborted by your browser. Please check your Internet "
 "connection. Make sure you do not switch tabs / windows, or let your device go to "
 "sleep while the benchmark is in progress."
-msgstr ""
-"AJAX isteği tarayıcınız tarafından iptal edildi. Lütfen internet bağlantınızı "
-"kontrol edin. Karşılaştırma devam ederken sekmeleri/pencereleri "
-"değiştirmediğinizden veya cihazınızın uyku moduna geçmesine izin vermediğinizden "
-"emin olun."
+msgstr "AJAX isteği tarayıcınız tarafından iptal edildi. Lütfen internet bağlantınızı kontrol edin. Değerlendirme devam ederken sekmeleri/pencereleri değiştirmediğinizden veya cihazınızın uyku moduna geçmesine izin vermediğinizden emin olun."
 
 msgctxt "PANOPTICON_SETUP_CRON_ERR_XHR_TIMEOUT"
 msgid ""
@@ -2465,12 +2455,7 @@ msgid ""
 "you do not switch tabs / windows, or let your device go to sleep while the "
 "benchmark is in progress. If the problem persists, check that your server is "
 "working correctly and is not blocking the requests from your browser."
-msgstr ""
-"AJAX isteği zaman aşımına uğradı. Lütfen internet bağlantınızı kontrol edin. "
-"Karşılaştırma devam ederken sekmeleri/pencereleri değiştirmediğinizden veya "
-"cihazınızın uyku moduna geçmesine izin vermediğinizden emin olun. Sorun devam "
-"ederse sunucunuzun düzgün çalıştığını ve tarayıcınızdan gelen istekleri "
-"engellemediğini kontrol edin."
+msgstr "AJAX isteği zaman aşımına uğradı. Lütfen internet bağlantınızı kontrol edin. Değerlendirme devam ederken sekmeleri/pencereleri değiştirmediğinizden veya cihazınızın uyku moduna geçmesine izin vermediğinizden emin olun. Sorun devam ederse sunucunuzun düzgün çalıştığını ve tarayıcınızdan gelen istekleri engellemediğini kontrol edin."
 
 msgctxt "PANOPTICON_SETUP_CRON_ERR_AJAX_HEAD"
 msgid "<strong>AJAX Loading Error</strong>"
@@ -2672,7 +2657,7 @@ msgstr "Siteleri Yönet"
 
 msgctxt "PANOPTICON_MAIN_SITES_LBL_MY_SITES_MANAGE_DASH"
 msgid "Dashboard"
-msgstr "Yönetim Paneli"
+msgstr "Kontrol Paneli"
 
 msgctxt "PANOPTICON_MAIN_SITES_LBL_MY_SITES_MANAGE_TAB"
 msgid "Table"
@@ -3142,7 +3127,7 @@ msgstr "SSL/TLS (HTTPS) sertifikasının süresi yakında doluyor"
 
 msgctxt "PANOPTICON_MAIN_SITES_LBL_BACKUP_HEAD"
 msgid "Latest Backup status, powered by Akeeba Backup Professional"
-msgstr "Akeeba Backup Professional tarafından desteklenen en son yedekleme durumu"
+msgstr "Akeeba Backup Pro Tarafından Desteklenen En Son Yedekleme Durumu"
 
 msgctxt "PANOPTICON_MAIN_SITES_LBL_BACKUP_HEAD_SHORT"
 msgid "Backup Status"
@@ -3191,42 +3176,42 @@ msgstr "Son yedekleme uzun zaman önce alındı"
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_HEAD"
 msgid "Core file integrity status"
-msgstr "Çekirdek dosya bütünlüğü durumu"
+msgstr "Temel Dosyaların Bütünlük Durumu"
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_HEAD_SHORT"
 msgid "Core Integrity"
-msgstr "Çekirdek Bütünlüğü"
+msgstr "Temel Bütünlük"
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_NEVER_RUN"
 msgid "The core files have not been checked yet."
-msgstr "Çekirdek dosyalar henüz denetlenmedi."
+msgstr "Temel dosyalar henüz denetlenmemiş."
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_OK"
 msgid "No modified core files were found."
-msgstr "Değiştirilmiş çekirdek dosya bulunamadı."
+msgstr "Değiştirilmiş temel dosya bulunamadı."
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_PROBLEMS_N"
 msgid "%d core files have been modified."
-msgstr "%d çekirdek dosya değiştirilmiş."
+msgstr "%d temel dosya değiştirilmiş."
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_PROBLEMS_N_1"
 msgid "One core file has been modified."
-msgstr "Bir çekirdek dosya değiştirilmiş."
+msgstr "Bir temel dosya değiştirilmiş."
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_LATEST_FAILED"
 msgid "The most recent check attempt failed, so this information may be out of date."
-msgstr "Son denetim girişimi başarısız oldu, bu nedenle bu bilgiler güncel olmayabilir."
+msgstr "En son kontrol denemesi başarısız oldu; bu nedenle bu bilgiler güncel olmayabilir."
 
 #, phpformat
 msgctxt "PANOPTICON_MAIN_SITES_LBL_INTEGRITY_FAILED"
 msgid "The last core file integrity check failed."
-msgstr "Son çekirdek dosya bütünlüğü denetimi başarısız oldu."
+msgstr "Son temel dosya bütünlük denetimi başarısız oldu."
 
 msgctxt "PANOPTICON_MAIN_SITES_LBL_UPTIME_UP"
 msgid "The site is up and running."
@@ -3266,12 +3251,12 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_SITES_ERR_CONNECTION_DOCTOR_FORBIDDEN"
 msgid "You are not allowed to use the Connection Doctor on this installation. Please contact the administrator of this Panopticon installation for help connecting your site."
-msgstr "Bu kurulumda Bağlantı Doktoru'nu kullanma izniniz yok. Sitenizi bağlama konusunda yardım almak için lütfen bu Panopticon kurulumunun yöneticisiyle iletişime geçin."
+msgstr "Bu kurulumda Bağlantı Doktoru'nu kullanamazsınız. Sitenizi bağlamak için yardım almak üzere lütfen bu Panopticon kurulumunun yöneticisiyle iletişime geçin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_ERR_URL_FORBIDDEN_IP"
 msgid "The site URL is not allowed on this installation. Please check the URL. If you believe this is a mistake, contact the administrator of this Panopticon installation."
-msgstr "Bu kurulumda site URL'sine izin verilmiyor. Lütfen URL'yi kontrol edin. Bunun bir hata olduğunu düşünüyorsanız bu Panopticon kurulumunun yöneticisiyle iletişime geçin."
+msgstr "Bu kurulumda belirtilen site bağlantısı geçerli değildir. Lütfen bağlantıyı kontrol edin. Bunun bir hata olduğunu düşünüyorsanız, bu Panopticon kurulumunun yöneticisiyle iletişime geçin."
 
 msgctxt "PANOPTICON_SITES_ERR_NO_TOKEN"
 msgid "You must fill in the API Token."
@@ -3284,12 +3269,12 @@ msgstr "Uzak siteye bağlanılamadı."
 #, phpformat
 msgctxt "PANOPTICON_SITES_ERR_HTTP_ERROR"
 msgid "The site responded with an error (HTTP %d)."
-msgstr "Site bir hatayla yanıt verdi (HTTP %d)."
+msgstr "Site bir hata mesajı verdi (HTTP %d)."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_REFRESH_AND_RETRY"
 msgid "Go back to the site\'s page, make sure the site is reachable, refresh the site information, then try again."
-msgstr "Sitenin sayfasına geri dönün, sitenin erişilebilir olduğundan emin olun, site bilgilerini yenileyin ve yeniden deneyin."
+msgstr "Sitenin sayfasına geri dönün, siteye erişilebildiğinden emin olun, site bilgilerini yenileyin ve ardından tekrar deneyin."
 
 msgctxt "PANOPTICON_SITES_TABLE_COMMENT"
 msgid "Table of sites known to Panopticon"
@@ -3624,7 +3609,7 @@ msgstr "Joomla! Güncelleme Doktoru"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_RUN"
 msgid "Run Update Doctor"
-msgstr "Güncelleme Doktoru'nu Çalıştır"
+msgstr "Güncelleme Doktorunu Çalıştırın"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_ERR_UPDATE_DOCTOR_JOOMLA_ONLY"
@@ -3634,22 +3619,22 @@ msgstr "Joomla! Güncelleme Doktoru yalnızca Joomla! siteleri için kullanılab
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_SELF_ERROR"
 msgid "The Update Doctor could not complete its checks because of an unexpected error."
-msgstr "Güncelleme Doktoru, beklenmeyen bir hata nedeniyle kontrollerini tamamlayamadı."
+msgstr "Beklenmedik bir hata nedeniyle Güncelleme Doktoru, kontrollerini tamamlayamadı."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_NO_RESULTS"
 msgid "The Update Doctor did not return any results."
-msgstr "Güncelleme Doktoru herhangi bir sonuç döndürmedi."
+msgstr "Güncelleme Doktoru herhangi bir sonuç vermedi."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_OKAY"
 msgid "All good!"
-msgstr "Her şey yolunda!"
+msgstr "Tümü iyi!"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_OKAY_MORE"
 msgid "The Joomla! core update endpoints were tested and no problems were found. If updates are still failing, use the actions below to reschedule the update or inspect the log."
-msgstr "Joomla! çekirdek güncelleme uç noktaları test edildi ve herhangi bir sorun bulunmadı. Güncellemeler hâlâ başarısız oluyorsa güncellemeyi yeniden zamanlamak veya günlüğü incelemek için aşağıdaki eylemleri kullanın."
+msgstr "Joomla! çekirdek güncelleme uç noktaları test edildi ve herhangi bir sorun tespit edilmedi. Güncellemeler hâlâ başarısız oluyorsa, güncellemeyi yeniden planlamak veya günlüğü incelemek için aşağıdaki adımları uygulayın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_API_DOWN_HEAD"
@@ -3659,142 +3644,142 @@ msgstr "Sitenin API'sine erişilemiyor"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_API_DOWN_BODY"
 msgid "Panopticon cannot talk to your site over its JSON API. Core updates cannot work until that is fixed. Please run the Connection Doctor first to diagnose and resolve the API connection problem, then come back here."
-msgstr "Panopticon, sitenizle JSON API üzerinden iletişim kuramıyor. Bu sorun giderilene kadar çekirdek güncellemeleri çalışamaz. Lütfen önce API bağlantı sorununu teşhis edip çözmek için Bağlantı Doktoru'nu çalıştırın, ardından buraya dönün."
+msgstr "Panopticon, JSON API'si üzerinden sitenizle iletişim kuramıyor. Bu sorun giderilene kadar çekirdek güncellemeleri çalışmayacaktır. Lütfen önce Bağlantı Doktoru'nu çalıştırarak API bağlantı sorununu teşhis edip çözün, ardından buraya geri dönün."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_API_OK"
 msgid "Panopticon can talk to the site over its JSON API."
-msgstr "Panopticon, siteyle JSON API üzerinden iletişim kurabiliyor."
+msgstr "Panopticon, JSON API'si aracılığıyla siteyle iletişim kurabilir."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_OK"
 msgid "The Joomla! update extraction endpoint is reachable and responding normally."
-msgstr "Joomla! güncelleme ayıklama uç noktasına erişilebiliyor ve normal şekilde yanıt veriyor."
+msgstr "Joomla! güncelleme dosya ayıklama uç noktasına erişilebiliyor ve normal şekilde yanıt veriyor."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_AUTH_HEAD"
 msgid "The site's administrator folder is password-protected"
-msgstr "Sitenin yönetici klasörü parola korumalı"
+msgstr "Sitenin yönetici klasörü şifre korumalıdır"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_AUTH_BODY"
 msgid "The update extraction endpoint returned HTTP 401 (authentication required). Your site's <code>administrator</code> folder is protected with HTTP (web server) authentication. Edit this site and enter the Administrator Directory Username and Password in the Connection tab, then try again."
-msgstr "Güncelleme ayıklama uç noktası HTTP 401 (kimlik doğrulaması gerekli) döndürdü. Sitenizin <code>administrator</code> klasörü HTTP (web sunucusu) kimlik doğrulamasıyla korunuyor. Bu siteyi düzenleyin, Bağlantı sekmesine Yönetici Dizini Kullanıcı Adı ve Parolasını girin, ardından tekrar deneyin."
+msgstr "Güncelleme alma uç noktası HTTP 401 (kimlik doğrulama gerekli) hatası verdi. Sitenizin <code>administrator</code> klasörü, HTTP (web sunucusu) kimlik doğrulamasıyla korunmaktadır. Bu siteyi düzenleyin ve Bağlantı sekmesine Yönetici Dizini Kullanıcı Adı ile Şifreyi girin, ardından tekrar deneyin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_BLOCKED_HEAD"
 msgid "The update extraction endpoint is being blocked (HTTP %d)"
-msgstr "Güncelleme ayıklama uç noktası engelleniyor (HTTP %d)"
+msgstr "Güncelleme alma uç noktası engelleniyor (HTTP %d)"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_BLOCKED_BODY"
 msgid "Panopticon reached your server, but the request to the Joomla! update extraction script was refused with an unexpected HTTP status. This almost always means something between Panopticon and your site's PHP is blocking the request — not Panopticon or Joomla! itself. Core updates cannot complete until this request is allowed through."
-msgstr "Panopticon sunucunuza ulaştı ancak Joomla! güncelleme ayıklama betiğine yapılan istek beklenmeyen bir HTTP durumuyla reddedildi. Bu, neredeyse her zaman Panopticon ile sitenizin PHP'si arasındaki bir şeyin isteği engellediği anlamına gelir; sorun Panopticon'dan veya Joomla!'dan kaynaklanmıyor. Bu isteğe izin verilene kadar çekirdek güncellemeleri tamamlanamaz."
+msgstr "Panopticon sunucunuza ulaştı, ancak Joomla! güncelleme dosya ayıklama betiğine yapılan istek beklenmedik bir HTTP durumuyla reddedildi. Bu neredeyse her zaman Panopticon ile sitenizin PHP'si arasında bir şeyin isteği engellediği anlamına gelir; Panopticon veya Joomla!'nın kendisi değil. Bu isteğe izin verilene kadar temel güncellemeler tamamlanamaz."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_BLOCKED_CHECK1"
 msgid "A CDN or reverse proxy (e.g. Cloudflare): check its firewall/WAF events for a block on the <code>/administrator/</code> path and add an exception, or allow the Panopticon server's IP address."
-msgstr "Bir CDN veya ters vekil sunucu (örn. Cloudflare): güvenlik duvarı/WAF olaylarında <code>/administrator/</code> yolunun engellenip engellenmediğini kontrol edin ve bir istisna ekleyin ya da Panopticon sunucusunun IP adresine izin verin."
+msgstr "Bir CDN veya ters proxy (örn. Cloudflare): <code>/administrator/</code> yolunda bir engelleme olup olmadığını görmek için güvenlik duvarı/WAF etkinliklerini kontrol edin ve bir istisna ekleyin ya da Panopticon sunucusunun IP adresine erişim izni verin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_BLOCKED_CHECK2"
 msgid "A hosting-level firewall or security system (mod_security, Imunify360, a GeoIP filter, or a bandwidth/rate limit): ask your host to allow requests to the extraction script, or to allow the Panopticon server's country/IP address."
-msgstr "Barındırma düzeyinde bir güvenlik duvarı veya güvenlik sistemi (mod_security, Imunify360, bir GeoIP filtresi veya bir bant genişliği/istek sınırı): barındırma sağlayıcınızdan ayıklama betiğine yapılan isteklere veya Panopticon sunucusunun ülkesine/IP adresine izin vermesini isteyin."
+msgstr "Barındırma düzeyinde bir güvenlik duvarı veya güvenlik sistemi (mod_security, Imunify360, bir GeoIP filtresi veya bant genişliği/hız sınırlaması): Barındırma sağlayıcınızdan, veri ayıklama betiğine gelen isteklere izin vermesini veya Panopticon sunucusunun ülkesini/IP adresine izin vermesini isteyin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_BLOCKED_CHECK3"
 msgid "A security extension on the site restricting access to the administrator folder for requests that are not coming from a logged-in browser."
-msgstr "Sitedeki, yönetici klasörüne erişimi oturum açmış bir tarayıcıdan gelmeyen isteklere karşı kısıtlayan bir güvenlik uzantısı."
+msgstr "Sitedeki, oturum açılmış bir tarayıcıdan gelmeyen istekler için yönetici klasörüne erişimi kısıtlayan bir güvenlik eklentisi."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_ENDPOINT"
 msgid "Endpoint tested: %s"
-msgstr "Test edilen uç nokta: %s"
+msgstr "Test Edilen Uç Nokta: %s"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_ERROR_HEAD"
 msgid "Could not reach the update extraction endpoint"
-msgstr "Güncelleme ayıklama uç noktasına ulaşılamadı"
+msgstr "Güncelleme dosya ayıklama uç noktasına ulaşılamadı"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_CHECK_EXTRACT_ERROR_BODY"
 msgid "A network or TLS error occurred while contacting the update extraction script. See the details below and the debug information at the bottom of this page."
-msgstr "Güncelleme ayıklama betiğiyle iletişim kurulurken bir ağ veya TLS hatası oluştu. Aşağıdaki ayrıntılara ve bu sayfanın altındaki hata ayıklama bilgilerine bakın."
+msgstr "Güncelleme alma komut dosyasıyla bağlantı kurulurken bir ağ veya TLS hatası oluştu. Aşağıdaki ayrıntılara ve bu sayfanın alt kısmındaki hata ayıklama bilgilerine bakın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_MISSING_HEAD"
 msgid "No Joomla! update log is available yet"
-msgstr "Henüz kullanılabilir bir Joomla! güncelleme günlüğü yok"
+msgstr "Henüz bir Joomla! güncelleme günlüğü mevcut değil"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_MISSING_BODY"
 msgid "There is no update task log for this site to analyse. Reschedule the update (button below) so a fresh attempt runs, then return here to review the log."
-msgstr "Bu site için analiz edilecek bir güncelleme görevi günlüğü yok. Yeni bir deneme çalışması için güncellemeyi yeniden zamanlayın (aşağıdaki düğme), ardından günlüğü incelemek için buraya dönün."
+msgstr "Bu site için analiz edilebilecek bir güncelleme görev günlüğü bulunmamaktadır. Yeni bir deneme yapılabilmesi için güncellemeyi yeniden planlayın (aşağıdaki düğme), ardından buraya geri dönüp günlüğü inceleyin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_NEED_DEBUG"
 msgid "For the most useful log, enable Debug logging first (button below), then reschedule the update and come back once it has failed again."
-msgstr "En yararlı günlük için önce Hata ayıklama günlüğünü etkinleştirin (aşağıdaki düğme), ardından güncellemeyi yeniden zamanlayın ve yeniden başarısız olduktan sonra buraya dönün."
+msgstr "En yararlı günlük kaydını elde etmek için, önce hata ayıklama günlüğünü etkinleştirin (aşağıdaki düğme), ardından güncellemeyi yeniden planlayın ve güncelleme tekrar başarısız olduğunda buraya geri dönün."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_LAST_ERROR"
 msgid "Most recent error line in the log:"
-msgstr "Günlükteki en son hata satırı:"
+msgstr "Günlük dosyasındaki en son hata satırı:"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_CLEAN"
 msgid "No recent errors were found in the site's Joomla! update log."
-msgstr "Sitenin Joomla! güncelleme günlüğünde yakın zamanda oluşmuş bir hata bulunamadı."
+msgstr "Sitenin Joomla! güncelleme günlüğünde son zamanlarda herhangi bir hata bulunamadı."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_BLOCKED_HEAD"
 msgid "The last update was blocked while extracting (HTTP %d)"
-msgstr "Son güncelleme ayıklama sırasında engellendi (HTTP %d)"
+msgstr "Son güncelleme, ayıklanırken engellendi (HTTP %d)"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_BLOCKED_BODY"
 msgid "The most recent update failed because the request to the extraction script was refused. This matches a CDN, host firewall, GeoIP filter, or rate/bandwidth limit blocking the request. See the extraction endpoint check above for what to do."
-msgstr "En son güncelleme, ayıklama betiğine yapılan istek reddedildiği için başarısız oldu. Bu durum, isteği engelleyen bir CDN, barındırma güvenlik duvarı, GeoIP filtresi veya istek/bant genişliği sınırıyla uyumludur. Ne yapmanız gerektiği için yukarıdaki ayıklama uç noktası kontrolüne bakın."
+msgstr "En son güncelleme, veri ayıklama komut dosyasına yapılan isteğin reddedilmesi nedeniyle başarısız oldu. Bu durum, isteği engelleyen bir CDN, sunucu güvenlik duvarı, GeoIP filtresi veya hız/bant genişliği sınırlamasına işaret edebilir. Ne yapmanız gerektiği konusunda yukarıdaki veri ayıklama uç noktası kontrolüne bakın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_AUTH_HEAD"
 msgid "The last update failed on administrator folder authentication"
-msgstr "Son güncelleme yönetici klasörü kimlik doğrulamasında başarısız oldu"
+msgstr "Son güncelleme, yönetici klasörünün kimlik doğrulaması sırasında başarısız oldu"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_AUTH_BODY"
 msgid "The extraction script returned HTTP 401. Enter the Administrator Directory Username and Password for this site in the Connection tab, then try again."
-msgstr "Ayıklama betiği HTTP 401 döndürdü. Bu site için Bağlantı sekmesine Yönetici Dizini Kullanıcı Adı ve Parolasını girin, ardından tekrar deneyin."
+msgstr "Dosya ayıklama komut dosyası HTTP 401 hatası verdi. Bağlantı sekmesine bu siteye ait Yönetici Dizini Kullanıcı Adı ve Şifresini girin, ardından tekrar deneyin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_JSON_HEAD"
 msgid "The extraction script returned an invalid response"
-msgstr "Ayıklama betiği geçersiz bir yanıt döndürdü"
+msgstr "Dosya ayıklama komut dosyası geçersiz bir yanıt verdi"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_JSON_BODY"
 msgid "The extraction script did not return valid JSON. This usually means a PHP notice, warning, or error is being printed by the site. Check the site's error log and disable any output-producing plugins on the extraction script."
-msgstr "Ayıklama betiği geçerli JSON döndürmedi. Bu genellikle site tarafından bir PHP bildirimi, uyarısı veya hatasının yazdırıldığı anlamına gelir. Sitenin hata günlüğünü kontrol edin ve ayıklama betiğinde çıktı üreten tüm eklentileri devre dışı bırakın."
+msgstr "Dosya ayıklama betiği geçerli bir JSON döndürmedi. Bu durum genellikle sitede bir PHP bildirimi, uyarısı veya hatası çıktısı alındığı anlamına gelir. Sitenin hata günlüğünü kontrol edin ve ayıklama betiğinde çıktı üreten tüm eklentileri devre dışı bırakın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_EXTRACT_HEAD"
 msgid "The update extraction failed"
-msgstr "Güncelleme ayıklama başarısız oldu"
+msgstr "Güncelleme dosyası ayıklaması başarısız oldu"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_EXTRACT_BODY"
 msgid "The extraction script reported a failure. The site may be in a half-updated state. Review the full log, and consider checking the site manually before retrying."
-msgstr "Ayıklama betiği bir hata bildirdi. Site yarı güncellenmiş bir durumda olabilir. Tam günlüğü inceleyin ve yeniden denemeden önce siteyi elle kontrol etmeyi düşünün."
+msgstr "Dosya ayıklama komut dosyası bir hata bildirdi. Site, güncelleme işlemi yarıda kalmış durumda olabilir. Günlüğün tamamını inceleyin ve yeniden denemeden önce siteyi manuel olarak denetlemeyi düşünün."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_DOWNLOAD_HEAD"
 msgid "Downloading the update package failed"
-msgstr "Güncelleme paketi indirilemedi"
+msgstr "Güncelleme paketinin indirilmesi başarısız oldu"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_DOWNLOAD_BODY"
 msgid "The update package could not be downloaded to the site. This can be a slow or blocked download from Joomla!'s servers, or the site's temporary directory being cleared. Retry the update; if it recurs, check the site's connectivity to downloads.joomla.org."
-msgstr "Güncelleme paketi siteye indirilemedi. Bunun nedeni Joomla!'nın sunucularından yavaş veya engellenmiş bir indirme ya da sitenin geçici dizininin temizlenmesi olabilir. Güncellemeyi yeniden deneyin; tekrarlanırsa sitenin downloads.joomla.org adresine bağlantısını kontrol edin."
+msgstr "Güncelleme paketi siteye indirilemedi. Bunun nedeni, Joomla! sunucularından indirme işleminin yavaş olması veya engellenmiş olması ya da sitenin geçici dizininin silinmiş olması olabilir. Güncellemeyi tekrar deneyin; sorun devam ederse, sitenin downloads.joomla.org adresine erişimini kontrol edin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_CHECKSUM_HEAD"
@@ -3804,67 +3789,67 @@ msgstr "İndirilen güncelleme paketi bozuktu"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_CHECKSUM_BODY"
 msgid "The downloaded package failed its checksum verification, meaning it was incomplete or altered in transit (often a proxy or an interrupted download). Retry the update."
-msgstr "İndirilen paket sağlama toplamı doğrulamasında başarısız oldu; bu, paketin eksik olduğu veya aktarım sırasında değiştirildiği anlamına gelir (çoğunlukla bir vekil sunucu ya da yarıda kesilen bir indirme nedeniyle). Güncellemeyi yeniden deneyin."
+msgstr "İndirilen paketin sağlama toplamı doğrulaması başarısız oldu; bu, paketin eksik olduğu veya aktarım sırasında değiştirildiği anlamına gelir (genellikle bir proxy sunucusu veya kesintiye uğrayan indirme nedeniyle). Güncellemeyi yeniden deneyin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_BACKUP_HEAD"
 msgid "The pre-update backup failed"
-msgstr "Güncelleme öncesi yedekleme başarısız oldu"
+msgstr "Güncelleme öncesi yedekleme işlemi başarısız oldu"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_BACKUP_BODY"
 msgid "The update was cancelled because the backup that runs before updating failed. Check Akeeba Backup on the site (its configuration and the selected backup profile), or disable the pre-update backup for this site."
-msgstr "Güncellemeden önce çalışan yedekleme başarısız olduğu için güncelleme iptal edildi. Sitedeki Akeeba Backup'ı (yapılandırmasını ve seçili yedekleme profilini) kontrol edin veya bu site için güncelleme öncesi yedeklemeyi devre dışı bırakın."
+msgstr "Güncelleme, güncelleme öncesinde çalıştırılan yedekleme işleminin başarısız olması nedeniyle iptal edildi. Sitedeki Akeeba Backup uygulamasını (ayarlarını ve seçilen yedekleme profilini) kontrol edin ya da bu site için güncelleme öncesi yedeklemeyi devre dışı bırakın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_ENABLE_HEAD"
 msgid "Could not enable the extraction script"
-msgstr "Ayıklama betiği etkinleştirilemedi"
+msgstr "Dosya ayıklama komut dosyası etkinleştirilemedi"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_ENABLE_BODY"
 msgid "Panopticon could not activate the Joomla! update extraction script on the site. Review the full log; the extraction endpoint check above may show the underlying cause."
-msgstr "Panopticon, sitedeki Joomla! güncelleme ayıklama betiğini etkinleştiremedi. Tam günlüğü inceleyin; yukarıdaki ayıklama uç noktası kontrolü asıl nedeni gösterebilir."
+msgstr "Panopticon, sitede Joomla! güncelleme dosya ayıklama komut dosyasını çalıştıramadı. Günlüğün tamamını inceleyin; yukarıdaki ayıklama uç noktası kontrolü, sorunun temel nedenini ortaya çıkarabilir."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_DISAPPEARED_HEAD"
 msgid "The update package disappeared during the update"
-msgstr "Güncelleme paketi güncelleme sırasında kayboldu"
+msgstr "Güncelleme sırasında güncelleme paketi kayboldu"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_DISAPPEARED_BODY"
 msgid "The downloaded update package vanished before it could be extracted. A plugin or your host may be clearing the site's temporary directory automatically. Check for aggressive temp-file cleanup and retry."
-msgstr "İndirilen güncelleme paketi ayıklanamadan önce kayboldu. Bir eklenti veya barındırma sağlayıcınız sitenin geçici dizinini otomatik olarak temizliyor olabilir. Agresif geçici dosya temizliği olup olmadığını kontrol edin ve yeniden deneyin."
+msgstr "İndirilen güncelleme paketi, açılmadan önce kayboldu. Bir eklenti ya da barındırma sağlayıcınız, sitenin geçici dizinini otomatik olarak temizliyor olabilir. Geçici dosyaların aşırı temizlenip temizlenmediğini kontrol edin ve işlemi tekrar deneyin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_FINALISE_HEAD"
 msgid "Finalising the update failed"
-msgstr "Güncellemenin tamamlanması başarısız oldu"
+msgstr "Güncelleme işlemi tamamlanamadı"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_FINALISE_BODY"
 msgid "The files were extracted but the post-update finalisation failed. Log into the site and check System, Maintenance, Database, and whether Joomla! reports itself as up-to-date."
-msgstr "Dosyalar ayıklandı ancak güncelleme sonrası tamamlama işlemi başarısız oldu. Siteye giriş yapın, Sistem, Bakım, Veritabanı bölümünü ve Joomla!'nın kendisini güncel olarak bildirip bildirmediğini kontrol edin."
+msgstr "Dosyalar açıldı ancak güncelleme sonrası sonlandırma işlemi başarısız oldu. Siteye giriş yapın ve Sistem, Bakım, Veri Tabanı bölümlerini kontrol edin; ayrıca Joomla!’nın kendisini güncel olarak gösterip göstermediğine bakın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_RELOAD_HEAD"
 msgid "Could not reload update information after updating"
-msgstr "Güncellemeden sonra güncelleme bilgileri yeniden yüklenemedi"
+msgstr "Güncelleme yapıldıktan sonra güncelleme bilgileri yeniden yüklenemedi"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_RELOAD_BODY"
 msgid "The update applied but Panopticon could not re-read the site's update status afterwards. Refresh the site information; if it keeps failing, run the Connection Doctor."
-msgstr "Güncelleme uygulandı ancak Panopticon daha sonra sitenin güncelleme durumunu yeniden okuyamadı. Site bilgilerini yenileyin; başarısız olmaya devam ederse Bağlantı Doktoru'nu çalıştırın."
+msgstr "Güncelleme uygulandı, ancak Panopticon daha sonra sitenin güncelleme durumunu yeniden okuyamadı. Site bilgilerini yenileyin; hata devam ederse, Bağlantı Doktoru'nu çalıştırın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_FACTORY_HEAD"
 msgid "The extraction lost its internal state"
-msgstr "Ayıklama dahili durumunu kaybetti"
+msgstr "Dosya ayıklama işlemi iç durumunu kaybetti"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_FACTORY_BODY"
 msgid "An internal error interrupted the extraction (the script's state was lost between steps). This can be caused by the extraction request being terminated early. Retry the update and review the full log if it recurs."
-msgstr "Dahili bir hata ayıklamayı kesintiye uğrattı (betiğin durumu adımlar arasında kayboldu). Bunun nedeni ayıklama isteğinin erken sonlandırılması olabilir. Güncellemeyi yeniden deneyin; tekrarlanırsa tam günlüğü inceleyin."
+msgstr "Bir iç hata nedeniyle veri ayıklama işlemi kesintiye uğradı (adımlar arasında komut dosyasının durumu kayboldu). Bunun nedeni, veri ayıklama isteğinin erken sonlandırılmış olması olabilir. Güncellemeyi tekrar deneyin ve sorun tekrarlanırsa günlüğün tamamını inceleyin."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_TIMEOUT_HEAD"
@@ -3874,17 +3859,17 @@ msgstr "Son güncelleme zaman aşımına uğradı"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_TIMEOUT_BODY"
 msgid "The update task was marked as timed out. This happens when the whole stepped update takes longer than the stuck-task threshold, or a worker was killed mid-step. Consider raising the stuck-task threshold in System Configuration, ensuring the CRON job runs frequently, and checking the site's PHP memory limit."
-msgstr "Güncelleme görevi zaman aşımına uğramış olarak işaretlendi. Bu durum, adım adım gerçekleşen güncellemenin tamamı takılı görev eşiğinden uzun sürdüğünde veya bir çalışan süreç adımın ortasında sonlandırıldığında olur. Sistem Yapılandırması'ndaki takılı görev eşiğini yükseltmeyi, CRON işinin sık çalıştığından emin olmayı ve sitenin PHP bellek sınırını kontrol etmeyi düşünün."
+msgstr "Güncelleme görevi zaman aşımına uğradı olarak işaretlendi. Bu durum, adımlı güncelleme işleminin tamamı takılan görev eşiğinden daha uzun sürdüğünde veya bir işleyicinin adımın ortasında sonlandırıldığında ortaya çıkar. Sistem Yapılandırması’nda takılan görev eşiğini yükseltmeyi, CRON görevinin sık aralıklarla çalıştığından emin olmayı ve sitenin PHP bellek sınırını denetlemeyi düşünün."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_UNKNOWN_HEAD"
 msgid "The last update ended with an error"
-msgstr "Son güncelleme bir hatayla sonlandı"
+msgstr "Son güncelleme bir hata ile sona erdi"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_LOG_UNKNOWN_BODY"
 msgid "The most recent update run recorded an error that the Doctor could not categorise automatically. The error line is shown below; open the full log for the complete context."
-msgstr "En son güncelleme çalışması, Doktor'un otomatik olarak sınıflandıramadığı bir hata kaydetti. Hata satırı aşağıda gösterilmektedir; tüm bağlam için tam günlüğü açın."
+msgstr "En son güncelleme işlemi sırasında, Güncelleme Doktoru'nun otomatik olarak sınıflandıramadığı bir hata kaydedildi. Hata satırı aşağıda gösterilmiştir; tam bağlamı görmek için tam günlüğü açın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_REPORT_HEAD"
@@ -3894,32 +3879,32 @@ msgstr "En son çekirdek güncelleme raporu"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_REPORT_STEP"
 msgid "The update failed during the “%s” step."
-msgstr "Güncelleme “%s” adımında başarısız oldu."
+msgstr "Güncelleme, “%s” adımında başarısız oldu."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_REPORT_HTTP"
 msgid "The recorded failure mentions HTTP status %d."
-msgstr "Kaydedilen hata HTTP durumu %d'den söz ediyor."
+msgstr "Kaydedilen hata, HTTP durumu %d'yi belirtmektedir."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_REPORT_BACKUP_ON"
 msgid "A backup was taken (or attempted) before this update."
-msgstr "Bu güncellemeden önce bir yedekleme alındı (veya alınmaya çalışıldı)."
+msgstr "Bu güncellemeden önce bir yedekleme yapıldı (veya yapılmaya çalışıldı)."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_REPORT_BACKUP_OFF"
 msgid "No pre-update backup was configured for this update."
-msgstr "Bu güncelleme için güncelleme öncesi yedekleme yapılandırılmamıştı."
+msgstr "Bu güncelleme için güncelleme öncesi yedekleme yapılandırılmamıştır."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_RESCHEDULE"
 msgid "Reschedule the update"
-msgstr "Güncellemeyi yeniden zamanla"
+msgstr "Güncellemeyi yeniden planlayın"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_VIEW_LOG"
 msgid "Open the full log"
-msgstr "Tam günlüğü aç"
+msgstr "Günlüğün tamamını açın"
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_ENABLE_DEBUG"
@@ -3929,12 +3914,12 @@ msgstr "Hata ayıklama günlüğünü etkinleştir (genel)"
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_ENABLE_DEBUG_WARN"
 msgid "This changes the global logging level to Debug for every task and site. Remember to set it back to a lower level in System Configuration once you have finished troubleshooting."
-msgstr "Bu, her görev ve site için genel günlük düzeyini Hata ayıklama olarak değiştirir. Sorun gidermeyi bitirdiğinizde Sistem Yapılandırması'ndan daha düşük bir düzeye geri ayarlamayı unutmayın."
+msgstr "Bu ayar, tüm görevler ve siteler için genel günlük kaydı düzeyini Hata Ayıklama olarak değiştirir. Sorun giderme işlemini tamamladıktan sonra, Sistem Yapılandırması’ndan bu ayarı daha düşük bir düzeye geri getirmeyi unutmayın."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_UPDATE_DOCTOR_DEBUG_ENABLED"
 msgid "Global Debug logging has been enabled. Reschedule the update, and once it fails again return here to review the detailed log."
-msgstr "Genel Hata ayıklama günlüğü etkinleştirildi. Güncellemeyi yeniden zamanlayın ve yeniden başarısız olduktan sonra ayrıntılı günlüğü incelemek için buraya dönün."
+msgstr "Genel Hata Ayıklama günlüğü etkinleştirildi. Güncellemeyi yeniden planlayın; güncelleme tekrar başarısız olduğunda buraya geri dönüp ayrıntılı günlüğü inceleyin."
 
 msgctxt "PANOPTICON_SITES_FIELD_CONFIG_SSL_WARNING"
 msgid "SSL/TLS Expiration First Warning"
@@ -4477,10 +4462,7 @@ msgctxt "PANOPTICON_SITE_LBL_JUPDATE_STABLE_DATE"
 msgid ""
 "Joomla! %s receives security updates and bug fixes until %s. It will become End-"
 "of-Life and superseded by a new minor version on %s."
-msgstr ""
-"Joomla %s, %s tarihine kadar güvenlik güncellemelerini ve hata düzeltmelerini "
-"alacak %starihinde kullanım ömrü dolacak ve yeni bir küçük "
-"sürümledeğiştirilecektir."
+msgstr "Joomla %s, %s tarihine kadar güvenlik güncellemelerini ve hata düzeltmelerini alacak. %s tarihinde kullanım ömrü dolacak ve yeni bir küçük sürümle değiştirilecektir."
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_LAST_STABLE_DATE"
 msgid ""
@@ -4585,7 +4567,7 @@ msgstr "Hatayı Temizle"
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_CORE_PROMPT"
 msgid "Site woes? Try refreshing the Joomla! core files."
-msgstr "Site sorunları mı var? Joomla çekirdek dosyalarını yenilemeyi deneyin."
+msgstr "Site sorunları mı var? Joomla temel dosyalarını yenilemeyi deneyin."
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_BTN_REFRESH_CORE_PROMPT"
 msgid "Schedule Joomla! %s Files Refresh"
@@ -4597,40 +4579,29 @@ msgid ""
 "will not be changed. Use this to undo changes to the Joomla! core files (“core "
 "hacks”), or if you suspect that your site does not work correctly because of a "
 "failed update."
-msgstr ""
-"Joomla çekirdek dosyalarını yenilemek <em>her zaman güvenlidir</em>. Site "
-"içeriğiniz değişmez. Joomla'da yapılan değişiklikleri geri almak için bunu "
-"kullanın. Joomla çekirdek dosyalarındaki değişiklikleri geri almak için (“core "
-"hacks”) veya sitenizin başarısız bir güncelleme nedeniyle düzgün çalışmadığından "
-"kuşkulanıyorsanız bunu kullanın."
+msgstr "Joomla temel dosyalarını yenilemek <em>her zaman güvenlidir</em>. Site içeriğiniz değişmez. Joomla'da yapılan değişiklikleri geri almak için bunu kullanın. Joomla temel dosyalarındaki değişiklikleri geri almak için (“core hacks”) veya sitenizin başarısız bir güncelleme nedeniyle düzgün çalışmadığından kuşkulanıyorsanız bunu kullanın."
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_SCHEDULED"
 msgid ""
 "The core files refresh is <span class=\"fw-semibold text-success\">scheduled</"
 "span> to run automatically after %s."
-msgstr ""
-"Çekirdek dosyaların yenilenmesi %s sonrasında otomatik olarak çalışacak şekilde "
-"<span class=\"fw-semibold text-success\">planlandı</span>."
+msgstr "Temel dosyaların yenilenmesi %s sonrasında otomatik olarak çalışacak şekilde <span class=\"fw-semibold text-success\">planlandı</span>."
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_SCHEDULED_ASAP"
 msgid ""
 "The core files refresh is <span class=\"fw-semibold text-success\">scheduled</"
 "span> to run automatically as soon as possible."
-msgstr ""
-"Çekirdek dosyaların yenilenmesi, mümkün olan en kısa sürede otomatik olarak "
-"çalışacak şekilde <span class=\"fw-semibold text-success\">planlandı</span>."
+msgstr "Temel dosyaların yenilenmesi, mümkün olan en kısa sürede otomatik olarak çalışacak şekilde <span class=\"fw-semibold text-success\">planlandı</span>."
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_RUNNING"
 msgid ""
 "The core files refresh is <span class=\"fw-semibold text-success\">currently "
 "taking place</span>"
-msgstr ""
-"Çekirdek dosyaların yenilenmesi <span class=\"fw-semibold text-success\">şu anda "
-"gerçekleştiriliyor</span>"
+msgstr "Temel dosyaların yenilenmesi <span class=\"fw-semibold text-success\">şu anda gerçekleştiriliyor</span>"
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_REFRESH_ERRORED"
 msgid "The core files refresh ran into an error:"
-msgstr "Çekirdek dosyaların yenilenmesinde bir hata oluştu:"
+msgstr "Temel dosyaların yenilenmesinde bir hata oluştu:"
 
 msgctxt "PANOPTICON_SITE_LBL_JUPDATE_SOURCE_INFO"
 msgid ""
@@ -4780,7 +4751,7 @@ msgstr "Şablon geçersiz kılmanın incelenmesi gerekiyor"
 
 msgctxt "PANOPTICON_SITE_BTN_TEMPLATE_OVERRIDES_CHECK"
 msgid "Check Template Overrides"
-msgstr "Şablon Geçersiz Kılmalarını Kontrol Et"
+msgstr "Şablon Geçersiz Kılmalarını Denetleyin"
 
 msgctxt "PANOPTICON_SITE_LBL_EXTENSION_UPDATE_SCHEDULE_UPDATE"
 msgid "Schedule Automatic Update to version %s"
@@ -4897,12 +4868,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P2"
 msgid "Please note that this typically requires an additional, often expensive, per-server licence. Moreover, some security fixes which require changes in the internal PHP architecture cannot be applied in these old PHP versions. Finally, functional issues (‘bugs’) and compatibility with newer Internet standards and best practices are <em>never</em> addressed."
-msgstr ""
-"Bunun genellikle sunucu başına ek ve genellikle pahalı bir lisans gerektirdiğini "
-"lütfen unutmayın. Üstelik PHP'nin dahili mimarisinde değişiklik yapılmasını "
-"gerektiren bazı güvenlik düzeltmeleri bu eski PHP sürümlerinde uygulanamıyor. "
-"Son olarak, işlevsel sorunlar (\"hatalar\") ve daha yeni İnternet standartları "
-"ve en iyi uygulamalarla uyumluluk <em>hiçbir zaman</em> ele alınmaz."
+msgstr "Lütfen bunun genellikle ek, çoğu zaman pahalı, sunucu başına bir lisans gerektirdiğini unutmayın. Dahası, dahili PHP mimarisinde değişiklikler gerektiren bazı güvenlik düzeltmeleri bu eski PHP sürümlerinde uygulanamaz. Son olarak, işlevsel sorunlar ('hatalar') ve yeni İnternet standartları ve en iyi uygulamalarla uyumluluk <em>asla</em> ele alınmaz."
 
 msgctxt "PANOPTICON_SITE_LBL_PHP_LTS_P3"
 msgid ""
@@ -5324,22 +5290,22 @@ msgstr "Akeeba Backup'a bağlanmanın bir yolu bulunamıyor."
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_NOCREDENTIALS_HEAD"
 msgid "No way to authenticate to Akeeba Backup."
-msgstr "Akeeba Backup'a kimlik doğrulamasının bir yolu yok."
+msgstr "Akeeba Backup uygulamasında kimlik doğrulaması yapılamıyor."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_NOCREDENTIALS_BODY"
 msgid "Your site gave Panopticon neither an Akeeba Backup Secret Word nor a Joomla! API token, so there is nothing to authenticate the Akeeba Backup JSON API with."
-msgstr "Siteniz Panopticon'a ne bir Akeeba Backup Gizli Sözcüğü ne de bir Joomla! API belirteci verdi; dolayısıyla Akeeba Backup JSON API'sinin kimliğini doğrulayacak hiçbir şey yok."
+msgstr "Siteniz, Panopticon uygulamasına ne bir Akeeba Backup Gizli Sözcüğü ne de bir Joomla! API belirteci sağladı; bu nedenle Akeeba Backup JSON API'sinin kimlik doğrulamasını gerçekleştirecek hiçbir veri bulunmuyor."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_NOCREDENTIALS_TIP_1"
 msgid "Connect Panopticon to this site with a Joomla! API Token instead of a username and password. Akeeba Backup 10.4.0 and later accept that same token, and it lets you grant Panopticon only the privileges it needs."
-msgstr "Panopticon'u bu siteye kullanıcı adı ve parola yerine bir Joomla! API Belirteci ile bağlayın. Akeeba Backup 10.4.0 ve sonraki sürümleri aynı belirteci kabul eder ve bu, Panopticon'a yalnızca ihtiyaç duyduğu ayrıcalıkları vermenizi sağlar."
+msgstr "Panopticon uygulamasını bu siteye, kullanıcı adı ve parola yerine bir Joomla! API belirteci kullanarak bağlayın. Akeeba Backup 10.4.0 ve sonraki sürümleri bu belirteci destekler; böylece Panopticon'a yalnızca ihtiyaç duyduğu ayrıcalıkları tanıyabilirsiniz."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_NOCREDENTIALS_TIP_2"
 msgid "Alternatively, log into your site's backend. Go to Components, Akeeba Backup, Control Panel. Click on Options, Front-end Backup and set “Enable JSON API (remote backup)” to Yes. Enter a new “Secret Word”, then click on Save &amp; Close in the toolbar. Note that the Secret Word is deprecated; it will stop working in Akeeba Backup 11.0, in October 2027."
-msgstr "Alternatif olarak sitenizin arka ucuna giriş yapın. Bileşenler, Akeeba Backup, Denetim Masası'na gidin. Seçenekler, Ön Uç Yedekleme'ye tıklayın ve “JSON API'yi etkinleştir (uzaktan yedekleme)” seçeneğini Evet olarak ayarlayın. Yeni bir “Gizli Sözcük” girin, ardından araç çubuğundaki Kaydet &amp; Kapat'a tıklayın. Gizli Sözcüğün kullanımdan kaldırıldığını unutmayın; Ekim 2027'de Akeeba Backup 11.0'da çalışmayı durduracaktır."
+msgstr "Alternatif olarak, sitenizin arka ucuna giriş yapın. Bileşenler, Akeeba Backup, Kontrol Paneli sekmesine gidin. Seçenekler, Ön Uç Yedekleme seçeneğine tıklayın ve \"JSON API'yi Etkinleştir (uzaktan yedekleme)\" seçeneğini Evet olarak ayarlayın. Yeni bir \"Gizli Kelime\" girin, ardından araç çubuğundaki Kaydet ve Kapat'a tıklayın. Gizli Kelime'nin kullanım dışı olduğunu ve Ekim 2027'de Akeeba Backup 11.0 sürümünde çalışmayı durduracağını unutmayın."
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_CANNOTCONNECT_BODY"
 msgid ""
@@ -5473,9 +5439,7 @@ msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_INVALIDAPI_OR_CHECK_ERRORS"
 msgid ""
 "If that does not help, please check below for any errors, or irregular response "
 "from the API."
-msgstr ""
-"Bu işe yaramazsa lütfen herhangi bir hata veya API'den gelen düzensiz yanıt olup "
-"olmadığını kontrol edin."
+msgstr "Bu işe yaramazsa lütfen herhangi bir hata veya API'den gelen düzensiz yanıt olup olmadığını denetleyin."
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_JSONAPI_ERROR_HEAD"
 msgid ""
@@ -5706,26 +5670,25 @@ msgstr "Temel Dosya Bütünlüğü"
 
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_NEVER_RUN"
 msgid "No core file integrity check has been run yet."
-msgstr "Henüz herhangi bir çekirdek dosyası bütünlüğü denetimi yapılmadı."
+msgstr "Henüz herhangi bir temel dosya bütünlüğü denetimi yapılmadı."
 
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_CLEAN"
 msgid "All core files are intact. Last checked: %s"
-msgstr "Tüm çekirdek dosyalar sağlamdır. Son kontrol tarihi: %s"
+msgstr "Tüm temel dosyalar sağlamdır. Son denetim tarihi: %s"
 
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_MODIFIED"
 msgid "%d modified core file(s) detected. Last checked: %s"
-msgstr ""
-"%d adet değiştirilmiş çekirdek dosyası tespit edildi. Son kontrol tarihi: %s"
+msgstr "%d adet değiştirilmiş temel dosyası tespit edildi. Son kontrol tarihi: %s"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_FAILED"
 msgid "The latest core file integrity check failed. Last attempt: %s"
-msgstr "Son çekirdek dosya bütünlüğü denetimi başarısız oldu. Son deneme: %s"
+msgstr "En son temel dosya bütünlük denetimi başarısız oldu. Son deneme: %s"
 
 #, phpformat
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_LATEST_FAILED"
 msgid "The most recent check attempt failed (%s); the results above are from an earlier check."
-msgstr "Son denetim girişimi başarısız oldu (%s); yukarıdaki sonuçlar önceki bir denetimden alınmıştır."
+msgstr "En son kontrol denemesi başarısız oldu (%s); yukarıdaki sonuçlar daha önceki bir kontrolden alınmıştır."
 
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_DETAILS"
 msgid "View Modified Files"
@@ -5733,11 +5696,11 @@ msgstr "Değiştirilen Dosyalar Görüntülensin"
 
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_RUN"
 msgid "Run Check"
-msgstr "Kontrol Et"
+msgstr "Denetleyin"
 
 msgctxt "PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_SCHEDULE"
 msgid "Schedule"
-msgstr "Planlama"
+msgstr "Planlayın"
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_APIERROR_HEAD"
 msgid "Akeeba Backup JSON API Error"
@@ -5885,7 +5848,7 @@ msgstr "Yedeklemeleri Planlayın"
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_STARTBACKUP"
 msgid "Run Backup"
-msgstr "Yedekleme Çalışıyor"
+msgstr "Yedeklemeyi Çalıştırın"
 
 msgctxt "PANOPTICON_SITES_LBL_AKEEBABACKUP_REFRESH"
 msgid "Refresh Backup Info"
@@ -6062,7 +6025,7 @@ msgid ""
 "class=\"font-monospace\">%s</span>), your API token (<span class=\"font-"
 "monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-"
 "monospace\">panopticon/%s</span>)?"
-msgstr "Barındırma sağlayıcınızda, API eklentisi uç noktasını (<span class=\"font-monospace\">%s</span>), API belirtecinizi (<span class=\"font-monospace\">%s</span>) veya Panopticon'un User-Agent bilgisini (<span class=\"font-monospace\">panopticon/%s</span>) engelleyebilecek bir sunucu tarafı koruma çözümü (örneğin Apache'nin mod_security2 modülü) var mı?"
+msgstr "Barındırma sağlayıcınızda, API eklentisi uç noktasını (<span class=\"font-monospace\">%s</span>), API belirtecinizi (<span class=\"font-monospace\">%s</span>) veya Panopticon uygulamasının User-Agent işlevini (<span class=\"font-monospace\">panopticon/%s</span>) engelleyebilecek bir sunucu tarafı koruma çözümü (örneğin Apache mod_security2) var mı?"
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_API403_CHECK3"
 msgid ""
@@ -6093,7 +6056,7 @@ msgid ""
 "(<span class=\"font-monospace\">%s</span>), your API token (<span class=\"font-"
 "monospace\">%s</span>), or the User-Agent of Panopticon (<span class=\"font-"
 "monospace\">panopticon/%s</span>)?"
-msgstr "Barındırma sağlayıcınızda, WordPress API Uygulaması uç noktasını (<span class=\"font-monospace\">%s</span>), API belirtecinizi (<span class=\"font-monospace\">%s</span>) veya Panopticon'un User-Agent bilgisini (<span class=\"font-monospace\">panopticon/%s</span>) engelleyebilecek bir sunucu tarafı koruma çözümü (örneğin Apache'nin mod_security2 modülü) var mı?"
+msgstr "Barındırma sağlayıcınızın, WordPress API Uygulama uç noktasını (<span class=\"font-monospace\">%s</span>), API belirtecinizi (<span class=\"font-monospace\">%s</span>) veya Panopticon uygulamasının User-Agent işlevini (<span class=\"font-monospace\">panopticon/%s</span>) engelleyebilecek bir sunucu tarafı koruma çözümü (örneğin Apache mod_security2) var mı?"
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WPAPI403_CHECK3"
 msgid ""
@@ -6350,10 +6313,7 @@ msgid ""
 "If this does not help, please contact your host and ask them to check if the "
 "Accept header is forwarded correctly to PHP. It should be <code>Accept: "
 "application/vnd.api+json</code>."
-msgstr ""
-"Bu işe yaramazsa, lütfen barındırıcınızla iletişime geçin ve Accept başlığının "
-"PHP'ye doğru şekilde iletilip iletilmediğini kontrol etmelerini isteyin. "
-"<code>Accept: application/vnd.api+json</code> şeklinde olmalıdır."
+msgstr "Bu işe yaramazsa, lütfen barındırıcınızla iletişime geçin ve Accept başlığının PHP'ye doğru şekilde iletilip iletilmediğini denetlemelerini isteyin. <code>Accept: application/vnd.api+json</code> şeklinde olmalıdır."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_HUH_GENERIC"
 msgid ""
@@ -6878,20 +6838,11 @@ msgid ""
 "happen - or an inexperienced systems administrator may forget to do it. Please "
 "contact your host / systems administrator to check that and, if necessary, "
 "reload or restart the web server process."
-msgstr ""
-"Sunucunuz yanlış SSL/TLS sertifikası sunuyor olabilir mi? Bu durum, yakın "
-"zamanda manuel olarak veya otomatik sertifika rotasyon sürecinin bir parçası "
-"olarak yeni bir sertifikaya geçtiyseniz meydana gelebilir (örneğin, ana "
-"bilgisayarınız Let's Encrypt aracılığıyla yeni bir sertifika yayınladığında). "
-"Sertifika değiştiğinde web sunucusunun yeniden yüklenmesi veya yeniden "
-"başlatılması gerekir. Bazı nadir durumlarda bu gerçekleşmeyebilir veya "
-"deneyimsiz bir sistem yöneticisi bunu yapmayı unutabilir. Bunu kontrol etmek ve "
-"gerekirse web sunucusu sürecini yeniden yüklemek veya yeniden başlatmak için "
-"lütfen ana bilgisayarınıza / sistem yöneticinize başvurun."
+msgstr "Sunucunuz yanlış SSL/TLS sertifikası sunuyor olabilir mi? Bu durum, yakın zamanda manuel olarak veya otomatik sertifika rotasyon sürecinin bir parçası olarak yeni bir sertifikaya geçtiyseniz meydana gelebilir (örneğin, ana bilgisayarınız Let's Encrypt aracılığıyla yeni bir sertifika yayınladığında). Sertifika değiştiğinde web sunucusunun yeniden yüklenmesi veya yeniden başlatılması gerekir. Bazı nadir durumlarda bu gerçekleşmeyebilir veya deneyimsiz bir sistem yöneticisi bunu yapmayı unutabilir. Bunu denetlemek ve gerekirse web sunucusu sürecini yeniden yüklemek veya yeniden başlatmak için lütfen ana bilgisayarınıza / sistem yöneticinize başvurun."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WEBSERVICES_HEAD"
 msgid "The “Web Services - Installer” plugin is disabled on your site"
-msgstr "Sitenizde “Web Servisleri - Yükleyici” eklentisi devre dışı bırakıldı"
+msgstr "Sitenizde “Web Servisleri - Yükleyici” eklentisi devre dışı bırakılmış."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WEBSERVICES_BLAH1"
 msgid ""
@@ -6907,10 +6858,7 @@ msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_WEBSERVICES_BLAH2"
 msgid ""
 "Please go to your site's backend and click on System, Manage, Extensions. Search "
 "for the “Web Services - Installer” plugin and enable it."
-msgstr ""
-"Lütfen sitenizin yönetim paneline gidin ve Sistem, Yönet, Eklentiler "
-"seçeneklerini sırasıyla tıklayın. “Web Hizmetleri - Yükleyici” eklentisini "
-"arayın ve etkinleştirin."
+msgstr "Lütfen sitenizin yönetim paneline gidin ve Sistem > Yönet > Eklentiler seçeneklerini sırasıyla tıklayın. “Web Servisleri - Yükleyici” eklentisini arayın ve etkinleştirin."
 
 msgctxt "PANOPTICON_SITES_LBL_TROUBLESHOOT_PLUGIN_J3_HEAD"
 msgid ""
@@ -7134,11 +7082,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_SYSCONFIG_ERR_USING_ENVIRONMENT"
 msgid "You cannot view or modify the System Configuration in Panopticon when it runs containerised and you have set the <code>PANOPTICON_USING_ENV</code> environment variable to 1. Please configure Panopticon by setting environment variables instead."
-msgstr ""
-"Panopticon, konteyner ortamında çalıştırıldığında ve <code>PANOPTICON_USING_ENV</"
-"code> ortam değişkenini 1 olarak ayarladığınızda, Sistem Yapılandırmasını "
-"görüntüleyemez veya değiştiremezsiniz. Lütfen bunun yerine ortam değişkenlerini "
-"ayarlayarak Panopticon'u yapılandırın."
+msgstr "Panopticon, kapsama ortamında çalıştırıldığında ve <code>PANOPTICON_USING_ENV</code> ortam değişkenini 1 olarak ayarladığınızda, Sistem Yapılandırmasını görüntüleyemez veya değiştiremezsiniz. Lütfen bunun yerine ortam değişkenlerini ayarlayarak Panopticon’u yapılandırın."
 
 msgctxt "PANOPTICON_SYSCONFIG_BTN_PHPINFO"
 msgid "PHP Information"
@@ -7231,22 +7175,22 @@ msgstr "Otomatik IP Engelleme"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_SITELIMITS"
 msgid "Site and Tools Limits"
-msgstr "Site ve Araç Sınırları"
+msgstr "Site ve Araç Sınırlamaları"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS"
 msgid "Connection Doctor access"
-msgstr "Bağlantı Doktoru erişimi"
+msgstr "Bağlantı Doktoru Erişimi"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_OWN"
 msgid "Create / Edit Own Site"
-msgstr "Kendi Sitesini Oluştur / Düzenle"
+msgstr "Kendi Sitenizi Oluşturun / Düzenleyin"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_ADMIN"
 msgid "Global Create / Edit Sites"
-msgstr "Genel Site Oluştur / Düzenle"
+msgstr "Genel Siteleri Oluşturma / Düzenleme"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SUPER"
@@ -7256,32 +7200,32 @@ msgstr "Yalnızca Süper Kullanıcılar"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_HELP"
 msgid "Who is allowed to run the Connection Doctor? The Connection Doctor shows you the raw response received from the site, which is what makes it useful for diagnosing a site whose API has been broken by a third party plugin. It also means whoever runs it can read the response from any URL they are able to enter.<br><br><strong>Create / Edit Own Site</strong> is the default and how Panopticon has always worked: anyone who can add or edit a site can run the Connection Doctor on it.<br><br>Choose <strong>Global Create / Edit Sites</strong> or <strong>Super Users only</strong> if you let people you do not fully trust add their own sites. Self-service users will then be unable to diagnose their own connection problems, and you become responsible for supporting them."
-msgstr "Bağlantı Doktoru'nu kimler çalıştırabilir? Bağlantı Doktoru, siteden alınan ham yanıtı size gösterir; bu da API'si üçüncü parti bir eklenti tarafından bozulmuş bir siteyi teşhis etmek için onu yararlı kılar. Ayrıca bunu çalıştıran kişinin girebildiği herhangi bir URL'den gelen yanıtı okuyabileceği anlamına gelir.<br><br><strong>Kendi Sitesini Oluştur / Düzenle</strong> varsayılandır ve Panopticon'un her zaman çalıştığı şekildir: bir site ekleyebilen veya düzenleyebilen herkes o site üzerinde Bağlantı Doktoru'nu çalıştırabilir.<br><br>Tam olarak güvenmediğiniz kişilerin kendi sitelerini eklemesine izin veriyorsanız <strong>Genel Site Oluştur / Düzenle</strong> veya <strong>Yalnızca Süper Kullanıcılar</strong> seçeneğini belirleyin. Bu durumda self servis kullanıcılar kendi bağlantı sorunlarını teşhis edemez ve onlara destek vermek sizin sorumluluğunuza girer."
+msgstr "Bağlantı Doktorunu kimlerin çalıştırmasına izin verilir? Bağlantı Doktoru size siteden alınan ham yanıtı gösterir; bu, API'si üçüncü taraf bir eklenti tarafından bozulan bir sitenin teşhis edilmesinde onu faydalı kılan şeydir. Bu aynı zamanda onu çalıştıran kişinin girebildiği herhangi bir bağlantıdan gelen yanıtı okuyabileceği anlamına da gelir.<br><br><strong>Kendi Sitenizi Oluşturun / Düzenleyin</strong> varsayılandır ve Panopticon her zaman nasıl çalışmıştır: site ekleyebilen veya düzenleyebilen herkes Bağlantı Doktoru'nu sitede çalıştırabilir.<br><br><strong>Genel Siteleri Oluşturma / Düzenleme</strong> seçeneğini veya tam olarak güvenmediğiniz kişilerin kendi sitelerini eklemesine izin veriyorsanız <strong>Yalnızca Süper Kullanıcılar</strong> seçeneğini seçin. Self servis kullanıcılar bu durumda kendi bağlantı sorunlarını teşhis edemeyecek ve onları desteklemek sizin sorumluluğunuzda olacaktır."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES"
 msgid "Forbidden IP Ranges"
-msgstr "Yasaklı IP Aralıkları"
+msgstr "Engellenen IP Aralıkları"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES_HELP"
 msgid "If a site definition URL's domain part is an IP address, or resolves to an IP address, in any of these ranges the site will not be accepted; you will get a validation error instead. This should include the IP addresses of your internal network where monitored sites cannot possibly live.<br><br>This is meant for installations where you let people you do not fully trust add their own sites, e.g. when you offer monitoring as a paid service. Leave empty — the default — to allow any address, which is what you want when you are the only person adding sites.<br><br>Each row accepts a single IP address (<code>192.168.1.1</code>), an inclusive range (<code>192.168.1.1-192.168.1.255</code>), an IP address with a netmask (<code>192.168.1.1/255.255.255.0</code>), or a CIDR block (<code>192.168.1.1/24</code>). Both IPv4 and IPv6 are supported.<br><br>If you are hosting on a cloud platform you will most likely want to include its instance metadata address, e.g. <code>169.254.169.254</code> on Amazon Web Services and Google Cloud."
-msgstr "Bir site tanımı URL'sinin alan adı kısmı bu aralıkların herhangi birindeki bir IP adresiyse veya böyle bir IP adresine çözümleniyorsa site kabul edilmez; bunun yerine bir doğrulama hatası alırsınız. Buna, izlenen sitelerin bulunamayacağı iç ağınızın IP adresleri de dahil edilmelidir.<br><br>Bu, tam olarak güvenmediğiniz kişilerin kendi sitelerini eklemesine izin verdiğiniz kurulumlar içindir; örneğin izlemeyi ücretli bir hizmet olarak sunduğunuzda. Siteleri yalnızca siz eklediğinizde istediğiniz gibi, herhangi bir adrese izin vermek için boş bırakın (varsayılan).<br><br>Her satır tek bir IP adresi (<code>192.168.1.1</code>), kapsayıcı bir aralık (<code>192.168.1.1-192.168.1.255</code>), ağ maskeli bir IP adresi (<code>192.168.1.1/255.255.255.0</code>) veya bir CIDR bloğu (<code>192.168.1.1/24</code>) kabul eder. Hem IPv4 hem de IPv6 desteklenir.<br><br>Bir bulut platformunda barındırıyorsanız büyük olasılıkla onun örnek meta veri adresini eklemek isteyeceksiniz; örneğin Amazon Web Services ve Google Cloud'da <code>169.254.169.254</code>."
+msgstr "Bir site tanımı bağlantısının alan adı bölümü bir IP adresi ise veya bu aralıklardan herhangi birinde bir IP adresine çözümleniyorsa, site kabul edilmeyecektir; bunun yerine bir doğrulama hatası alacaksınız. Bu, izlenen sitelerin kesinlikle bulunamayacağı dahili ağınızın IP adreslerini de içermelidir.<br><br>Bu, tam olarak güvenmediğiniz kişilerin kendi sitelerini eklemesine izin verdiğiniz kurulumlar için geçerlidir, örneğin ücretli bir izleme hizmeti sunduğunuzda. Herhangi bir adrese izin vermek için boş bırakın (varsayılan); siteleri yalnızca siz ekliyorsanız istediğiniz de budur.<br><br>Her satır tek bir IP adresi (<code>192.168.1.1</code>), kapsayıcı bir aralık (<code>192.168.1.1-192.168.1.255</code>), ağ maskesi içeren bir IP adresi (<code>192.168.1.1/255.255.255.0</code>) veya bir CIDR bloğu (<code>192.168.1.1/24</code>) kabul eder. Hem IPv4 hem de IPv6 desteklenir.<br><br>Bir bulut platformunda barındırma yapıyorsanız, büyük olasılıkla Amazon Web Services ve Google Cloud'da <code>169.254.169.254</code> gibi örnek meta veri adresini eklemek isteyeceksiniz."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES_PLACEHOLDER"
 msgid "e.g. 192.168.1.0/24"
-msgstr "örn. 192.168.1.0/24"
+msgstr "Örnek: 192.168.1.0/24"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES_ADD"
 msgid "Add IP range"
-msgstr "IP aralığı ekle"
+msgstr "IP Aralığı Ekleyin"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES_REMOVE"
 msgid "Remove this IP range"
-msgstr "Bu IP aralığını kaldır"
+msgstr "Bu IP Aralığını Kaldır"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_PASSWORD_SECURITY"
 msgid "Password Security"
@@ -7301,7 +7245,7 @@ msgstr "Geçiş Anahtarıyla Giriş"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_PWRESET"
 msgid "Self-service Password Reset"
-msgstr "Self-Servis Şifre Sıfırlama"
+msgstr "Kendi Kendine Şifre Sıfırlama"
 
 msgctxt "PANOPTICON_SYSCONFIG_NO_EXTENSIONS_HEAD"
 msgid "No extensions found"
@@ -7360,15 +7304,15 @@ msgstr "Başarısız oturum açma denemelerinde otomatik IP engelleme"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOGIN_MAX_FAILURES"
 msgid "Maximum login failures"
-msgstr "En çok oturum açma hatası sayısı"
+msgstr "En Çok Oturum Açma Hatası Sayısı"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOGIN_FAILURE_WINDOW"
 msgid "Login failure window"
-msgstr "Giriş hatası penceresi"
+msgstr "Giriş Hatası Penceresi"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOGIN_LOCKOUT"
 msgid "IP block time"
-msgstr "IP engelleme süresi"
+msgstr "IP Engelleme Süresi"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_LOGIN_LOCKOUT_EXTEND"
 msgid "Extend IP lockout time"
@@ -7444,12 +7388,12 @@ msgstr "Yazı Boyutu"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_STICKY_CHROME"
 msgid "Sticky header and toolbar"
-msgstr "Sabit başlık ve araç çubuğu"
+msgstr "Sabit Başlık ve Araç Çubuğu"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_STICKY_CHROME_HELP"
 msgid "Keep the header and the toolbar pinned to the top of the page when scrolling, so that the toolbar buttons remain reachable on long pages. Each user can override this in their profile. On very short displays, such as a phone held sideways, the header and toolbar always scroll away regardless of this setting."
-msgstr "Sayfa kaydırılırken başlığı ve araç çubuğunu sayfanın üstüne sabit tutar; böylece uzun sayfalarda araç çubuğu düğmelerine erişilebilir kalır. Her kullanıcı bunu kendi profilinde geçersiz kılabilir. Yan tutulan bir telefon gibi çok kısa ekranlarda, bu ayardan bağımsız olarak başlık ve araç çubuğu her zaman kaydırılarak gizlenir."
+msgstr "Sayfa kaydırılırken başlık ve araç çubuğunu sayfanın en üstüne sabitleyin, böylece uzun sayfalarda araç çubuğu düğmelerine her zaman erişilebilir. Her kullanıcı bunu kendi profilinde değiştirebilir. Telefonun yan tutulması gibi çok kısa ekranlarda, bu ayardan bağımsız olarak başlık ve araç çubuğu her zaman aşağı kayar."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_DASHBOARD_RELOAD_TIMER"
 msgid "Dashboard Reload Timer"
@@ -7480,7 +7424,7 @@ msgstr "Ana Sayfadaki PHP Sürüm Mesajları"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_AVATARS"
 msgid "Show avatars for users"
-msgstr "Kullanıcıların avatarları gösterilsin"
+msgstr "Kullanıcı Avatarları Gösterilsin"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_AVATARS_HELP"
 msgid "Display avatars for users. This feature is powered by the third party service <a href='https://gravatar.com' target='_blank'>Gravatar</a>."
@@ -7614,7 +7558,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_DATABASE_WARNING_HEAD"
 msgid "Do not change without adequate preparation"
-msgstr "Yeterli hazırlık yapılmadan değişiklik yapmayın"
+msgstr "Yeterli Hazırlık Yapılmadan Değişiklik Yapmayın"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_DATABASE_WARNING_BODY"
 msgid ""
@@ -7769,14 +7713,7 @@ msgid ""
 "and minor versions (e.g. 1.<strong>2</strong>.x to 1.<strong>3</strong>.x) are "
 "installed; an email is sent otherwise. Any version: installs all updates, even "
 "if the major version changes (e.g. <strong>1</strong>.x to <strong>2</strong>.x)."
-msgstr ""
-"Hiçbir şey yapma: Herhangi bir işlem yapılmaz. E-posta gönder: Bir e-posta "
-"gönderilir, hiçbir şey yüklenmez. Yama: Yalnızca yama sürümleri (örn. 1.2."
-"<strong>3</strong>'ten 1.2.<strong>4</strong>'e) yüklenir; aksi takdirde bir e-"
-"posta gönderilir. Küçük sürüm: Yalnızca yama ve küçük sürümler (ör. 1.<strong>2</"
-"strong>.x'ten 1.<strong>3</strong>.x'e) yüklenir; aksi takdirde bir e-posta "
-"gönderilir. Herhangi bir sürüm: ana sürüm değişse bile tüm güncellemeler "
-"yüklenir (ör. <strong>1</strong>.x'ten <strong>2</strong>.x'e)."
+msgstr "Hiçbir Şey Yapma: Herhangi bir işlem yapılmaz. E-Posta Gönder: Bir e-posta gönderilir, hiçbir şey yüklenmez. Yama: Yalnızca yama sürümleri (örn. 1.2.<strong>3</strong>'ten 1.2.<strong>4</strong>'e) yüklenir; aksi takdirde bir e-posta gönderilir. Küçük Sürüm: Yalnızca yama ve küçük sürümler (ör. 1.<strong>2</strong>.x'ten 1.<strong>3</strong>.x'e) yüklenir; aksi takdirde bir e-posta gönderilir. Herhangi Bir Sürüm: Ana sürüm değişse bile tüm güncellemeler yüklenir (ör. <strong>1</strong>.x'ten <strong>2</strong>.x'e)."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_TASKS_EXTUPDATE_INSTALL"
 msgid "When An Extension Update Is Found"
@@ -7909,11 +7846,11 @@ msgstr ""
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_NO_PASSWORD_OPT_USER"
 msgid "Let the user decide"
-msgstr "Kararı kullanıcı versin"
+msgstr "Kararı Kullanıcı Versin"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_GROUPS"
 msgid "Force passkey login for these groups"
-msgstr "Bu gruplar için geçiş anahtarıyla oturum açma zorunluluğu getir"
+msgstr "Bu Gruplar İçin Geçiş Anahtarıyla Oturum Açma Zorunluluğu Getir"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_SUPERUSER"
 msgid "Force passkey login for Superusers"
@@ -7925,15 +7862,15 @@ msgstr "Yöneticiler için geçiş anahtarıyla oturum açma zorunluluğu getir"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET"
 msgid "Allow self-service password reset"
-msgstr "Self servis şifre sıfırlamasına izin ver"
+msgstr "Kendi Kendine Şifre Sıfırlamasına İzin Ver"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_MINTIME"
 msgid "Minimum time between password reset requests (seconds)"
-msgstr "Şifre sıfırlama istekleri arasındaki en küçük süre (saniye)"
+msgstr "Şifre Sıfırlama İstekleri Arasındaki En Küçük Süre (Saniye)"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_MAXFAILS"
 msgid "Maximum failed password reset attempts"
-msgstr "Şifre sıfırlama denemelerinde izin verilen en çok başarısızlık sayısı"
+msgstr "Şifre Sıfırlama Denemelerinde İzin Verilen En Çok Başarısızlık Sayısı"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_MFA"
 msgid "Password reset removes MFA"
@@ -7961,7 +7898,7 @@ msgstr "Yöneticiler için şifre sıfırlama izni"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS"
 msgid "Password reset allowed for these groups"
-msgstr "Bu gruplar için şifre sıfırlama izni verilmiş"
+msgstr "Bu Gruplar İçin Şifre Sıfırlama İzni Verilmiş"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
 msgid ""
@@ -7974,7 +7911,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION"
 msgid "User registration"
-msgstr "Kullanıcı kaydı"
+msgstr "Kullanıcı Kaydı"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION_HELP"
 msgid ""
@@ -8473,7 +8410,7 @@ msgstr "Yöneticiler için çok faktörlü kimlik doğrulamayı zorla"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_FORCE_GROUPS"
 msgid "Force MFA for these Groups"
-msgstr "Bu gruplar için çok faktörlü kimlik doğrulamayı zorunlu kıl"
+msgstr "Bu Gruplar İçin Çok Faktörlü Kimlik Doğrulamayı Zorunlu Kıl"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_COUNTS_AS_LOGIN_FAILURE"
 msgid "MFA failure counts as login failure"
@@ -8482,7 +8419,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_MAX_TRIES"
 msgid "Maximum MFA tries"
-msgstr "En çok çok faktörlü kimlik doğrulama deneme sayısı"
+msgstr "En Çok Çok Faktörlü Kimlik Doğrulama Deneme Sayısı"
 
 msgctxt "PANOPTICON_TASKS_TITLE"
 msgid "Tasks"
@@ -8684,7 +8621,7 @@ msgstr "Joomla Eklenti Güncellemesi: Güncelleme Bulundu"
 #, phpformat
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSION_SECURITY_UPDATE_FOUND"
 msgid "Joomla! Extension Update: Security Update Found"
-msgstr "Joomla! Uzantı Güncellemesi: Güvenlik Güncellemesi Bulundu"
+msgstr "Joomla! Eklenti Güncellemesi: Güvenlik Güncellemesi Bulundu"
 
 msgctxt "PANOPTICON_MAILTEMPLATES_OPT_TYPE_EXTENSIONS_UPDATE_DONE"
 msgid "Joomla! Extension Update: Autoupdate Results"
@@ -8789,11 +8726,11 @@ msgstr "Güncelleme sonrası eylemler yürütülemedi."
 
 msgctxt "PANOPTICON_SELFUPDATE_ERR_TASKS_STAY_PAUSED"
 msgid "Scheduled tasks stay paused until an update completes successfully. They also resume when you open the dashboard, or when you use the Resume tasks anyway button on the self-update page."
-msgstr "Zamanlanmış görevler, bir güncelleme başarıyla tamamlanana kadar duraklatılmış kalır. Kontrol panelini açtığınızda veya otomatik güncelleme sayfasındaki “Görevleri yine de sürdür” düğmesini kullandığınızda da sürdürülürler."
+msgstr "Zamanlanmış görevler, bir güncelleme başarıyla tamamlanana kadar duraklatılmış halde kalır. Ayrıca, kontrol panelini açtığınızda veya kendi kendine güncelleme sayfasındaki 'Görevleri yine de devam ettir' düğmesini kullandığınızda da yeniden başlarlar."
 
 msgctxt "PANOPTICON_SELFUPDATE_ERR_POST_ONLY"
 msgid "This action can only be taken using the Resume tasks anyway button."
-msgstr "Bu işlem yalnızca “Görevleri yine de sürdür” düğmesiyle yapılabilir."
+msgstr "Bu işlem yalnızca 'Görevleri yine de devam ettir' düğmesi kullanılarak gerçekleştirilebilir."
 
 msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_HEAD"
 msgid "Scheduled tasks are paused"
@@ -8801,15 +8738,15 @@ msgstr "Zamanlanmış görevler duraklatıldı"
 
 msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_PAUSED_BODY"
 msgid "Scheduled tasks are paused because a Panopticon update did not complete. Run the update again to resume them. You can also resume them without updating; opening the dashboard does the same."
-msgstr "Panopticon güncellemesi tamamlanmadığı için zamanlanmış görevler duraklatıldı. Bunları sürdürmek için güncellemeyi yeniden çalıştırın. Güncelleme yapmadan da sürdürebilirsiniz; kontrol panelini açmak da aynı etkiyi yapar."
+msgstr "Bir Panopticon güncellemesi tamamlanamadığı için zamanlanmış görevler duraklatıldı. Görevleri yeniden başlatmak için güncellemeyi tekrar çalıştırın. Ayrıca, güncelleme yapmadan da görevleri devam ettirebilirsiniz; kontrol panelini açmak da aynı sonucu sağlar."
 
 msgctxt "PANOPTICON_SELFUPDATE_BTN_RESUME_TASKS"
 msgid "Resume tasks anyway"
-msgstr "Görevleri yine de sürdür"
+msgstr "Görevleri yine de devam ettir"
 
 msgctxt "PANOPTICON_SELFUPDATE_LBL_TASKS_RESUMED"
 msgid "Scheduled tasks were resumed although the update did not complete."
-msgstr "Güncelleme tamamlanmadığı halde zamanlanmış görevler sürdürüldü."
+msgstr "Güncelleme tamamlanmamış olmasına rağmen zamanlanmış görevler yeniden başlatıldı."
 
 msgctxt "PANOPTICON_SELFUPDATE_LBL_SUCCESS"
 msgid "Successfully updated Panopticon"
@@ -8817,15 +8754,15 @@ msgstr "Panopticon başarıyla güncellendi"
 
 msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_HEAD"
 msgid "One more step to finish the update"
-msgstr "Güncellemeyi bitirmek için bir adım daha"
+msgstr "Güncellemeyi tamamlamak için bir adım daha"
 
 msgctxt "PANOPTICON_SELFUPDATE_LBL_POSTINSTALL_CONFIRM_BODY"
 msgid "The new files have been installed, but the final update step has not run yet because your security token could not be verified. Click the button to finish the update."
-msgstr "Yeni dosyalar yüklendi ancak güvenlik belirteciniz doğrulanamadığı için güncellemenin son adımı henüz çalıştırılmadı. Güncellemeyi bitirmek için düğmeye tıklayın."
+msgstr "Yeni dosyalar yüklendi, ancak güvenlik belirteciniz doğrulanamadığı için son güncelleme adımı henüz gerçekleştirilmedi. Güncellemeyi tamamlamak için düğmeye tıklayın."
 
 msgctxt "PANOPTICON_SELFUPDATE_BTN_POSTINSTALL_CONFIRM"
 msgid "Finish the update"
-msgstr "Güncellemeyi bitir"
+msgstr "Güncellemeyi tamamlayın"
 
 msgctxt "PANOPTICON_SELFUPDATE_LBL_NOT_LOADED_HEAD"
 msgid "The updates cannot be loaded"
@@ -8966,22 +8903,22 @@ msgstr "Renk"
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_COLOUR_HELP"
 msgid "Colours the group's badge wherever it appears in the site lists. The text colour is chosen automatically for the best contrast against your chosen background. If you want an icon, add an emoji to the group's name instead — Panopticon deliberately does not support group icons."
-msgstr "Grubun rozetini site listelerinde göründüğü her yerde renklendirir. Metin rengi, seçtiğiniz arka planla en iyi karşıtlığı sağlayacak şekilde otomatik olarak belirlenir. Bir simge istiyorsanız bunun yerine grubun adına bir emoji ekleyin; Panopticon grup simgelerini bilerek desteklemez."
+msgstr "Site listelerinde nerede görünürse görünsün, grubun amblemini renklendirir. Metin rengi, seçtiğiniz arka plana göre en iyi kontrastı sağlayacak şekilde otomatik olarak belirlenir. Bir simge istiyorsanız, bunun yerine grubun adına bir emoji ekleyin — Panopticon, grup simgelerini kasıtlı olarak desteklememektedir."
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_COLOUR_NONE"
 msgid "No colour"
-msgstr "Renk yok"
+msgstr "Renk Yok"
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_COLOUR_CUSTOM"
 msgid "Custom colour"
-msgstr "Özel renk"
+msgstr "Özel Renk"
 
 #, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_COLOUR_PREVIEW_PLACEHOLDER"
 msgid "YOUR GROUP NAME GOES HERE"
-msgstr "GRUBUNUZUN ADI BURAYA GELİR"
+msgstr "BURAYA GRUBUNUZUN ADI GELECEK"
 
 #, phpformat
 msgctxt "PANOPTICON_COLOUR_BLUE"
@@ -8991,7 +8928,7 @@ msgstr "Mavi"
 #, phpformat
 msgctxt "PANOPTICON_COLOUR_INDIGO"
 msgid "Indigo"
-msgstr "Çivit mavisi"
+msgstr "İndigo"
 
 #, phpformat
 msgctxt "PANOPTICON_COLOUR_PURPLE"
@@ -9026,7 +8963,7 @@ msgstr "Yeşil"
 #, phpformat
 msgctxt "PANOPTICON_COLOUR_TEAL"
 msgid "Teal"
-msgstr "Deniz yeşili"
+msgstr "Turkuaz"
 
 #, phpformat
 msgctxt "PANOPTICON_COLOUR_CYAN"
@@ -9227,7 +9164,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD"
 msgid "Password"
-msgstr "Parola"
+msgstr "Şifre"
 
 msgctxt "PANOPTICON_USERS_LBL_FIELD_PASSWORD2"
 msgid "Confirm Password"
@@ -9294,24 +9231,22 @@ msgstr "Tablo"
 
 msgctxt "PANOPTICON_USERS_LBL_FIELD_MAIN_LAYOUT_OPT_DASHBOARD"
 msgid "Dashboard"
-msgstr "Yönetim Paneli"
+msgstr "Kontrol Paneli"
 
 msgctxt "PANOPTICON_USERS_LBL_FIELD_MAIN_LAYOUT_HELP"
 msgid ""
 "The Dashboard layout is simpler to understand, but uses more browser resources."
-msgstr ""
-"Yönetim Paneli düzeninin anlaşılması daha kolaydır ancak daha fazla tarayıcı "
-"kaynağı kullanır."
+msgstr "Kontrol paneli düzeninin anlaşılması daha kolaydır ancak daha fazla tarayıcı kaynağı kullanır."
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_STICKY_CHROME"
 msgid "Sticky header and toolbar"
-msgstr "Sabit başlık ve araç çubuğu"
+msgstr "Sabit Başlık ve Araç Çubuğu"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_STICKY_CHROME_OPT_DEFAULT"
 msgid "Use Default"
-msgstr "Varsayılanı Kullan"
+msgstr "Varsayılan Kullanılsın"
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_STICKY_CHROME_OPT_YES"
@@ -9326,7 +9261,7 @@ msgstr "Hayır"
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_FIELD_STICKY_CHROME_HELP"
 msgid "Keep the header and the toolbar pinned to the top of the page when scrolling, so that the toolbar buttons remain reachable on long pages."
-msgstr "Sayfa kaydırılırken başlığı ve araç çubuğunu sayfanın üstüne sabit tutar; böylece uzun sayfalarda araç çubuğu düğmelerine erişilebilir kalır."
+msgstr "Sayfayı kaydırırken başlığı ve araç çubuğunu sayfanın en üstünde sabit tutun; böylece uzun sayfalarda araç çubuğundaki düğmelere kolayca erişilebilir."
 
 msgctxt "PANOPTICON_USERS_LBL_FORCED_MFA_NEEDED"
 msgid ""
@@ -9517,13 +9452,7 @@ msgstr "Üçüncü Taraf Yazılım Dahil"
 
 msgctxt "PANOPTICON_ABOUT_LBL_3PD_SOFTWARE_ABOUT"
 msgid "Software is not made in a vacuum, or by virgin birth. We build upon the work of other people and organisations who have kindly provided their software libraries under a permissive licence. Below, you can find the third party software which is included in Akeeba Panopticon, its version numbers, and its integrity checksum - essentially a Software Bill Of Materials (SBOM) which you might need for compliance reasons."
-msgstr ""
-"Yazılım bir boşlukta ya da bakir bir doğumla yapılmaz. Yazılım kütüphanelerini "
-"izin verilen bir lisans altında sağlama nezaketini gösteren diğer kişi ve "
-"kuruluşların çalışmaları üzerine inşa ediyoruz. Aşağıda, Akeeba Panopticon'a "
-"dahil olan üçüncü taraf yazılımları, sürüm numaralarını ve bütünlük sağlama "
-"toplamını bulabilirsiniz - esasen uyumluluk nedenleriyle ihtiyaç duyabileceğiniz "
-"bir Yazılım Malzeme Listesi (SBOM)."
+msgstr "Yazılım, boşlukta veya bakire doğumuyla ortaya çıkmaz. Diğer kişi ve kuruluşların, izin verici bir lisans altında yazılım kütüphanelerini nazikçe sağladıkları çalışmalarından yararlanırız. Aşağıda, Akeeba Panopticon'a dahil edilen üçüncü taraf yazılımları, sürüm numaralarını ve bütünlük kontrol toplamını (esas olarak uyumluluk nedenleriyle ihtiyaç duyabileceğiniz bir Yazılım Malzeme Listesi - SBOM) bulabilirsiniz."
 
 msgctxt "PANOPTICON_ABOUT_LBL_PHP_DEPS"
 msgid "PHP Dependencies"
@@ -9657,8 +9586,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_BACKUPTASKS_LBL_DESCRIPTION_DEFAULT"
 msgid "Scheduled remote backup with Panopticon taken on {DATE_FORMAT_LC7}"
-msgstr ""
-"Panopticon ile zamanlanmış uzaktan yedekleme {DATE_FORMAT_LC7} tarihinde alındı"
+msgstr "Panopticon İle Zamanlanmış Uzaktan Yedekleme. {DATE_FORMAT_LC7} tarihinde alındı."
 
 msgctxt "PANOPTICON_BACKUPTASKS_LBL_SCHEDULE"
 msgid "Schedule"
@@ -10092,11 +10020,11 @@ msgstr "Elle Taramaları Listeleme"
 
 msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE"
 msgid "Core File Integrity Check Schedules"
-msgstr "Temel Dosya Bütünlüğü Kontrolü Zamanlamaları"
+msgstr "Temel Dosya Bütünlüğü Denetim Zamanlaması"
 
 msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE_NEW"
 msgid "New Checksum Check Schedule"
-msgstr "Yeni Sağlama Toplamı Kontrol Takvimi"
+msgstr "Yeni Sağlama Toplamı Denetim Takvimi"
 
 msgctxt "PANOPTICON_CHECKSUMTASKS_TITLE_EDIT"
 msgid "Edit a Checksum Check Schedule"
@@ -10241,11 +10169,11 @@ msgstr "Son Denetim: %s"
 
 msgctxt "PANOPTICON_CORECHECKSUMS_LBL_ALL_CLEAN"
 msgid "All core files are intact. No modifications detected."
-msgstr "Tüm çekirdek dosyalar sağlamdır. Herhangi bir değişiklik tespit edilmedi."
+msgstr "Tüm temel dosyalar sağlamdır. Herhangi bir değişiklik tespit edilmedi."
 
 msgctxt "PANOPTICON_CORECHECKSUMS_LBL_FOUND_MODIFIED"
 msgid "%d modified core file(s) detected"
-msgstr "%d adet değiştirilmiş çekirdek dosyası tespit edildi"
+msgstr "%d adet değiştirilmiş temel dosya tespit edildi."
 
 msgctxt "PANOPTICON_CORECHECKSUMS_LBL_FILE_PATH"
 msgid "File Path"
@@ -10476,7 +10404,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE"
 msgid "<p class=\"alert alert-info\">The messages appearing above and below the code area can be customised by overriding the language strings <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code>.</p>"
-msgstr "<p class=\"alert alert-info\">Kod alanının üstünde ve altında görünen mesajlar, <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> ve <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code> dil dizeleri geçersiz kılınarak özelleştirilebilir.</p>"
+msgstr "<p class=\"alert alert-info\">Kod alanının üstünde ve altında görünen mesajlar, <code>PANOPTICON_MFA_LBL_PREMESSAGE</code> ve <code>PANOPTICON_MFA_FIXED_LBL_POSTMESSAGE</code> dil dizelerini geçersiz kılarak özelleştirilebilir.</p>"
 
 msgctxt "PANOPTICON_MFA_FIXED_LBL_DEFAULTTITLE"
 msgid "Fixed Code"
@@ -10492,7 +10420,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE"
 msgid "<p class=\"alert alert-info\">The messages appearing above and below the setup area can be customised by overriding the language strings <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> and <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code></p>"
-msgstr "<p class=\"alert alert-info\">Kurulum alanının üstünde ve altında görünen mesajlar, <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> ve <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code> dil dizeleri geçersiz kılınarak özelleştirilebilir</p>"
+msgstr "<p class=\"alert alert-info\">Kurulum alanının üstünde ve altında görünen mesajlar, <code>PANOPTICON_MFA_FIXED_LBL_SETUP_PREMESSAGE</code> ve <code>PANOPTICON_MFA_FIXED_LBL_SETUP_POSTMESSAGE</code> dil dizelerini geçersiz kılarak özelleştirilebilir.</p>"
 
 msgctxt "PANOPTICON_MFA_FIXED_ERR_EMPTYCODE"
 msgid "Your fixed code cannot be empty."
@@ -10987,7 +10915,7 @@ msgstr "Geçersiz eklenti seçimi."
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_TITLE"
 msgid "Extensions"
-msgstr "Uzantılar"
+msgstr "Eklentiler"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_SITE"
@@ -11012,17 +10940,17 @@ msgstr "– PHP Sürümü –"
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_NAME"
 msgid "Extension Name"
-msgstr "Uzantı Adı"
+msgstr "Eklenti Adı"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_NAME_SELECT"
 msgid "– Extension Name –"
-msgstr "– Uzantı Adı –"
+msgstr "– Eklenti Adı –"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_AUTHOR"
 msgid "Extension Author"
-msgstr "Uzantı Yazarı"
+msgstr "Eklenti Yazarı"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_AUTHOR_SELECT"
@@ -11032,27 +10960,27 @@ msgstr "– Yazar –"
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_AUTHOR_URL"
 msgid "Author URL"
-msgstr "Yazar URL'si"
+msgstr "Yazar Bağlantısı"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_AUTHOR_URL_SELECT"
 msgid "– Author URL –"
-msgstr "– Yazar URL'si –"
+msgstr "– Yazar Bağlantısı –"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_AUTHOR_EMAIL"
 msgid "Author Email"
-msgstr "Yazar E-postası"
+msgstr "Yazar E-Postası"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_EXT_AUTHOR_EMAIL_SELECT"
 msgid "– Author Email –"
-msgstr "– Yazar E-postası –"
+msgstr "– Yazar E-Postası –"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_TABLE_COMMENT"
 msgid "Table of all installed extensions"
-msgstr "Yüklü tüm uzantıların tablosu"
+msgstr "Yüklü Tüm Eklentilerin Listesi"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_FIELD_SITE"
@@ -11062,7 +10990,7 @@ msgstr "Site"
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_FIELD_EXTENSION"
 msgid "Extension"
-msgstr "Uzantı"
+msgstr "Eklenti"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_FIELD_VERSION"
@@ -11072,32 +11000,32 @@ msgstr "Sürüm"
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_INSTALLED_VERSION"
 msgid "Installed Version"
-msgstr "Yüklü sürüm"
+msgstr "Yüklenmiş Sürüm"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_INSTALLED_VERSION_SELECT"
 msgid "– Installed Version –"
-msgstr "– Yüklü sürüm –"
+msgstr "– Yüklenmiş Sürüm –"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_VERSION_STATUS"
 msgid "Version Status"
-msgstr "Sürüm durumu"
+msgstr "Sürüm Durumu"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_VERSION_STATUS_SELECT"
 msgid "– Version Status –"
-msgstr "– Sürüm durumu –"
+msgstr "– Sürüm Durumu –"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_VERSION_STATUS_OUTDATED"
 msgid "Update available"
-msgstr "Güncelleme mevcut"
+msgstr "Güncelleme Mevcut"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_LBL_VERSION_STATUS_NOT_HIGHEST"
 msgid "Not the highest installed version"
-msgstr "Yüklü en yüksek sürüm değil"
+msgstr "Yüklü olan en yüksek sürüm değil"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONS_BTN_RESET"
@@ -11316,7 +11244,7 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_UPLOAD_TOO_LARGE"
 msgid "The package file you selected is larger than this server's upload size limit. Please ask your host to increase the PHP <code>upload_max_filesize</code> and <code>post_max_size</code> settings, or install the extension from a download URL instead."
-msgstr "Seçtiğiniz paket dosyası bu sunucunun yükleme boyutu sınırından daha büyük. Lütfen barındırma sağlayıcınızdan PHP <code>upload_max_filesize</code> ve <code>post_max_size</code> ayarlarını artırmasını isteyin veya bunun yerine eklentiyi bir indirme URL'sinden yükleyin."
+msgstr "Seçtiğiniz paket dosyası, bu sunucunun yükleme boyutu sınırından daha büyük. Lütfen barındırma sağlayıcınızdan PHP <code>upload_max_filesize</code> ve <code>post_max_size</code> ayarlarını artırmasını isteyin veya eklentiyi bunun yerine bir indirme bağlantısından yükleyin."
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_UPLOAD_PARTIAL"
@@ -11326,12 +11254,12 @@ msgstr "Paket dosyası yalnızca kısmen yüklendi. Lütfen tekrar deneyin."
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_UPLOAD_FAILED"
 msgid "The package file could not be uploaded (PHP upload error code %d). Please try again, or install the extension from a download URL instead."
-msgstr "Paket dosyası yüklenemedi (PHP yükleme hata kodu %d). Lütfen tekrar deneyin veya eklentiyi bir indirme URL'sinden yükleyin."
+msgstr "Paket dosyası yüklenemedi (PHP yükleme hata kodu %d). Lütfen tekrar deneyin ya da eklentiyi indirme bağlantısından yükleyin."
 
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_POST_TOO_LARGE"
 msgid "The package file you selected is too large to submit. It exceeds this server's <code>post_max_size</code> limit, so it was rejected before it could be uploaded. Please ask your host to increase the PHP <code>post_max_size</code> and <code>upload_max_filesize</code> settings, or install the extension from a download URL instead."
-msgstr "Seçtiğiniz paket dosyası gönderilemeyecek kadar büyük. Bu sunucunun <code>post_max_size</code> sınırını aştığı için yüklenmeden önce reddedildi. Lütfen barındırma sağlayıcınızdan PHP <code>post_max_size</code> ve <code>upload_max_filesize</code> ayarlarını artırmasını isteyin veya bunun yerine eklentiyi bir indirme URL'sinden yükleyin."
+msgstr "Seçtiğiniz paket dosyası gönderilemeyecek kadar büyük. Bu sunucunun <code>post_max_size</code> sınırını aştığı için yüklenmeden önce reddedildi. Lütfen barındırma sağlayıcınızdan PHP <code>post_max_size</code> ve <code>upload_max_filesize</code> ayarlarını artırmasını isteyin veya eklentiyi bir indirme bağlantısından yükleyin."
 
 msgctxt "PANOPTICON_EXTENSIONINSTALL_TABLE_COMMENT"
 msgid "Table of selected sites for extension installation"
@@ -11612,7 +11540,7 @@ msgstr "Veritabanı Güncellemeleri"
 
 msgctxt "PANOPTICON_DBTOOLS_LBL_INFO_HEAD"
 msgid "How do I restore database backups?"
-msgstr "Veritabanı yedeklerini nasıl geri yüklerim?"
+msgstr "Veri Tabanı Yedeklerini Nasıl Geri Yüklerim?"
 
 msgctxt "PANOPTICON_DBTOOLS_LBL_INFO_BODY"
 msgid ""
@@ -11840,11 +11768,11 @@ msgstr "Temel dosya bütünlüğü denetimi gerçekleştirildi"
 
 msgctxt "PANOPTICON_REPORTS_LBL_CORECHECKSUMS_FAILED"
 msgid "Core file integrity check failed"
-msgstr "Çekirdek dosya bütünlüğü denetimi başarısız oldu"
+msgstr "Temel dosya bütünlüğü denetimi başarısız oldu"
 
 msgctxt "PANOPTICON_REPORTS_LBL_CORECHECKSUMS_MODIFIED_COUNT"
 msgid "%d modified core file(s) detected"
-msgstr "%d adet değiştirilmiş çekirdek dosyası tespit edildi"
+msgstr "%d adet değiştirilmiş temel dosyası belirlendi"
 
 msgctxt "PANOPTICON_REPORTS_LBL_MISC"
 msgid "Miscellaneous Action"
@@ -12480,7 +12408,7 @@ msgstr "Sitenizden geçiş anahtarı kayıt bilgileri alınamıyor."
 
 msgctxt "PANOPTICON_PASSKEYS_BTN_LOGIN"
 msgid "Passkey login"
-msgstr "Geçiş anahtarıyla giriş"
+msgstr "Geçiş Anahtarıyla Giriş"
 
 msgctxt "PANOPTICON_POLICIES_TITLE"
 msgid "Legal Policies"
@@ -12876,7 +12804,7 @@ msgstr "[SITE_NAME] için bir eklenti güncellemesi mevcut."
 #, phpformat
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSION_SECURITY_UPDATE_FOUND"
 msgid "A security update ([SECURITY_LEVEL]) of [EXTENSION_NAME] is available for [SITE_NAME]."
-msgstr "[SITE_NAME] için [EXTENSION_NAME] uzantısının bir güvenlik güncellemesi ([SECURITY_LEVEL]) mevcut."
+msgstr "[SITE_NAME] için [EXTENSION_NAME] eklentisinin bir güvenlik güncellemesi ([SECURITY_LEVEL]) mevcut."
 
 msgctxt "PANOPTICON_WEBPUSH_BODY_EXTENSIONS_UPDATE_DONE"
 msgid "Extensions have been updated on [SITE_NAME]."
@@ -12913,7 +12841,7 @@ msgstr "Panopticon'un yeni bir sürümü yayımlandı."
 
 msgctxt "PANOPTICON_WEBPUSH_BODY_CORE_CHECKSUMS_FOUND"
 msgid "Modified core files detected on [SITE_NAME]."
-msgstr "[SITE_NAME] adresinde değiştirilmiş çekirdek dosyaları tespit edildi."
+msgstr "[SITE_NAME] adresinde değiştirilmiş temel dosyalar tespit edildi."
 
 msgctxt "PANOPTICON_WEBPUSH_BODY_SITE_DOWN"
 msgid "[SITE_NAME] appears to be down."
@@ -12976,10 +12904,7 @@ msgid ""
 "API tokens grant access to your Panopticon installation. Treat them like "
 "passwords: do not share them, do not commit them to version control, and revoke "
 "any tokens you no longer need."
-msgstr ""
-"API belirteçleri, Panopticon kurulumunuza erişim sağlar. Bunları şifreler gibi "
-"değerlendirin: paylaşmayın, sürüm kontrol sistemine eklemeyin ve artık "
-"ihtiyacınız olmayan belirteçleri iptal edin."
+msgstr "API belirteçleri, Panopticon kurulumunuza erişim sağlar. Bunları şifreler gibi değerlendirin: Paylaşmayın, sürüm kontrol sistemine eklemeyin ve artık ihtiyacınız olmayan belirteçleri iptal edin."
 
 msgctxt "PANOPTICON_APITOKENS_LBL_NEW_TOKEN_DESCRIPTION"
 msgid "New token description"
@@ -13118,7 +13043,7 @@ msgstr ""
 
 msgctxt "PANOPTICON_APITOKENS_LBL_EXPIRES"
 msgid "Expires"
-msgstr "Süresi Doluyor"
+msgstr "Süre Sonu"
 
 msgctxt "PANOPTICON_APITOKENS_LBL_EXPIRES_NEVER"
 msgid "Never"
@@ -13327,15 +13252,11 @@ msgid ""
 "Override the global API token limit for users in this group. Leave empty to use "
 "the global default. Set to 0 to deny API access to group members (unless another "
 "group they belong to grants a higher limit)."
-msgstr ""
-"Bu gruptaki kullanıcılar için genel API belirteci sınırını geçersiz kılın. Genel "
-"varsayılan değeri kullanmak için bu alanı boş bırakın. Grup üyelerinin API "
-"erişimini engellemek için 0 olarak ayarlayın (tabii ki, üye oldukları başka bir "
-"grup daha yüksek bir sınır vermiyorsa)."
+msgstr "Bu gruptaki kullanıcılar için genel API belirteç sınırını geçersiz kılın. Genel varsayılan değeri kullanmak için bu alanı boş bırakın. Grup üyelerinin API erişimini engellemek için 0 olarak ayarlayın (tabii ki, üye oldukları başka bir grup daha yüksek bir sınır vermiyorsa)."
 
 msgctxt "PANOPTICON_GROUPS_FIELD_API_TOKEN_LIMIT_PLACEHOLDER"
 msgid "(Use global default)"
-msgstr "(genel varsayılanı kullanılsın)"
+msgstr "(Genel Varsayılanı Kullan)"
 
 msgctxt "PANOPTICON_LBL_APITOKEN_COPIED"
 msgid "The API token has been copied."
@@ -13408,11 +13329,11 @@ msgstr "Hemen"
 
 msgctxt "PANOPTICON_SITES_OPT_CONFIG_EXTENSIONS_UPDATE_WHEN_TIME"
 msgid "Time of Day"
-msgstr "Günün Bir Saatinde"
+msgstr "Günün Saati"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX"
 msgid "Maximum tokens per user"
-msgstr "Kullanıcı başına en fazla belirteç sayısı"
+msgstr "Kullanıcı Başına En Fazla Belirteç Sayısı"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_API_TOKENS_PER_USER_MAX_HELP"
 msgid ""
@@ -13456,23 +13377,15 @@ msgid ""
 "the same capabilities as the JSON API. Each request authenticates with a "
 "Panopticon API token sent as a Bearer Authorization header, and an agent can "
 "only see and do what the token\'s owner could through the API."
-msgstr ""
-"Model Bağlam Protokolü (MCP) sunucusu; Claude Code, Claude Desktop, Codex, "
-"Cursor veya VS Code gibi yapay zeka ajanlarının ve sohbet botlarının, JSON API "
-"ile aynı yetenekleri kullanarak Panopticon\'u yönetmesine olanak tanır. Her "
-"istek, Bearer Authorization başlığı olarak gönderilen bir Panopticon API "
-"belirteci ile kimlik doğrular; bir ajan yalnızca belirtecin sahibinin API "
-"üzerinden görebileceği ve yapabileceği şeyleri görebilir ve yapabilir."
+msgstr "Model Bağlam Protokolü (MCP) sunucusu, Claude Code, Claude Desktop, Codex, Cursor veya VS Code gibi yapay zeka araçlarını ve sohbet botlarının, JSON API'siyle aynı yetenekleri kullanarak Panopticon'u çalıştırmasına olanak tanır. Her istek, Bearer Authorization başlığı olarak gönderilen bir Panopticon API belirteciyle kimlik doğrulaması yapar ve bir araç yalnızca belirtecin sahibinin API aracılığıyla görebileceği ve yapabileceği işlemleri görebilir ve gerçekleştirebilir."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MCP_ENABLED"
 msgid "Enable the MCP server"
-msgstr "MCP Sunucusunu Etkinleştirme"
+msgstr "MCP Sunucusunu Etkinleştirin"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MCP_ENABLED_HELP"
 msgid "When disabled (the default) the MCP endpoint responds as if it does not exist."
-msgstr ""
-"Devre dışı bırakıldığında (varsayılan durum), MCP uç noktası sanki mevcut "
-"değilmiş gibi yanıt verir."
+msgstr "Devre dışı bırakıldığında (varsayılan ayar), MCP uç noktası sanki mevcut değilmiş gibi yanıt verir."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MCP_ENDPOINT"
 msgid "MCP endpoint URL"
@@ -13482,14 +13395,11 @@ msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MCP_ENDPOINT_HELP"
 msgid ""
 "Configure your AI tool to use this URL as a Streamable HTTP MCP server, with "
 "an <code>Authorization: Bearer &lt;your API token&gt;</code> header."
-msgstr ""
-"Yapay zeka aracınızı, bu bağlantıyı <code>Authorization: Bearer &lt;API "
-"belirteciniz&gt;</code> başlığıyla bir Streamable HTTP MCP sunucusu olarak "
-"kullanacak şekilde yapılandırın."
+msgstr "AI aracınızı, bu bağlantıyı Streamable HTTP MCP sunucusu olarak kullanacak şekilde yapılandırın; bu sırada <code>Authorization: Bearer &lt;API Belirteciniz&gt;</code> başlığını ekleyin."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MCP_DISALLOWED_TOOLS"
 msgid "Globally disabled tools"
-msgstr "Genel Olarak Devre Dışı Bırakılan Araçlar"
+msgstr "Genel Olarak Devre Dışı Bırakılmış Araçlar"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MCP_DISALLOWED_TOOLS_HELP"
 msgid ""
@@ -13497,12 +13407,7 @@ msgid ""
 "regardless of user, token, or group. This is the absolute kill-switch (for "
 "example, list <code>get_sysconfig</code> here to keep system configuration "
 "entirely out of MCP). Leave empty to allow all tools."
-msgstr ""
-"Kullanıcı, belirteç veya gruptan bağımsız olarak hiç kimseye asla sunulmayan "
-"MCP araç adlarının virgülle ayrılmış bir listesi. Bu, mutlak bir acil kapatma "
-"anahtarıdır (örneğin, sistem yapılandırmasını MCP\'nin tamamen dışında tutmak "
-"için buraya <code>get_sysconfig</code> yazın). Tüm araçlara izin vermek için "
-"bu alanı boş bırakın."
+msgstr "Kullanıcı, belirteç veya gruba bakılmaksızın hiç kimseye gösterilmeyen MCP araç adlarının virgülle ayrılmış listesi. Bu, mutlak kapatma düğmesidir (örneğin, sistem yapılandırmasını MCP'den tamamen uzak tutmak için buraya <code>get_sysconfig</code> yazın). Tüm araçlara izin vermek için boş bırakın."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MCP_AVAILABLE_TOOLS"
 msgid "Available tools"
@@ -13510,11 +13415,11 @@ msgstr "Kullanılabilir Araçlar"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_SUBHEAD_CHECKSUMS"
 msgid "Core File Integrity"
-msgstr "Çekirdek Dosya Bütünlüğü"
+msgstr "Temel Dosya Bütünlüğü"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CHECKSUMS_BASE_URL"
 msgid "Checksums source base URL"
-msgstr "Sağlama Toplamları Kaynak Taban Bağlantısı"
+msgstr "Kaynak Sağlama Toplamları Temel Bağlantısı"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CHECKSUMS_BASE_URL_HELP"
 msgid ""
@@ -13525,19 +13430,11 @@ msgid ""
 "<code>/joomla/&lt;version&gt;/sha256_squash.json.gz</code> or "
 "<code>/wordpress/&lt;version&gt;/sha256_squash.json.gz</code> to this base "
 "URL. Do not include a trailing slash or the CMS name."
-msgstr ""
-"Panopticon Connector eklentisinin, Çekirdek Dosya Bütünlüğü kontrolü için "
-"referans sağlama toplamlarını indirmek üzere kullandığı taban bağlantı. "
-"Varsayılan <code>https://getpanopticon.com/checksums</code> bağlantısını "
-"kullanmak için bu alanı boş bırakın. Kendi ayna sunucunuzu barındırıyorsanız, "
-"aynı düzeni sunması gerekir: Connector, bu taban bağlantıya "
-"<code>/joomla/&lt;sürüm&gt;/sha256_squash.json.gz</code> veya "
-"<code>/wordpress/&lt;sürüm&gt;/sha256_squash.json.gz</code> ekler. Sonuna "
-"eğik çizgi veya CMS adı eklemeyin."
+msgstr "Panopticon bağlayıcılarının Temel Dosya Bütünlüğü kontrolü için referans sağlama toplamlarını indirmek üzere kullandığı temel bağlantı. Varsayılan <code>https://getpanopticon.com/checksums</code> adresini kullanmak için boş bırakın. Kendi aynanızı barındırıyorsanız, aynı düzeni sunmalıdır: bağlayıcı bu temel bağlantıya <code>/joomla/&lt;sürüm&gt;/sha256_squash.json.gz</code> veya <code>/wordpress/&lt;sürüm&gt;/sha256_squash.json.gz</code> ekler. Sondaki eğik çizgiyi veya CMS adını eklemeyin."
 
 msgctxt "PANOPTICON_GROUPS_FIELD_MCP_DISALLOWED_TOOLS"
 msgid "Disabled MCP tools"
-msgstr "Devre Dışı Bırakılan MCP Araçları"
+msgstr "Devre Dışı Bırakılmış MCP Araçları"
 
 msgctxt "PANOPTICON_GROUPS_FIELD_MCP_DISALLOWED_TOOLS_HELP"
 msgid ""
@@ -13546,23 +13443,17 @@ msgid ""
 "a user when EVERY group they belong to disables it. This is the opposite of "
 "Joomla\'s “deny wins” logic. The globally disabled tools list in System "
 "Configuration always takes precedence."
-msgstr ""
-"Bu grubun üyelerinin KULLANMAMASI gereken MCP araçları. Önemli: kullanıcının "
-"gruplarından HERHANGİ biri bir araca izin veriyorsa erişim verilir. Bir araç, "
-"yalnızca kullanıcının üye olduğu HER grup onu devre dışı bıraktığında "
-"engellenir. Bu, Joomla\'nın “reddetme kazanır” mantığının tam tersidir. "
-"Sistem Yapılandırması\'ndaki genel olarak devre dışı bırakılan araçlar "
-"listesi her zaman önceliklidir."
+msgstr "Bu grubun üyelerinin KULLANAMAYACAĞI MCP araçları. Önemli: Bir kullanıcının gruplarından HERHANGİ BİRİ bir araca izin verirse erişim izni verilir. Bir araç, yalnızca ait olduğu HER grup onu devre dışı bıraktığında kullanıcı için engellenir. Bu, Joomla'nın reddetmek kazandırır mantığının tam tersidir. Sistem Yapılandırmasındaki genel olarak devre dışı bırakılmış araçlar listesi her zaman önceliklidir."
 
 #, phpformat
 msgctxt "PANOPTICON_REPORTS_LBL_FILTER_ACTIONS"
 msgid "Filter by action"
-msgstr "Eyleme göre filtrele"
+msgstr "Eyleme göre filtreleyin"
 
 #, phpformat
 msgctxt "PANOPTICON_REPORTS_LBL_SITE_ACTION"
 msgid "Site action"
-msgstr "Site eylemi"
+msgstr "Site Eylemi"
 
 #, phpformat
 msgctxt "PANOPTICON_EXTSECURITY_LBL_LEVEL_LOW"

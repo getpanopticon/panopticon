@@ -350,3 +350,36 @@ Colour | Renk |
 ## Core file integrity status pass
 Core Integrity | Çekirdek Bütünlüğü | Short column heading
 most recent check attempt | son denetim girişimi | 
+
+## Human revisions (PR #1121)
+Revisions by the Turkish translator. These supersede earlier entries, including the "Extension" rows under "CMS / Sites" and the "Core File Integrity" rows. Older renderings are still present in strings the translator did not touch.
+
+English Term | Turkish Translation | Notes
+-------------|---------------------|-------
+Extension / Extensions | Eklenti / Eklentiler | Supersedes "Uzantı"; same word as WordPress "plugin"
+Extension Name | Eklenti Adı |
+Extension Author | Eklenti Yazarı |
+Core (files, integrity, updates) | Temel | Supersedes "Çekirdek", e.g. "Temel dosyalar"
+Core File Integrity | Temel Dosya Bütünlüğü |
+Core Integrity | Temel Bütünlük | Short column heading
+check (verify) | denetlemek / denetim | Preferred over "kontrol etmek" / "kontrol"
+Run Check | Denetleyin |
+benchmark | değerlendirme | Supersedes "karşılaştırma"
+extraction (script, endpoint) | dosya ayıklama | e.g. "dosya ayıklama betiği", "dosya ayıklama komut dosyası"
+sleep / maintenance mode | kip | e.g. "uyku kipi"; "mod" still occurs
+Dashboard | Kontrol Paneli | Supersedes "Yönetim Paneli" for the main layout
+Table (layout) | Tablo | Not "Sekme", which means "tab"
+Password (user field) | Şifre | The login page still uses "Parola"
+Author URL | Yazar Bağlantısı |
+Installed Version | Yüklenmiş Sürüm |
+reschedule (update) | yeniden planlamak | Supersedes "yeniden zamanlamak"
+resume (tasks) | devam ettirmek / yeniden başlatmak |
+toolbar actions | araç çubuğu işlevleri |
+reverse proxy | ters proxy | Supersedes "ters vekil sunucu"
+Self-service (password reset) | Kendi Kendine | "Self servis kullanıcılar" for self-service users
+badge (group) | amblem |
+Forbidden IP Ranges | Engellenen IP Aralıkları | Field label
+Indigo | İndigo | Colour name
+Teal | Turkuaz | Colour name
+Expires (column heading) | Süre Sonu |
+Buttons and field labels | Title Case, polite imperative (-in / -yin) | e.g. "IP Aralığı Ekleyin", "Güncellemeyi Tamamlayın"
