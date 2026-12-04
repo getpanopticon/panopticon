@@ -353,7 +353,7 @@ most recent check attempt | son denetim girişimi |
 
 English Term | Turkish Translation | Notes
 -------------|---------------------|-------
-core (files, integrity, updates) | temel | e.g. "temel dosyalar", "temel güncellemeler"
+core (files, integrity, checksums) | temel | e.g. "temel dosyalar"
 benchmark | değerlendirme |
 extraction (of update files) | dosya ayıklama |
 Dashboard | Kontrol Paneli | A site's administrator backend stays "yönetim paneli"
@@ -378,6 +378,7 @@ English Term | Turkish Translation | Notes
 check (verify) | denetlemek / kontrol etmek |
 sleep mode | uyku modu / uyku kipi |
 Secret Word | Gizli Sözcük / Gizli Kelime | Akeeba Backup
+core update | çekirdek güncellemesi / temel güncelleme | Prefer "çekirdek güncellemesi" for new strings: "temel güncelleme" can read as "basic update"
 
 ## Files and Uploads
 
