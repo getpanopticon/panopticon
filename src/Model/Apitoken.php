@@ -361,7 +361,9 @@ class Apitoken extends DataModel
 			return $globalDefault;        // No group overrides → use global.
 		}
 
-		return max(...$groupLimits);      // Group overrides present → highest wins.
+		// Group overrides present → highest wins. Pass the array itself: spreading a one-element array
+		// calls max() with a single int, which is a TypeError (gh-1123).
+		return max($groupLimits);
 	}
 
 	/**
