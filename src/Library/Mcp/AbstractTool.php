@@ -103,12 +103,55 @@ abstract class AbstractTool implements McpToolInterface
 	 * Load a site by ID, enforcing the same per-site ACL as the API.
 	 *
 	 * @param   int     $id         The site ID.
-	 * @param   string  $privilege  The required privilege (e.g. 'read', 'run', 'admin').
+	 * @param   string  $privilege  The required privilege: 'view', 'run' or 'admin'.
 	 *
 	 * @return  Site
 	 * @since   2.2.0
 	 */
 	protected function getSiteWithPermission(int $id, string $privilege): Site
+	{
+		$site = $this->loadSite($id);
+		$user = $this->getUser();
+
+		if (!$user->getPrivilege('panopticon.super') && !$user->authorise('panopticon.' . $privilege, $id))
+		{
+			throw new \RuntimeException(sprintf('You do not have permission to access site %d.', $id));
+		}
+
+		return $site;
+	}
+
+	/**
+	 * Load a site by ID for reading its information. Requires the `view` privilege on it, or being its creator.
+	 *
+	 * Do NOT use this for anything which changes the site; use getSiteWithPermission() instead.
+	 *
+	 * @param   int  $id  The site ID.
+	 *
+	 * @return  Site
+	 * @since   2.5.1
+	 */
+	protected function getReadableSite(int $id): Site
+	{
+		$site = $this->loadSite($id);
+
+		if (!$this->getUser()->canReadSite($site))
+		{
+			throw new \RuntimeException(sprintf('You do not have permission to access site %d.', $id));
+		}
+
+		return $site;
+	}
+
+	/**
+	 * Load a site by ID, without checking privileges.
+	 *
+	 * @param   int  $id  The site ID.
+	 *
+	 * @return  Site
+	 * @since   2.5.1
+	 */
+	private function loadSite(int $id): Site
 	{
 		/** @var Site $site */
 		$site = $this->container->mvcFactory->makeTempModel('Site');
@@ -120,13 +163,6 @@ abstract class AbstractTool implements McpToolInterface
 		catch (\Throwable)
 		{
 			throw new \RuntimeException(sprintf('Site %d was not found.', $id));
-		}
-
-		$user = $this->getUser();
-
-		if (!$user->getPrivilege('panopticon.super') && !$user->authorise('panopticon.' . $privilege, $id))
-		{
-			throw new \RuntimeException(sprintf('You do not have permission to access site %d.', $id));
 		}
 
 		return $site;

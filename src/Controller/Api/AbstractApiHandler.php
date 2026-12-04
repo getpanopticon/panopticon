@@ -318,12 +318,58 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	 * Load a site by ID, checking per-site ACL privileges.
 	 *
 	 * @param   int     $id         The site ID.
-	 * @param   string  $privilege  The required privilege (e.g. 'read', 'run', 'admin').
+	 * @param   string  $privilege  The required privilege: 'view', 'run' or 'admin'.
 	 *
 	 * @return  Site  The loaded site model.
 	 * @since   1.4.0
 	 */
 	protected function getSiteWithPermission(int $id, string $privilege): Site
+	{
+		$site = $this->loadSite($id);
+		$user = $this->container->userManager->getUser();
+
+		if (!$user->getPrivilege('panopticon.super'))
+		{
+			if (!$user->authorise('panopticon.' . $privilege, $id))
+			{
+				$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
+			}
+		}
+
+		return $site;
+	}
+
+	/**
+	 * Load a site by ID for reading its information. Requires the `view` privilege on it, or being its creator.
+	 *
+	 * Do NOT use this for anything which changes the site; use getSiteWithPermission() instead.
+	 *
+	 * @param   int  $id  The site ID.
+	 *
+	 * @return  Site  The loaded site model.
+	 * @since   2.5.1
+	 */
+	protected function getReadableSite(int $id): Site
+	{
+		$site = $this->loadSite($id);
+
+		if (!$this->container->userManager->getUser()->canReadSite($site))
+		{
+			$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
+		}
+
+		return $site;
+	}
+
+	/**
+	 * Load a site by ID, without checking privileges.
+	 *
+	 * @param   int  $id  The site ID.
+	 *
+	 * @return  Site  The loaded site model.
+	 * @since   2.5.1
+	 */
+	private function loadSite(int $id): Site
 	{
 		/** @var Site $site */
 		$site = $this->container->mvcFactory->makeTempModel('Site');
@@ -335,16 +381,6 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 		catch (\Exception $e)
 		{
 			$this->sendJsonError(404, 'Site not found.', 'site.not_found');
-		}
-
-		$user = $this->container->userManager->getUser();
-
-		if (!$user->getPrivilege('panopticon.super'))
-		{
-			if (!$user->authorise('panopticon.' . $privilege, $id))
-			{
-				$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
-			}
 		}
 
 		return $site;

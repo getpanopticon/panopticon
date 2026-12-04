@@ -206,17 +206,19 @@ compute next/previous pages.
 
 ## Secrets and the `config` field
 
-Site responses include the **complete** site configuration Registry — download keys, basic-auth
-credentials, custom HTTP headers, and every other secret the UI lets you set against a site. The
-chosen trust model is:
+If you have the `panopticon.admin` privilege on a site (Super Users have it on all sites), site responses include its
+**complete** configuration Registry — download keys, basic-auth credentials, custom HTTP headers, and every other
+secret the UI lets you set against a site.
 
-> Token confidentiality is sufficient. There is no in-API redaction layer.
+Everyone else who may read the site (`panopticon.view` on it, or being its creator) only gets non-secret information:
+versions, update settings, server, certificate, domain and backup status, and the list of extensions without download
+keys. Credentials embedded in the site's URL are removed too.
 
 Consequences:
 
 - Mint tokens **only** for automations you trust at the same level as the user account that
   owns the token.
-- Treat a leaked token as a leak of every site's full configuration for that user, immediately.
+- Treat a leaked token of an administrator as a leak of the full configuration of every site they administer.
 - The web UI shows a token's plain-text value every time you edit a token. We recommend that you
   store it in a secret manager / password manager, not in shell history or chat tools.
 

@@ -11,13 +11,14 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Api\AbstractApiHandler;
 use Akeeba\Panopticon\Library\Enumerations\ApiScope;
+use Akeeba\Panopticon\Library\SiteInfo\SiteSecretsFilter;
 
 /**
  * API handler for GET /v1/site/:id/extensions — list site extensions.
  *
- * Returns the extensions array exactly as `Model\Site::getExtensionsList()` provides it. Per the
- * jolly-honey master plan §8, no secret redaction is applied: download keys and any other
- * sensitive fields inside extension records are returned verbatim.
+ * Requires the `view` privilege on the site, or being its creator. Those with the `admin` privilege on the site get the
+ * extensions array exactly as `Model\Site::getExtensionsList()` provides it, download keys included. Everyone else
+ * gets it filtered through {@see SiteSecretsFilter}.
  *
  * @since  1.4.0
  */
@@ -27,10 +28,15 @@ class ExtensionsList extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::SitesExtensions);
 		$id   = $this->input->getInt('id', 0);
-		$site = $this->getSiteWithPermission($id, 'read');
+		$site = $this->getReadableSite($id);
 
 		$extensions = $site->getExtensionsList();
 		$quickInfo  = $site->getExtensionsQuickInfo($extensions);
+
+		if (!$this->container->userManager->getUser()->authorise('panopticon.admin', $site))
+		{
+			$extensions = SiteSecretsFilter::extensions($extensions);
+		}
 
 		$this->sendJsonResponse([
 			'extensions' => $extensions,

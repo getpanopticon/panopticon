@@ -6,6 +6,7 @@ Akeeba Panopticon 2.5.1
 + "Security Update Found" email and push notification for Joomla! extension security releases [gh-1120]
 + Extension Updates and Extensions pages: filter by security level [gh-1120]
 + Security level of extension updates in Site Reports, Scheduled Update Summary emails and the MCP server [gh-1120]
+# [HIGH] JSON API, MCP server: only Super Users could read or refresh a site, despite View permission [gh-1122]
 # [HIGH] Monthly Site Action Summary emails were always empty; their date range was in year 0026 [gh-1117]
 # [HIGH] SSL/TLS expiry warnings were never sent on MariaDB; on MySQL a per-site warning period was ignored [gh-1119]
 # [HIGH] Domain name expiry warnings were never sent; the task looked up the wrong expiration date [gh-1119]

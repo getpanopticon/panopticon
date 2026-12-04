@@ -16,7 +16,7 @@ use Akeeba\Panopticon\Model\AuditLog;
 /**
  * MCP tool: refresh a site's information.
  *
- * Mirrors `POST /api/v1/site/:id/refresh` (scope `sites:refresh`, per-site `panopticon.read`). Synchronously
+ * Mirrors `POST /api/v1/site/:id/refresh` (scope `sites:refresh`, per-site `panopticon.view`). Synchronously
  * re-collects the site's update, extension and health information.
  *
  * @since  2.2.0
@@ -59,7 +59,7 @@ class RefreshSite extends AbstractTool
 
 	public function __invoke(int $site_id = 0, int $id = 0): array
 	{
-		$site = $this->getSiteWithPermission($site_id ?: $id, 'read');
+		$site = $this->getSiteWithPermission($site_id ?: $id, 'view');
 		$user = $this->getUser();
 
 		try

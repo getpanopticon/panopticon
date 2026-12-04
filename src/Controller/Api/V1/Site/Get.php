@@ -11,15 +11,17 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Api\AbstractApiHandler;
 use Akeeba\Panopticon\Library\Enumerations\ApiScope;
+use Akeeba\Panopticon\Library\SiteInfo\SiteSecretsFilter;
 
 /**
  * API handler for GET /v1/site/:id — get full site details.
  *
- * NOTE on the `config` field: by deliberate design (master plan decision #8) the full site
- * configuration Registry is exposed verbatim — including download keys, basic-auth credentials
- * and any other secrets stored against the site. The trust model is that API token confidentiality
- * is sufficient; do NOT mint tokens for less-trusted automations. Do NOT redact here without
- * revisiting the master plan and the public API contract documented in assets/api/docs/sites.md.
+ * Requires the `view` privilege on the site, or being its creator.
+ *
+ * NOTE on the `config` field: those with the `admin` privilege on the site get the full site configuration Registry
+ * verbatim — including download keys, basic-auth credentials and any other secrets stored against the site (master
+ * plan decision #8). Everyone else only gets the parts listed in {@see SiteSecretsFilter}. Keep
+ * assets/api/docs/sites.md in step with this.
  *
  * @since  1.4.0
  */
@@ -29,9 +31,10 @@ class Get extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::SitesRead);
 		$id   = $this->input->getInt('id', 0);
-		$site = $this->getSiteWithPermission($id, 'read');
+		$site = $this->getReadableSite($id);
 
-		$config = $site->getConfig();
+		$config  = $site->getConfig();
+		$isAdmin = $this->container->userManager->getUser()->authorise('panopticon.admin', $site);
 
 		$toIso = function ($value): ?string
 		{
@@ -58,8 +61,8 @@ class Get extends AbstractApiHandler
 		$this->sendJsonResponse([
 			'id'          => (int) $site->getId(),
 			'name'        => $site->name,
-			'url'         => $site->url,
-			'baseUrl'     => $site->getBaseUrl(),
+			'url'         => $isAdmin ? $site->url : SiteSecretsFilter::url($site->url),
+			'baseUrl'     => $isAdmin ? $site->getBaseUrl() : SiteSecretsFilter::url($site->getBaseUrl()),
 			'enabled'     => (bool) $site->enabled,
 			'cmsType'     => $site->cmsType()->value,
 			'created_on'  => $toIso($site->created_on),
@@ -67,7 +70,7 @@ class Get extends AbstractApiHandler
 			'modified_on' => $toIso($site->modified_on),
 			'modified_by' => $site->modified_by !== null ? (int) $site->modified_by : null,
 			'notes'       => $site->notes,
-			'config'      => $config->toObject(),
+			'config'      => $isAdmin ? $config->toObject() : SiteSecretsFilter::config($config),
 		]);
 	}
 }

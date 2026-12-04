@@ -35,8 +35,8 @@ use Awf\Registry\Registry;
  * (e.g. `template_overrides` and `core_checksums` on WordPress) are still present with
  * `status: "unknown"` and an explanatory `detail.reason` string.
  *
- * ACL: same gate as GET /api/v1/site/:id — requires the `sites:read` scope and either
- * `panopticon.super` or `panopticon.read` on the site.
+ * ACL: same gate as GET /api/v1/site/:id — requires the `sites:read` scope and either the
+ * `panopticon.view` privilege on the site, or being its creator.
  *
  * @since  1.6.2
  */
@@ -48,7 +48,7 @@ class Status extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::SitesRead);
 		$id   = $this->input->getInt('id', 0);
-		$site = $this->getSiteWithPermission($id, 'read');
+		$site = $this->getReadableSite($id);
 
 		$config  = $site->getConfig();
 		$cmsType = $site->cmsType();

@@ -49,13 +49,16 @@ List sites visible to the authenticated user, with filtering and pagination.
 | 401    | `auth.invalid_token`     | Missing or invalid token.                             |
 
 ACL: super-users see all sites; non-super users see sites for which they hold
-`panopticon.read` (filtering is applied by the underlying `Model\Site` query).
+`panopticon.view`, and sites they created (filtering is applied by the underlying `Model\Site` query).
 
 ---
 
 ## `GET /api/v1/site/:id`
 
-Return the full record for a single site, including its complete `config` Registry.
+Return the record for a single site, including its `config` Registry.
+
+ACL: `panopticon.view` on the site, or being the user who created it. Without `panopticon.admin` on the site, secrets are
+removed from the response — see [overview.md § Secrets and the `config` field](./overview.md#secrets-and-the-config-field).
 
 ### Path parameters
 
@@ -93,7 +96,7 @@ Return the full record for a single site, including its complete `config` Regist
 }
 ```
 
-> **Important.** The `config` object is returned **verbatim**, with no redaction. Every secret
+> **Important.** With `panopticon.admin` on the site, the `config` object is returned **verbatim**. Every secret
 > stored against the site (download keys, basic-auth credentials, custom headers, …) is in the
 > response. See [overview.md § Secrets and the `config` field](./overview.md#secrets-and-the-config-field).
 
@@ -102,7 +105,7 @@ Return the full record for a single site, including its complete `config` Regist
 | Status | `code`               | When                                                                   |
 |--------|----------------------|------------------------------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                                              |
-| 403    | `auth.forbidden`     | The user lacks `panopticon.read` on this site and is not a super-user. |
+| 403    | `auth.forbidden`     | The user lacks `panopticon.view` on this site and did not create it. |
 | 404    | `site.not_found`     | No site exists with that id.                                           |
 
 ---
@@ -116,7 +119,7 @@ flat shape: top-level fields (`name`, `url`, `enabled`, `notes`, `groups`) plus 
 `config.core_update.time.hour`). Send only the keys you want changed; everything else is
 preserved.
 
-The `config` object is **not** redacted on output — see
+The `config` object is **not** redacted in the output of these endpoints — see
 [overview.md § Secrets and the `config` field](./overview.md#secrets-and-the-config-field).
 
 ---
@@ -239,7 +242,7 @@ Empty.
 | Status | `code`                | When                                                          |
 |--------|-----------------------|---------------------------------------------------------------|
 | 401    | `auth.invalid_token`  | Missing or invalid token.                                     |
-| 403    | `auth.forbidden`      | Caller lacks `panopticon.read` on the site and is not super.  |
+| 403    | `auth.forbidden`      | Caller lacks `panopticon.view` on the site.                   |
 | 404    | `site.not_found`      | No site exists with that id.                                  |
 | 500    | (none)                | The refresh callback raised an exception.                     |
 
@@ -378,7 +381,7 @@ Audit: `site.cmsupdate.clear`.
 ## Extensions
 
 These endpoints manage the per-site extension/plugin update flow. The "list" endpoint returns
-the site's `extensions.list` registry verbatim — no redaction (see overview.md § Secrets).
+the site's `extensions.list` registry — verbatim only with `panopticon.admin` (see overview.md § Secrets).
 
 ### `GET /api/v1/site/:id/extensions`
 
@@ -417,10 +420,11 @@ List all extensions (Joomla) or plugins (WordPress) reported by the site.
 | Status | `code`               | When                                                         |
 |--------|----------------------|--------------------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                                    |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.read` on the site.                  |
+| 403    | `auth.forbidden`     | Caller lacks `panopticon.view` and did not create the site.  |
 | 404    | `site.not_found`     | No site exists with that id.                                 |
 
-ACL: `panopticon.read`. No audit entry (read-only).
+ACL: `panopticon.view`, or being the site's creator. Without `panopticon.admin`, download keys are removed.
+No audit entry (read-only).
 
 ---
 
@@ -441,11 +445,11 @@ extensions** action). May take several seconds.
 | Status | `code`               | When                                                |
 |--------|----------------------|-----------------------------------------------------|
 | 401    | `auth.invalid_token` | Missing or invalid token.                           |
-| 403    | `auth.forbidden`     | Caller lacks `panopticon.read` on the site.        |
+| 403    | `auth.forbidden`     | Caller lacks `panopticon.view` on the site.        |
 | 404    | `site.not_found`     | No site exists with that id.                        |
 | 500    | (none)               | The refresh callback raised an exception.           |
 
-ACL: `panopticon.read`. Audit: `site.extensions.refresh`.
+ACL: `panopticon.view`. Audit: `site.extensions.refresh`.
 
 > Happy-path integration test is **skipped** — running the refresh callback hits the connector.
 

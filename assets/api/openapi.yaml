@@ -161,8 +161,9 @@ components:
       type: object
       additionalProperties: true
       description: |
-        Full site configuration Registry, returned verbatim. Contains secrets (download keys,
-        basic-auth credentials, custom headers). See overview.md § Secrets.
+        Site configuration Registry. Returned verbatim, including secrets (download keys, basic-auth
+        credentials, custom headers), only with `panopticon.admin` on the site; otherwise only
+        non-secret information. See overview.md § Secrets.
 
     SiteCreateRequest:
       type: object
@@ -205,7 +206,7 @@ components:
       description: |
         Extension/plugin descriptor as stored in the site config (`extensions.list[*]`). Shape is
         a subset of the connector response; fields not relevant to a given extension may be absent.
-        Returned verbatim — see overview.md § Secrets.
+        Returned verbatim only with `panopticon.admin` on the site — see overview.md § Secrets.
       additionalProperties: true
       properties:
         id:
@@ -496,7 +497,7 @@ paths:
   /v1/site/{id}:
     get:
       operationId: getSite
-      summary: Get a single site with its full configuration Registry.
+      summary: Get a single site with its configuration Registry.
       tags: [Sites]
       parameters:
         - name: id
@@ -505,7 +506,7 @@ paths:
           schema: { type: integer, minimum: 1 }
       responses:
         '200':
-          description: Full site record including the unredacted `config` Registry.
+          description: Site record. The `config` Registry is unredacted only with `panopticon.admin` on the site.
           content:
             application/json:
               schema:

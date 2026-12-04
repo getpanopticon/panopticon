@@ -27,7 +27,7 @@ class Refresh extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::SitesRefresh);
 		$id   = $this->input->getInt('id', 0);
-		$site = $this->getSiteWithPermission($id, 'read');
+		$site = $this->getSiteWithPermission($id, 'view');
 		$user = $this->container->userManager->getUser();
 
 		try

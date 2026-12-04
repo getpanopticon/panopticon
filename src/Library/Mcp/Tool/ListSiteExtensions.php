@@ -17,7 +17,7 @@ use Akeeba\Panopticon\Library\Mcp\AbstractTool;
 /**
  * MCP tool: list a site's extensions (Joomla) or plugins/themes (WordPress).
  *
- * Mirrors `GET /api/v1/site/:id/extensions` (same `panopticon.read` ACL).
+ * Mirrors `GET /api/v1/site/:id/extensions` (same `panopticon.view` or creator ACL).
  *
  * Stored download keys present in extension records are stripped before returning, to avoid leaking secrets into the
  * AI agent's context. Everything else needed to understand update state is preserved.
@@ -69,7 +69,7 @@ class ListSiteExtensions extends AbstractTool
 	public function __invoke(int $site_id = 0, int $id = 0, bool $updates_only = false): array
 	{
 		$resolvedId  = $site_id ?: $id;
-		$site        = $this->getSiteWithPermission($resolvedId, 'read');
+		$site        = $this->getReadableSite($resolvedId);
 		$extensions  = $site->getExtensionsList();
 		$isWordPress = $site->cmsType() === CMSType::WORDPRESS;
 

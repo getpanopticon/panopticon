@@ -11,11 +11,13 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Enumerations\ApiScope;
 use Akeeba\Panopticon\Library\Mcp\AbstractTool;
+use Akeeba\Panopticon\Library\SiteInfo\SiteSecretsFilter;
 
 /**
  * MCP tool: get details for a single site.
  *
- * Mirrors `GET /api/v1/site/:id` with the same per-site ACL (`panopticon.read`).
+ * Mirrors `GET /api/v1/site/:id` with the same per-site ACL (`panopticon.view`, or being
+ * the site's creator).
  *
  * Unlike the JSON API — which dumps the full site configuration verbatim, including stored secrets such as download
  * keys and connection credentials — this tool deliberately returns only a curated, **non-secret** summary. Exposing
@@ -62,13 +64,13 @@ class GetSite extends AbstractTool
 
 	public function __invoke(int $site_id = 0, int $id = 0): array
 	{
-		$site   = $this->getSiteWithPermission($site_id ?: $id, 'read');
+		$site   = $this->getReadableSite($site_id ?: $id);
 		$config = $site->getConfig();
 
 		return [
 			'id'                 => (int) $site->getId(),
 			'name'               => $site->name,
-			'url'                => $site->getBaseUrl(),
+			'url'                => SiteSecretsFilter::url($site->getBaseUrl()),
 			'enabled'            => (bool) $site->enabled,
 			'cmsType'            => $site->cmsType()->value,
 			'cms_version'        => $config->get('core.current.version'),

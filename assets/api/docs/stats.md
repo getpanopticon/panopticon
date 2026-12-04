@@ -98,8 +98,8 @@ sub-object with raw values.
 
 ### Authentication & ACL
 
-Requires the `sites:read` scope and either `panopticon.super` or `panopticon.read` on the
-addressed site (same gate as `GET /api/v1/site/:id`).
+Requires the `sites:read` scope and either `panopticon.view` on the addressed site, or being its
+creator (same gate as `GET /api/v1/site/:id`).
 
 ### Success — `200 OK`
 

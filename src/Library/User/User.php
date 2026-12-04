@@ -102,6 +102,17 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 		return false;
 	}
 
+	/**
+	 * May I read this site's information? I need the `view` privilege on it, or to be the one who created it.
+	 *
+	 * @since  2.5.1
+	 */
+	public function canReadSite(Site $site): bool
+	{
+		return $this->authorise('panopticon.view', $site)
+		       || ((int) $this->getId() > 0 && (int) $site->created_by === (int) $this->getId());
+	}
+
 	public function getGroupPrivileges(): array
 	{
 		return $this->groupPrivileges;
