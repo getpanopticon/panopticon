@@ -11,4 +11,14 @@ When creating a new feature or improving an existing one in Panopticon, apply th
 - After finishing the work, run a **self-evaluation** over the touched files for these issues. Prefer launching a subagent (Opus model, medium/high thinking effort) to review.
 - If any security issue is found, **notify me immediately** with its existence and severity, and offer to fix it. Do not bury it in a summary.
 
+## Not a finding: Admin Tools secret word in the admin login link
+
+The admin login link (`Site::getAdminUrl()`) shown to users with `view` on a site contains the Admin Tools secret word.
+This is intended.
+
+**Why:** whoever is authorised to view a site is authorised to visit its backend, so they already know the secret word.
+
+**How to apply:** do not report it as a security issue, and do not hide the link or the word from `view` users. This is
+about that link only; it does not change what `SiteSecretsFilter` removes from API and MCP responses.
+
 Related: `list-view-conventions.md`, `task-params-authority.md`.
