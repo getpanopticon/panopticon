@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Who may read a site through the JSON API, and what they get to see of its secrets (gh-1122).
  *
- * @since  2.5.1
+ * @since  __DEPLOY_VERSION__
  */
 class ViewAccessTest extends AbstractApiIntegrationTestCase
 {

@@ -347,7 +347,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	 * @param   int  $id  The site ID.
 	 *
 	 * @return  Site  The loaded site model.
-	 * @since   2.5.1
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function getReadableSite(int $id): Site
 	{
@@ -367,7 +367,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	 * @param   int  $id  The site ID.
 	 *
 	 * @return  Site  The loaded site model.
-	 * @since   2.5.1
+	 * @since   __DEPLOY_VERSION__
 	 */
 	private function loadSite(int $id): Site
 	{

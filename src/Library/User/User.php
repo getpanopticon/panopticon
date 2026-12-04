@@ -105,7 +105,7 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 	/**
 	 * May I read this site's information? I need the `view` privilege on it, or to be the one who created it.
 	 *
-	 * @since  2.5.1
+	 * @since  __DEPLOY_VERSION__
 	 */
 	public function canReadSite(Site $site): bool
 	{

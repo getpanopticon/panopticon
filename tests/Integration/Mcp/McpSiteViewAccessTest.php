@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Who may read a site through the MCP server (gh-1122).
  *
- * @since  2.5.1
+ * @since  __DEPLOY_VERSION__
  */
 class McpSiteViewAccessTest extends AbstractApiIntegrationTestCase
 {

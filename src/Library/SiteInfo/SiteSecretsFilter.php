@@ -18,7 +18,7 @@ use Awf\Registry\Registry;
  * works with lists of what MAY be shown, not of what must be hidden: anything added to the site configuration in the
  * future stays private until it is deliberately listed here.
  *
- * @since  2.5.1
+ * @since  __DEPLOY_VERSION__
  */
 final class SiteSecretsFilter
 {
@@ -84,7 +84,7 @@ final class SiteSecretsFilter
 	/**
 	 * Remove the username and password, if any, from a URL.
 	 *
-	 * @since  2.5.1
+	 * @since  __DEPLOY_VERSION__
 	 */
 	public static function url(?string $url): ?string
 	{
@@ -94,7 +94,7 @@ final class SiteSecretsFilter
 	/**
 	 * Return the part of a site's configuration which is safe to show.
 	 *
-	 * @since  2.5.1
+	 * @since  __DEPLOY_VERSION__
 	 */
 	public static function config(Registry $config): object
 	{
@@ -123,7 +123,7 @@ final class SiteSecretsFilter
 	/**
 	 * Return a list of extension records without download keys, and anything which may contain them.
 	 *
-	 * @since  2.5.1
+	 * @since  __DEPLOY_VERSION__
 	 */
 	public static function extensions(array $extensions): array
 	{

@@ -129,7 +129,7 @@ abstract class AbstractTool implements McpToolInterface
 	 * @param   int  $id  The site ID.
 	 *
 	 * @return  Site
-	 * @since   2.5.1
+	 * @since   __DEPLOY_VERSION__
 	 */
 	protected function getReadableSite(int $id): Site
 	{
@@ -149,7 +149,7 @@ abstract class AbstractTool implements McpToolInterface
 	 * @param   int  $id  The site ID.
 	 *
 	 * @return  Site
-	 * @since   2.5.1
+	 * @since   __DEPLOY_VERSION__
 	 */
 	private function loadSite(int $id): Site
 	{

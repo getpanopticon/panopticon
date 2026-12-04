@@ -20,7 +20,7 @@ use RecursiveIteratorIterator;
  * There is no `read` privilege; reading a site needs `view`. Asking for `read` locks out everyone but Super Users
  * (gh-1122), which is easy to miss when testing as one.
  *
- * @since  2.5.1
+ * @since  __DEPLOY_VERSION__
  */
 class NoReadPrivilegeTest extends AbstractUnitTestCase
 {
