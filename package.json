@@ -21,6 +21,6 @@
 		"petite-vue": "^0.4.1",
 		"altcha": "^3.7.0",
 		"terser": "^5.51.4",
-		"tinymce": "^8.10.2"
+		"tinymce": "^8.11.0"
 	}
 }
