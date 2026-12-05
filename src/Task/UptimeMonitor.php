@@ -306,7 +306,7 @@ class UptimeMonitor extends AbstractCallback
 							if (!empty($downSince))
 							{
 								// Log site action: site is back up
-								Reports::fromSiteUptime($site->getId(), true, $downSince);
+								$this->saveUptimeReport($site, true, (int) $downSince);
 
 								// Send email: site is back up
 								$this->sendEmail('site_up', $site, $downSince);
@@ -355,7 +355,7 @@ class UptimeMonitor extends AbstractCallback
 							if (empty($downSince))
 							{
 								// Log site action: site has gone down
-								Reports::fromSiteUptime($site->getId(), false, null, $e);
+								$this->saveUptimeReport($site, false, null, $e);
 
 								// Send email: site has gone down
 								$this->sendEmail('site_down', $site);
@@ -379,6 +379,37 @@ class UptimeMonitor extends AbstractCallback
 		}
 
 		Utils::settle($promises)->wait(true);
+	}
+
+	/**
+	 * Records a site going down, or coming back up, in its Site Reports.
+	 *
+	 * A failure is logged and swallowed: it runs inside the promise handlers, where an exception would turn a site
+	 * which is up into one reported as down.
+	 *
+	 * @param   Site            $site       The site
+	 * @param   bool            $up         Has the site come back up?
+	 * @param   int|null        $downSince  When the site went down (only used when it has come back up)
+	 * @param   Throwable|null  $e          Why the site is down
+	 *
+	 * @return  void
+	 * @since   2.5.1
+	 */
+	private function saveUptimeReport(Site $site, bool $up, ?int $downSince = null, ?Throwable $e = null): void
+	{
+		try
+		{
+			Reports::fromSiteUptime($site->getId(), $up, $downSince, $e)->save();
+		}
+		catch (Throwable $saveError)
+		{
+			$this->logger->warning(
+				sprintf(
+					'Could not record the uptime status of site #%d (%s) in its Site Reports: %s',
+					$site->getId(), $site->getName(), $saveError->getMessage()
+				)
+			);
+		}
 	}
 
 	private function sendEmail(

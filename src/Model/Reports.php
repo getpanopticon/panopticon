@@ -317,9 +317,19 @@ class Reports extends DataModel
 		return $item;
 	}
 
+	/**
+	 * Returns a new object for a site going down, or coming back up
+	 *
+	 * @param   int       $site_id         The site ID
+	 * @param   bool      $up              Has the site come back up?
+	 * @param   int|null  $downtimeStart   When the site went down (only used when it has come back up)
+	 * @param   mixed     $furtherContext  Additional context information, e.g. why the site is down
+	 *
+	 * @since   1.1.0
+	 */
 	public static function fromSiteUptime(
 		int $site_id, bool $up = false, ?int $downtimeStart = null, mixed $furtherContext = null
-	)
+	): static
 	{
 		$context = [
 			'context' => self::furtherContextAsArrayOrNull($furtherContext),
@@ -339,6 +349,8 @@ class Reports extends DataModel
 		$item->created_by = Factory::getContainer()->userManager->getUser();
 		$item->action     = $up ? ReportAction::UPTIME_UP : ReportAction::UPTIME_DOWN;
 		$item->context    = $context;
+
+		return $item;
 	}
 
 	/**
