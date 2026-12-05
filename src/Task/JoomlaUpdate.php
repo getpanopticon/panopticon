@@ -1383,7 +1383,7 @@ class JoomlaUpdate extends AbstractCallback
 
 		if (!empty($username))
 		{
-			$options[RequestOptions::AUTH] = [$username, $password];
+			$options[RequestOptions::AUTH] = [(string) $username, (string) $password];
 		}
 
 		$options[RequestOptions::HTTP_ERRORS] = false;

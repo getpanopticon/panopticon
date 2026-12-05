@@ -49,7 +49,8 @@ trait ApiRequestTrait
 	protected function getAuthenticationHeaders(Site $site): array
 	{
 		$config   = $site->getConfig();
-		$apiKey   = $config->get('config.apiKey', '');
+		// Guzzle only accepts strings as header values
+		$apiKey   = (string) $config->get('config.apiKey', '');
 		$username = $config->get('config.username', '');
 		$password = $config->get('config.password', '');
 

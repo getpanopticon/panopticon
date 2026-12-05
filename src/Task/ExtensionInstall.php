@@ -19,6 +19,7 @@ use Akeeba\Panopticon\Task\Trait\EmailSendingTrait;
 use Akeeba\Panopticon\Task\Trait\JsonSanitizerTrait;
 use Awf\Registry\Registry;
 use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Exception\ResponseException;
 use GuzzleHttp\RequestOptions;
 
 defined('AKEEBA') || die;
@@ -394,7 +395,7 @@ class ExtensionInstall extends AbstractCallback
 	{
 		$statusCode = 0;
 
-		if ($e instanceof \GuzzleHttp\Exception\RequestException && $e->hasResponse())
+		if ($e instanceof ResponseException)
 		{
 			$response   = $e->getResponse();
 			$statusCode = $response->getStatusCode();

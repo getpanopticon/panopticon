@@ -1,6 +1,7 @@
 <?php die(); ?>
 Akeeba Panopticon 2.5.1
 ================================================================================
+! Upgraded to Guzzle 8: user_code making HTTP requests may need changes; HTTPS now needs TLS 1.2+
 + Joomla! extension updates show their security level; security releases turn the updates badge red [gh-1120]
 + Security update override: auto-install Joomla! extension updates at or above a chosen security level [gh-1120]
 + "Security Update Found" email and push notification for Joomla! extension security releases [gh-1120]
@@ -20,6 +21,7 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] Extension Updates: the "All" page size showed no extension updates at all
 # [MEDIUM] Domain name expiry warnings: a failed email was never retried and delayed the remaining sites [gh-1119]
 # [MEDIUM] SSL/TLS expiry warnings: a failed email was never retried and delayed the remaining sites [gh-1119]
+# [LOW] Saving a Download Key to an unreachable site showed a PHP type error instead of the reason
 # [LOW] Russian, Swedish: some messages were missing a closing quotation mark
 # [LOW] Sites list: on MariaDB, the "no core updates" filter left out some up-to-date sites [gh-1119]
 # [LOW] The first refresh of a new site was not protected against the site being fetched twice at once [gh-1119]

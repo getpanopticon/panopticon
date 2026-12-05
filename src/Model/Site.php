@@ -39,7 +39,6 @@ use Awf\Utils\ArrayHelper;
 use Awf\Utils\Template;
 use DateTime;
 use Exception;
-use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Promise\Utils;
 use GuzzleHttp\RequestOptions;
 use Iodev\Whois\Factory as WhoisFactory;
@@ -1169,7 +1168,7 @@ class Site extends DataModel
 
 							return true;
 						},
-						function (RequestException $e): void {
+						function (Throwable $e): void {
 							throw new RuntimeException(
 								sprintf(
 									'Could not save the Download Key for site #%d (%s). The server replied with the following error: %s',

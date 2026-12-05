@@ -147,7 +147,7 @@ trait SiteJoomlaUpdateDoctorTrait
 
 		if (!empty($username))
 		{
-			$options[RequestOptions::AUTH] = [$username, $password];
+			$options[RequestOptions::AUTH] = [(string) $username, (string) $password];
 		}
 
 		$options[RequestOptions::FORM_PARAMS] = [

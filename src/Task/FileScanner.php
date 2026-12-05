@@ -308,7 +308,8 @@ class FileScanner extends AbstractCallback
 
 		[$url, $options] = $this->getRequestOptions($this->site, $pathPrefix . '/v1/panopticon/admintools/scanner/step');
 
-		$options[RequestOptions::FORM_PARAMS]['session'] = (array) $session;
+		// Guzzle only accepts scalars, NULL and arrays as form parameters; convert any nested objects.
+		$options[RequestOptions::FORM_PARAMS]['session'] = json_decode(json_encode((array) $session), true);
 
 		$response = $httpClient->post($url, $options);
 
