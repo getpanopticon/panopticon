@@ -164,6 +164,34 @@ class UptimeMonitor extends AbstractCallback
 		return $query;
 	}
 
+	/**
+	 * Does the page body contain the search string the site's uptime monitoring is configured with?
+	 *
+	 * Tags are stripped, entities are decoded and every run of whitespace, including line breaks, is
+	 * collapsed to a single space before the case-insensitive search.
+	 *
+	 * @param   string  $html      The raw response body.
+	 * @param   string  $checkFor  The search string to look for.
+	 *
+	 * @return  bool
+	 */
+	public static function bodyContainsString(string $html, string $checkFor): bool
+	{
+		$body = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+		if (function_exists('mb_convert_encoding'))
+		{
+			$body = preg_replace_callback(
+				"/(&#[0-9]+;)/", fn($m) => mb_convert_encoding($m[1], "UTF-8", "HTML-ENTITIES"),
+				$body
+			);
+		}
+
+		$body = preg_replace('/\s+/u', ' ', $body) ?? $body;
+
+		return stripos($body, $checkFor) !== false;
+	}
+
 	private function checkUptimeOfSiteIDs(array $siteIDs): void
 	{
 		$siteIDs = ArrayHelper::toInteger($siteIDs, []);
@@ -242,21 +270,7 @@ class UptimeMonitor extends AbstractCallback
 								return $response;
 							}
 
-							$body = strip_tags($response->getBody()->getContents());
-							$body = str_replace(["\n", "\r"], ['', ''], $body);
-							$body = html_entity_decode($body, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-
-							if (function_exists('mb_convert_encoding'))
-							{
-								$body = preg_replace_callback(
-									"/(&#[0-9]+;)/", fn($m) => mb_convert_encoding($m[1], "UTF-8", "HTML-ENTITIES"),
-									$body
-								);
-							}
-
-							$body = preg_replace('\s+', ' ', $body);
-
-							if (stripos($body, $checkFor) === false)
+							if (!self::bodyContainsString($response->getBody()->getContents(), $checkFor))
 							{
 								throw new \RuntimeException('Search string not found');
 							}
