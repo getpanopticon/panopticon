@@ -2,12 +2,13 @@
 Akeeba Panopticon 2.5.1
 ================================================================================
 ! Upgraded to Guzzle 8: user_code making HTTP requests may need changes; HTTPS now needs TLS 1.2+
-! Upgraded to PHPMailer 7: user_code or plugins which extend or inspect the mailer may need changes
+! Upgraded to PHPMailer 7 (security fixes): user_code or plugins which extend or inspect the mailer may need changes
 + Joomla! extension updates show their security level; security releases turn the updates badge red [gh-1120]
 + Security update override: auto-install Joomla! extension updates at or above a chosen security level [gh-1120]
 + "Security Update Found" email and push notification for Joomla! extension security releases [gh-1120]
 + Extension Updates and Extensions pages: filter by security level [gh-1120]
 + Security level of extension updates in Site Reports, Scheduled Update Summary emails and the MCP server [gh-1120]
+~ Upgraded web-token/jwt-library, used for Web Push notifications, to 4.3.1 (security fixes)
 # [HIGH] JSON API, MCP server: only Super Users could read or refresh a site, despite View permission [gh-1122]
 # [HIGH] API Tokens: error 500 and API calls failed for users whose groups set exactly one token limit [gh-1123]
 # [HIGH] Monthly Site Action Summary emails were always empty; their date range was in year 0026 [gh-1117]
