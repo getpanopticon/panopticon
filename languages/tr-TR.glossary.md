@@ -149,7 +149,7 @@ Repetition | Tekrar |
 Repeat according to schedule | Programa göre tekrarla |
 Run once | Bir kez çalıştır |
 Manual | Manuel |
-Manual Check | Manuel Kontrol |
+Manual Check | Elle Denetim |
 Scheduled | Zamanlandı |
 Minutes | Dakika |
 Hours | Saat |
@@ -242,7 +242,7 @@ Created By | Oluşturan |
 Modified On | Değiştirilme Tarihi |
 Modified By | Değiştiren |
 Last Used | Son Kullanılan | Last time an API token was used (superseded "Son Kullanım")
-Last check | Son kontrol |
+Last check | Son denetim |
 
 ## Non-translated Terms (keep in English)
 Akeeba Panopticon | — | Product name
@@ -370,15 +370,16 @@ Teal | Turkuaz | Colour name
 Expires (column heading) | Süre Sonu |
 Buttons and field labels | Title Case, polite imperative (-in / -yin) | e.g. "IP Aralığı Ekleyin", "Güncellemeyi Tamamlayın"
 
-## Open Choices
-Both forms are in use; keep the one a string already has until the translator decides.
+## Translator Decisions (PR #1121)
+Preferences the translator gave in reply to our questions. Use these only.
 
 English Term | Turkish Translation | Notes
 -------------|---------------------|-------
-check (verify) | denetlemek / kontrol etmek |
-sleep mode | uyku modu / uyku kipi |
-Secret Word | Gizli Sözcük / Gizli Kelime | Akeeba Backup
-core update | çekirdek güncellemesi / temel güncelleme | Prefer "çekirdek güncellemesi" for new strings: "temel güncelleme" can read as "basic update"
+check (verify) | denetlemek / denetim | Not "kontrol etmek / kontrol". "Kontrol" stays in the sense of control ("sürüm kontrol sistemi") and in "Kontrol Paneli"
+sleep mode | uyku kipi | Not "uyku modu"
+Secret Word | Gizli Sözcük | Akeeba Backup; not "Gizli Kelime"
+core update | çekirdek güncellemesi | Also "core CMS" → "çekirdek CMS"; core files and integrity stay "temel"
+third party | üçüncü parti | Not "üçüncü taraf"
 
 ## Files and Uploads
 
