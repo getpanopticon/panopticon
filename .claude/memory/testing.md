@@ -41,6 +41,23 @@ also leave rows behind.
 `tearDown()` (see `tests/Integration/Controller/Sites/AkeebaBackupRelinkTest.php`). If unrelated list or count tests
 start failing after a run that aborted, look for leftover rows first.
 
+A queued email or push notification (`MySQLQueue::push()`) commits its own transaction too, so it escapes the
+rollback. Delete the test sites' queue items in `tearDown()` by `JSON_EXTRACT(item, '$.siteId')`; Site Reports rows go
+with their site (`ON DELETE CASCADE`). See `tests/Integration/Task/AbstractUptimeMonitorTestCase.php`.
+
+## A `loginAs()` user outlives its test
+
+`loginAs()` sets the user manager's current user, and nothing resets it. After the test's rollback deletes that user's
+row, later tests still run as it. `Site::check()` then stamps `modified_by` with an ID which no longer exists, the
+foreign key rejects the save, and `saveSite()` swallows the error.
+
+**Why:** four uptime monitor tests passed on their own and failed in the full suite after `SecurityLevelReportingTest`;
+tests asserting "unchanged" passed without the code under test having saved anything.
+
+**How to apply:** a test whose code saves a site, especially a task test, calls `$this->loginAs(0)` in `setUp()` (a
+guest, as tasks run from the CLI). Make each assertion depend on the code having run: start from the opposite of the
+expected state.
+
 ## Integration tests: assert translated text, and build views and models directly
 
 Assert against text translated through `$this->container->language`, not English literals. When rendering a view, build the model and view directly (`makeTempModel()`, `setIgnoreRequest(true)`, set the state, `onBeforeMain()`) instead of going through `dispatch()`.
