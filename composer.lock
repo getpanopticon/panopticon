@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/akeeba/awf.git",
-                "reference": "f9e906de75d651797ca9aa58b6d29cba715fd18a"
+                "reference": "18b3f348e4cb325b57e99a5b967e68efff745ed2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/akeeba/awf/zipball/f9e906de75d651797ca9aa58b6d29cba715fd18a",
-                "reference": "f9e906de75d651797ca9aa58b6d29cba715fd18a",
+                "url": "https://api.github.com/repos/akeeba/awf/zipball/18b3f348e4cb325b57e99a5b967e68efff745ed2",
+                "reference": "18b3f348e4cb325b57e99a5b967e68efff745ed2",
                 "shasum": ""
             },
             "require": {
@@ -70,8 +70,8 @@
                 "issues": "https://github.com/akeeba/awf/issues",
                 "source": "https://github.com/akeeba/awf/tree/development"
             },
-            "time": "2026-12-05T10:28:16+00:00",
-            "published-time": "2026-12-05T10:28:22+00:00"
+            "time": "2026-12-05T10:45:57+00:00",
+            "published-time": "2026-12-05T10:46:03+00:00"
         },
         {
             "name": "akeeba/json-backup-api",
