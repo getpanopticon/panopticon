@@ -253,16 +253,8 @@ class UptimeMonitor extends AbstractCallback
 								);
 							}
 
-							/**
-							 * Collapse every run of whitespace, line breaks included, into a single space, in the page
-							 * and in the search string alike. Removing line breaks instead would glue together words
-							 * separated only by one.
-							 *
-							 * No /u modifier: a page which is not valid UTF-8 would make preg_replace() return NULL,
-							 * and the site would be reported as down regardless of its content.
-							 */
-							$body     = preg_replace('/\s+/', ' ', $body) ?? $body;
-							$checkFor = preg_replace('/\s+/', ' ', $checkFor) ?? $checkFor;
+							$body     = $this->collapseWhitespace($body);
+							$checkFor = $this->collapseWhitespace($checkFor);
 
 							if (stripos($body, $checkFor) === false)
 							{
@@ -379,6 +371,26 @@ class UptimeMonitor extends AbstractCallback
 		}
 
 		Utils::settle($promises)->wait(true);
+	}
+
+	/**
+	 * Collapses every run of whitespace, line breaks included, into a single space.
+	 *
+	 * Removing line breaks instead would glue together words separated only by one. Unicode whitespace, such as the
+	 * non-breaking space an &nbsp; decodes to, counts too. On text which is not valid UTF-8 the Unicode pattern fails
+	 * (preg_replace() returns NULL), so only ASCII whitespace is collapsed there; failing outright would report the
+	 * site as down regardless of its content.
+	 *
+	 * @param   string  $text  The text to normalise
+	 *
+	 * @return  string
+	 * @since   2.5.1
+	 */
+	private function collapseWhitespace(string $text): string
+	{
+		return preg_replace('/\s+/u', ' ', $text)
+			?? preg_replace('/\s+/', ' ', $text)
+			?? $text;
 	}
 
 	/**

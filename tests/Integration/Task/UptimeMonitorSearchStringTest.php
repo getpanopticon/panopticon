@@ -71,6 +71,21 @@ class UptimeMonitorSearchStringTest extends AbstractUptimeMonitorTestCase
 	}
 
 	/**
+	 * A non-breaking space, as an entity or as a character, compares as a plain space.
+	 */
+	#[\PHPUnit\Framework\Attributes\TestWith(['Powered&nbsp;by&nbsp;Panopticon'])]
+	#[\PHPUnit\Framework\Attributes\TestWith(["Powered\u{00A0}by\u{00A0}Panopticon"])]
+	public function testNonBreakingSpaceComparesAsASpace(string $text): void
+	{
+		$siteId = $this->checkSite(
+			$this->htmlResponse('<html><body><p>' . $text . '</p></body></html>'),
+			'Powered by Panopticon'
+		);
+
+		$this->assertNull($this->downSince($siteId));
+	}
+
+	/**
 	 * A page which is not valid UTF-8 (here, ISO-8859-1) must still be searched, not reported as down.
 	 */
 	public function testPageWhichIsNotValidUtf8IsSearched(): void

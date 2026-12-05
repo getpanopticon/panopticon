@@ -31,6 +31,7 @@ Akeeba Panopticon 2.5.1
 # [LOW] Sites list: on MariaDB, the "no core updates" filter left out some up-to-date sites [gh-1119]
 # [LOW] The first refresh of a new site was not protected against the site being fetched twice at once [gh-1119]
 # [LOW] Extensions, Extension Updates: PHP deprecation notice for sites without extensions information [gh-1120]
+# [LOW] Uptime monitor: a search string was not found when the page separated its words with non-breaking spaces
 
 Akeeba Panopticon 2.5.0
 ================================================================================
