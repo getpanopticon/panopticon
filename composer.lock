@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ac38b0bf26db8907a8bcd9d7d9e38a81",
+    "content-hash": "236d6766b17c9e228954a8afaeaccf02",
     "packages": [
         {
             "name": "akeeba/awf",
@@ -12,19 +12,19 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/akeeba/awf.git",
-                "reference": "fe657cf2bb3b6dc7e33940f0acf7853cbde30148"
+                "reference": "f9e906de75d651797ca9aa58b6d29cba715fd18a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/akeeba/awf/zipball/fe657cf2bb3b6dc7e33940f0acf7853cbde30148",
-                "reference": "fe657cf2bb3b6dc7e33940f0acf7853cbde30148",
+                "url": "https://api.github.com/repos/akeeba/awf/zipball/f9e906de75d651797ca9aa58b6d29cba715fd18a",
+                "reference": "f9e906de75d651797ca9aa58b6d29cba715fd18a",
                 "shasum": ""
             },
             "require": {
                 "composer/ca-bundle": "^1.2",
                 "ext-json": "*",
                 "php": "^7.4.0|^8.0.0",
-                "phpmailer/phpmailer": "^6.8.0"
+                "phpmailer/phpmailer": "^6.8.0|^7.0"
             },
             "require-dev": {
                 "phpunit/phpunit": "^11.5"
@@ -70,20 +70,21 @@
                 "issues": "https://github.com/akeeba/awf/issues",
                 "source": "https://github.com/akeeba/awf/tree/development"
             },
-            "time": "2026-11-30T10:50:00+00:00"
+            "time": "2026-12-05T10:28:16+00:00",
+            "published-time": "2026-12-05T10:28:22+00:00"
         },
         {
             "name": "akeeba/json-backup-api",
-            "version": "1.1.0",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/akeeba/json-backup-api.git",
-                "reference": "e06295f16eae31fcd2a29cc6b6890a7fc5eed2e4"
+                "reference": "64f06ca8546eac58309bb772cfaf7e713dfe4469"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/akeeba/json-backup-api/zipball/e06295f16eae31fcd2a29cc6b6890a7fc5eed2e4",
-                "reference": "e06295f16eae31fcd2a29cc6b6890a7fc5eed2e4",
+                "url": "https://api.github.com/repos/akeeba/json-backup-api/zipball/64f06ca8546eac58309bb772cfaf7e713dfe4469",
+                "reference": "64f06ca8546eac58309bb772cfaf7e713dfe4469",
                 "shasum": ""
             },
             "require": {
@@ -97,8 +98,8 @@
                 "psr/log": "^2.0.0|^3.0.0"
             },
             "require-dev": {
-                "guzzlehttp/guzzle": "^7.8",
-                "joomla/http": "^3.0",
+                "guzzlehttp/guzzle": "^7.8|^8.0",
+                "joomla/http": "^3.0|^4.0",
                 "phpunit/phpunit": "^11.5"
             },
             "suggest": {
@@ -106,6 +107,7 @@
                 "guzzlehttp/guzzle": "The standard PHP HTTP client (see HttpClientGuzzle)",
                 "joomla/http": "A less capable, but lightning fast, PHP HTTP client (see HttpClientJoomla)"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "files": [
@@ -132,9 +134,10 @@
             "description": "A PHP client library for talking to the Akeeba Backup and Akeeba Solo JSON API.",
             "support": {
                 "issues": "https://github.com/akeeba/json-backup-api/issues",
-                "source": "https://github.com/akeeba/json-backup-api/tree/1.1.0"
+                "source": "https://github.com/akeeba/json-backup-api/tree/main"
             },
-            "time": "2026-09-09T06:50:51+00:00"
+            "time": "2026-12-05T08:57:44+00:00",
+            "published-time": "2026-12-05T08:57:49+00:00"
         },
         {
             "name": "akeeba/phpfinder",
@@ -3133,16 +3136,16 @@
         },
         {
             "name": "phpmailer/phpmailer",
-            "version": "v6.12.0",
+            "version": "v7.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPMailer/PHPMailer.git",
-                "reference": "d1ac35d784bf9f5e61b424901d5a014967f15b12"
+                "reference": "4ddb1d8485a4216f8a97beaf185361669c619dc2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/d1ac35d784bf9f5e61b424901d5a014967f15b12",
-                "reference": "d1ac35d784bf9f5e61b424901d5a014967f15b12",
+                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/4ddb1d8485a4216f8a97beaf185361669c619dc2",
+                "reference": "4ddb1d8485a4216f8a97beaf185361669c619dc2",
                 "shasum": ""
             },
             "require": {
@@ -3153,20 +3156,21 @@
             },
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "doctrine/annotations": "^1.2.6 || ^1.13.3",
+                "doctrine/annotations": "^1.2.6",
                 "php-parallel-lint/php-console-highlighter": "^1.0.0",
                 "php-parallel-lint/php-parallel-lint": "^1.3.2",
-                "phpcompatibility/php-compatibility": "^9.3.5",
-                "roave/security-advisories": "dev-latest",
-                "squizlabs/php_codesniffer": "^3.7.2",
+                "phpcompatibility/php-compatibility": "^10.0.0@dev",
+                "squizlabs/php_codesniffer": "^3.13.6 || ^4.0.2",
                 "yoast/phpunit-polyfills": "^1.0.4"
             },
             "suggest": {
                 "decomplexity/SendOauth2": "Adapter for using XOAUTH2 authentication",
+                "directorytree/imapengine": "For uploading sent messages via IMAP, see gmail example",
+                "ext-imap": "Needed to support advanced email address parsing according to RFC822",
                 "ext-mbstring": "Needed to send email in multibyte encoding charset or decode encoded addresses",
                 "ext-openssl": "Needed for secure SMTP sending and DKIM signing",
-                "greew/oauth2-azure-provider": "Needed for Microsoft Azure XOAUTH2 authentication",
                 "hayageek/oauth2-yahoo": "Needed for Yahoo XOAUTH2 authentication",
+                "ipwsystems/oauth2-entraid-provider": "Needed for Microsoft Azure (Entra ID) XOAUTH2 authentication",
                 "league/oauth2-google": "Needed for Google XOAUTH2 authentication",
                 "psr/log": "For optional PSR-3 debug logging",
                 "symfony/polyfill-mbstring": "To support UTF-8 if the Mbstring PHP extension is not enabled (^1.2)",
@@ -3202,7 +3206,7 @@
             "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
             "support": {
                 "issues": "https://github.com/PHPMailer/PHPMailer/issues",
-                "source": "https://github.com/PHPMailer/PHPMailer/tree/v6.12.0"
+                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.4.1"
             },
             "funding": [
                 {
@@ -3210,7 +3214,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-10-15T16:49:08+00:00"
+            "time": "2026-12-04T10:35:10+00:00",
+            "published-time": "2026-12-04T10:35:39+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -9555,6 +9560,7 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "akeeba/awf": 20,
+        "akeeba/json-backup-api": 20,
         "akeeba/stats_collector": 20
     },
     "prefer-stable": false,
