@@ -25,8 +25,8 @@ use GuzzleHttp\Psr7\Response;
  * Runs the uptime monitor's check of one site against a mocked HTTP response.
  *
  * The check runs in a private method, called through reflection. Saving the site's uptime state commits the
- * transaction and leaves autocommit off, so tearDown() first rolls back whatever the task wrote afterwards (site
- * reports, queued emails and push notifications), then deletes the site and user rows the commit made permanent.
+ * transaction and leaves autocommit off, and queueing an email commits too. tearDown() therefore rolls back whatever is
+ * still uncommitted, then deletes the queued items, sites and users the commits made permanent.
  */
 abstract class AbstractUptimeMonitorTestCase extends AbstractControllerIntegrationTestCase
 {
@@ -45,6 +45,18 @@ abstract class AbstractUptimeMonitorTestCase extends AbstractControllerIntegrati
 	/** @var array<int> */
 	private array $userIds = [];
 
+	protected function setUp(): void
+	{
+		parent::setUp();
+
+		/**
+		 * Run as a guest, like the task does from the CLI. An earlier test may have left a user logged in whose row it
+		 * has since rolled back; saving the site would then stamp modified_by with a user which does not exist, the
+		 * foreign key would reject the save, and saveSite() would swallow the error.
+		 */
+		$this->loginAs(0);
+	}
+
 	protected function tearDown(): void
 	{
 		if ($this->originalHttpFactory !== null)
@@ -61,6 +73,13 @@ abstract class AbstractUptimeMonitorTestCase extends AbstractControllerIntegrati
 
 		foreach ($this->siteIds as $id)
 		{
+			// Queueing an email or push notification commits its own transaction.
+			$db->setQuery(
+				'DELETE FROM ' . $db->quoteName('#__queue') . ' WHERE JSON_EXTRACT(' . $db->quoteName('item')
+				. ', ' . $db->quote('$.siteId') . ') = ' . (int) $id
+			)->execute();
+
+			// Site Reports rows go with the site (ON DELETE CASCADE).
 			$db->setQuery(
 				'DELETE FROM ' . $db->quoteName('#__sites') . ' WHERE ' . $db->quoteName('id') . ' = ' . (int) $id
 			)->execute();
