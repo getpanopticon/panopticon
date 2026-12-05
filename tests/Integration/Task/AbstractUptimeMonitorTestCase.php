@@ -49,11 +49,7 @@ abstract class AbstractUptimeMonitorTestCase extends AbstractControllerIntegrati
 	{
 		parent::setUp();
 
-		/**
-		 * Run as a guest, like the task does from the CLI. An earlier test may have left a user logged in whose row it
-		 * has since rolled back; saving the site would then stamp modified_by with a user which does not exist, the
-		 * foreign key would reject the save, and saveSite() would swallow the error.
-		 */
+		// Run as a guest, like the task does from the CLI.
 		$this->loginAs(0);
 	}
 

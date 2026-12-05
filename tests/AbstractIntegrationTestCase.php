@@ -51,6 +51,16 @@ abstract class AbstractIntegrationTestCase extends TestCase
 			// If the transaction was already ended, ignore — the next test starts a fresh one.
 		}
 
+		/**
+		 * Log out whoever the test logged in. The rollback has usually deleted that user's row; left as the current
+		 * user, it would make the next test stamp a user which does not exist on everything it saves, which the
+		 * foreign keys reject.
+		 */
+		$manager  = $this->container->userManager;
+		$property = (new \ReflectionObject($manager))->getProperty('currentUser');
+		$property->setAccessible(true);
+		$property->setValue($manager, $manager->getUser(0));
+
 		parent::tearDown();
 	}
 

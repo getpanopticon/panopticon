@@ -144,7 +144,7 @@ For API handlers, additional helpers live in
 - `dispatchApi(string $handlerSuffix, array $inputData = []): array{...}` — invokes the full
   `Api::dispatch` flow including token auth.
 - `loginAs(int $userId): void` — sets `userManager->currentUser` directly without going
-  through token auth.
+  through token auth. `AbstractIntegrationTestCase::tearDown()` logs the user out again.
 - `setJsonRequestBody(array|string $body): void` — installs a `php://input` stream wrapper so
   handlers that read JSON bodies see the right payload.
 - `forceUnknownCmsType(int $siteId): void` — direct SQL to bypass `Site::check()` normalisation.

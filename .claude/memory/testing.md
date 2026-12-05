@@ -45,18 +45,19 @@ A queued email or push notification (`MySQLQueue::push()`) commits its own trans
 rollback. Delete the test sites' queue items in `tearDown()` by `JSON_EXTRACT(item, '$.siteId')`; Site Reports rows go
 with their site (`ON DELETE CASCADE`). See `tests/Integration/Task/AbstractUptimeMonitorTestCase.php`.
 
-## A `loginAs()` user outlives its test
+## Keep the test's current user from outliving it
 
-`loginAs()` sets the user manager's current user, and nothing resets it. After the test's rollback deletes that user's
-row, later tests still run as it. `Site::check()` then stamps `modified_by` with an ID which no longer exists, the
-foreign key rejects the save, and `saveSite()` swallows the error.
+`AbstractIntegrationTestCase::tearDown()` logs out whoever a test logged in (`loginAs()`, or setting the user manager's
+`currentUser` through reflection). Keep that reset. Without it, after the rollback deletes the user's row, later tests
+run as a user which does not exist: `Site::check()` stamps `modified_by` with its ID, the foreign key rejects the save,
+and `saveSite()` swallows the error.
 
 **Why:** four uptime monitor tests passed on their own and failed in the full suite after `SecurityLevelReportingTest`;
 tests asserting "unchanged" passed without the code under test having saved anything.
 
-**How to apply:** a test whose code saves a site, especially a task test, calls `$this->loginAs(0)` in `setUp()` (a
-guest, as tasks run from the CLI). Make each assertion depend on the code having run: start from the opposite of the
-expected state.
+**How to apply:** don't remove the reset, and don't log a user in from `setUpBeforeClass()` or anything else outliving
+one test. Task tests run as a guest (`$this->loginAs(0)`), as tasks do from the CLI. Make each assertion depend on the
+code having run: start from the opposite of the expected state.
 
 ## Integration tests: assert translated text, and build views and models directly
 
