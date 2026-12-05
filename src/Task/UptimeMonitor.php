@@ -339,6 +339,12 @@ class UptimeMonitor extends AbstractCallback
 								function (Site $tempSite): void {
 									$config = $tempSite->getConfig();
 
+									// Keep the time the site went down; only a site which was up starts a new downtime.
+									if (!empty($config->get('uptime.downtime_start', null)))
+									{
+										return;
+									}
+
 									$config->set('uptime.downtime_start', time());
 
 									$tempSite->config = $config->toString();
