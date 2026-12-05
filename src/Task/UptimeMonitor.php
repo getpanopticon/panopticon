@@ -243,7 +243,6 @@ class UptimeMonitor extends AbstractCallback
 							}
 
 							$body = strip_tags($response->getBody()->getContents());
-							$body = str_replace(["\n", "\r"], ['', ''], $body);
 							$body = html_entity_decode($body, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
 							if (function_exists('mb_convert_encoding'))
@@ -254,7 +253,16 @@ class UptimeMonitor extends AbstractCallback
 								);
 							}
 
-							$body = preg_replace('\s+', ' ', $body);
+							/**
+							 * Collapse every run of whitespace, line breaks included, into a single space, in the page
+							 * and in the search string alike. Removing line breaks instead would glue together words
+							 * separated only by one.
+							 *
+							 * No /u modifier: a page which is not valid UTF-8 would make preg_replace() return NULL,
+							 * and the site would be reported as down regardless of its content.
+							 */
+							$body     = preg_replace('/\s+/', ' ', $body) ?? $body;
+							$checkFor = preg_replace('/\s+/', ' ', $checkFor) ?? $checkFor;
 
 							if (stripos($body, $checkFor) === false)
 							{

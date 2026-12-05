@@ -15,6 +15,7 @@ Akeeba Panopticon 2.5.1
 # [HIGH] SSL/TLS expiry warnings were never sent on MariaDB; on MySQL a per-site warning period was ignored [gh-1119]
 # [HIGH] Domain name expiry warnings were never sent; the task looked up the wrong expiration date [gh-1119]
 # [HIGH] Domain name expiry warning emails failed with an error, yet the site was marked as already emailed [gh-1119]
+# [HIGH] Uptime monitor: sites with a search string were always reported as down [gh-1127]
 # [MEDIUM] Extensions, Extension Updates: auto-update icons used the first site's preferences for all sites [gh-1120]
 # [MEDIUM] Core Updates: on MariaDB, sites already on the latest version were listed (6.2.2 -> 6.2.2) [gh-1119]
 # [MEDIUM] Joomla! auto-updates: on MariaDB, up-to-date sites could be emailed about or queued for an update [gh-1119]
