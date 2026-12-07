@@ -7450,7 +7450,7 @@ msgstr "Onemogućili ste slanje e-pošte; neće biti poslana nijedna e-poruka."
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_SUPERUSER"
 msgid "Force MFA for Superusers"
-msgstr "Obavezno MFA za Superuporabnike"
+msgstr "Obavezno MFA za Superkorisnike"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_ADMIN"
@@ -8260,7 +8260,7 @@ msgstr "Lozinke se ne podudaraju."
 #, phpformat
 msgctxt "PANOPTICON_USERS_ERR_CANT_REMOVE_SELF_SUPER"
 msgid "You cannot remove the Superuser privilege from your own user account."
-msgstr "Ne možete ukloniti privilegiju Superuporabnika s vlastitog korisničkog računa."
+msgstr "Ne možete ukloniti privilegiju Superkorisnika s vlastitog korisničkog računa."
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_TABLE_COMMENT"
@@ -11200,7 +11200,7 @@ msgstr "Prisili prijavu pristupnim ključem za ove grupe"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_SUPERUSER"
 msgid "Force passkey login for Superusers"
-msgstr "Prisili prijavu pristupnim ključem za Superuporabnike"
+msgstr "Prisili prijavu pristupnim ključem za Superkorisnike"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_ADMIN"
@@ -11240,7 +11240,7 @@ msgstr "Resetiranje lozinke uklanja pristupne ključeve"
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_SUPERUSER"
 msgid "Password reset allowed for Superusers"
-msgstr "Resetiranje lozinke dopušteno za Superuporabnike"
+msgstr "Resetiranje lozinke dopušteno za Superkorisnike"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_ADMIN"
