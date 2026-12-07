@@ -144,12 +144,14 @@ class SendMail extends AbstractCallback
 
 			// Distribute recipients by language. The log attachment goes only to recipients who can manage the site
 			// (Superusers, for an email which is not about a site) and, if attachment groups are set, are in one of
-			// them. Everyone else, and the CC addresses (who are not users), get the email without it.
+			// them. Everyone else gets the email without it. The CC addresses are not users; as in 2.5.0 they get the
+			// log when no attachment groups are set, and do not get it when attachment groups are set.
 			$defaultLanguage         = $fallbackLanguage
 				?: $this->getContainer()->appConfig->get('language', 'en-GB')
 					?: 'en-GB';
-			$recipientsWithAttach    = [];
-			$recipientsWithoutAttach = ['en-GB' => $cc];
+			$ccGetsLog               = $attachment !== null && $attachmentGroups === null;
+			$recipientsWithAttach    = $ccGetsLog ? ['en-GB' => $cc] : [];
+			$recipientsWithoutAttach = $ccGetsLog ? [] : ['en-GB' => $cc];
 
 			foreach ($recipients as $recipient)
 			{

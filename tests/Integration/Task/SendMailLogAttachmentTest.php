@@ -122,18 +122,47 @@ class SendMailLogAttachmentTest extends AbstractControllerIntegrationTestCase
 		$this->assertSame(false, $attached[$viewer->getEmail()] ?? null);
 	}
 
+	public function testCcAddressesGetTheLogWhenNoAttachmentGroupsAreSet(): void
+	{
+		$viewerGroup = $this->makeGroup('viewer', false, true);
+		$viewer      = $this->makeAccessUser('plain', [$viewerGroup]);
+		$site        = $this->makeAccessSite(null, [$viewerGroup]);
+
+		$attached = $this->send((int) $site->getId(), [], 'cc@example.com');
+
+		$this->assertSame(true, $attached['cc@example.com'] ?? null, 'CC address, no attachment groups (as in 2.5.0)');
+		$this->assertSame(false, $attached[$viewer->getEmail()] ?? null, 'A Viewer still never gets the log');
+	}
+
+	public function testCcAddressesGetNoLogWhenAttachmentGroupsAreSet(): void
+	{
+		$managerGroup = $this->makeGroup('manager');
+		$manager      = $this->makeAccessUser('plain', [$managerGroup]);
+		$site         = $this->makeAccessSite(null, [$managerGroup]);
+
+		$attached = $this->send((int) $site->getId(), [$managerGroup], 'cc@example.com');
+
+		$this->assertSame(false, $attached['cc@example.com'] ?? null, 'CC address, attachment groups set (as in 2.5.0)');
+		$this->assertSame(true, $attached[$manager->getEmail()] ?? null, 'Manager in the attachment group');
+	}
+
 	/**
 	 * Queue a site email with a log attached, run the sender, and return [address => got the attachment?].
 	 *
 	 * @param   int[]  $attachmentGroups  The attachment groups to put in the mail data; empty: none given
 	 */
-	private function send(int $siteId, array $attachmentGroups): array
+	private function send(int $siteId, array $attachmentGroups, string $cc = ''): array
 	{
 		$data = new Registry();
 		$data->set('template', 'test_template');
 		$data->set('language', 'en-GB');
 		$data->set('audience', 'site');
 		$data->set('email_attachment', $this->logFile);
+
+		if ($cc !== '')
+		{
+			$data->set('email_cc', $cc);
+		}
 
 		if (!empty($attachmentGroups))
 		{
