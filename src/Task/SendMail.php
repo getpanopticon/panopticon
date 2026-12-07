@@ -44,8 +44,6 @@ class SendMail extends AbstractCallback
 			$fallbackLanguage = $sendingParams->get('language', 'en-GB');
 			$variables        = $sendingParams->get('email_variables', []);
 			$variablesByLang  = (array) $sendingParams->get('email_variables_by_lang', []);
-			$permissions      = $sendingParams->get('permissions', []) ?? [];
-			$permissions      = is_array($permissions) ? $permissions : [];
 			$recipientId      = $sendingParams->get('recipient_id', null);
 			$cc               = $sendingParams->get('email_cc');
 			$cc               = is_array($cc) ? $cc : explode(',', (string) $cc);
@@ -116,10 +114,12 @@ class SendMail extends AbstractCallback
 			}
 			else
 			{
+				$resolver   = new RecipientResolver($this->container);
+				$audience   = $resolver->getAudience($sendingParams, $queueItem->getSiteId());
 				$recipients = array_map(
 					fn(object $o) => [$o->email, $o->name, $o->parameters],
-					(new RecipientResolver($this->container))->findUsers(
-						$onlyMailGroups ? [] : $permissions,
+					$resolver->findUsers(
+						$onlyMailGroups ? null : $audience,
 						$onlyMailGroups ? null : $site,
 						$mailGroups,
 						['name', 'email', 'parameters']

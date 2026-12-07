@@ -15,7 +15,9 @@ use Akeeba\Panopticon\Library\Queue\QueueInterface;
 use Akeeba\Panopticon\Library\Queue\QueueItem;
 use Akeeba\Panopticon\Library\Queue\QueueTypeEnum;
 use Akeeba\Panopticon\Task\Trait\EmailSendingTrait;
+use Akeeba\Panopticon\Library\Notification\RecipientResolver;
 use Akeeba\Panopticon\Tests\AbstractIntegrationTestCase;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Awf\Event\Observer;
 use Awf\Registry\Registry;
 
@@ -34,6 +36,8 @@ use Awf\Registry\Registry;
  */
 class EmailSendingTraitTest extends AbstractIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private mixed $originalQueueFactory = null;
 
 	private object $fakeQueueFactory;
@@ -150,6 +154,51 @@ class EmailSendingTraitTest extends AbstractIntegrationTestCase
 		{
 			// The event dispatcher is a shared, container-scoped singleton — detach to avoid leaking
 			// this observer into other tests.
+			$this->container->eventDispatcher->detach($observer);
+		}
+	}
+
+	/**
+	 * Email, Web Push and the notification plug-ins must agree on who the recipients are.
+	 */
+	public function testNotificationPluginsGetTheSiteAudience(): void
+	{
+		$group   = $this->makeGroup('manager');
+		$manager = (int) $this->makeAccessUser('plain', [$group])->getId();
+		$plain   = (int) $this->makeAccessUser('plain')->getId();
+		$site    = $this->makeAccessSite(null, [$group]);
+
+		$observer = new class($this->container->eventDispatcher) extends Observer {
+			public array $calls = [];
+
+			public function getObservableEvents()
+			{
+				return ['onNotificationSend'];
+			}
+
+			public function onNotificationSend($data, $siteId, $userIds): void
+			{
+				$this->calls[] = [$data, $siteId, $userIds];
+			}
+		};
+
+		try
+		{
+			$data = $this->makeData();
+			$data->set('audience', 'site');
+			$this->makeSut()->enqueue($data, (int) $site->getId());
+
+			$this->assertCount(1, $observer->calls);
+			$this->assertContains($manager, $observer->calls[0][2]);
+			$this->assertNotContains($plain, $observer->calls[0][2]);
+			$this->assertSame(
+				(new RecipientResolver())->resolveUserIds($data, (int) $site->getId()),
+				$observer->calls[0][2],
+				'The plug-ins get what the resolver says'
+			);
+		}
+		finally
+		{
 			$this->container->eventDispatcher->detach($observer);
 		}
 	}

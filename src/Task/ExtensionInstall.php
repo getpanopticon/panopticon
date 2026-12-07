@@ -629,7 +629,7 @@ class ExtensionInstall extends AbstractCallback
 		}
 		else
 		{
-			$data->set('permissions', ['panopticon.super', 'panopticon.admin']);
+			$data->set('audience', 'site');
 		}
 
 		$this->enqueueEmail($data, null, 'now');

@@ -146,4 +146,47 @@ class AccessPolicyAudienceTest extends AbstractIntegrationTestCase
 
 		$this->assertNotContains($this->id($owner), $this->container->accessPolicy->siteAudienceUserIds($site, true));
 	}
+
+	/**
+	 * What isSuperUser() accepts in PHP, the SQL must accept too: JSON true, 1, the string "1" (user:config:set writes
+	 * that one), and not 0, "0", false or a missing flag.
+	 */
+	public function testSuperusersInSqlMatchWhatIsSuperUserAcceptsInPhp(): void
+	{
+		$policy = $this->container->accessPolicy;
+		$db     = $this->container->db;
+		$users  = [];
+
+		foreach (
+			['one' => 1, 'string' => '1', 'true' => true, 'zero' => 0, 'zeroStr' => '0', 'false' => false] as $name => $value
+		)
+		{
+			$user = $this->makeAccessUser('plain');
+			$db->setQuery(
+				'UPDATE ' . $db->quoteName('#__users') . ' SET ' . $db->quoteName('parameters') . ' = '
+				. $db->quote(json_encode(['acl' => ['panopticon' => ['super' => $value]]]))
+				. ' WHERE ' . $db->quoteName('id') . ' = ' . $this->id($user)
+			)->execute();
+			$users[$name] = $this->id($user);
+		}
+
+		$none = $this->id($this->makeAccessUser('plain'));
+		$mine = array_merge(array_values($users), [$none]);
+		$site = $this->makeAccessSite(null);
+
+		foreach ([$policy->superuserIds(), $policy->siteAudienceUserIds($site, true)] as $ids)
+		{
+			$found = $this->onlyMine($ids, $mine);
+			$this->assertSame($this->onlyMine([$users['one'], $users['string'], $users['true']], $mine), $found);
+		}
+
+		// What PHP says, for every one of them
+		foreach ($users as $name => $id)
+		{
+			$php = $this->container->userManager->getUser($id)->isSuperUser();
+			$this->assertSame(
+				in_array($id, $policy->superuserIds(), true), $php, 'SQL and PHP agree for the flag stored as ' . $name
+			);
+		}
+	}
 }

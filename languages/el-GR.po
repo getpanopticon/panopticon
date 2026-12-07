@@ -7477,6 +7477,16 @@ msgstr ""
 "παραλήπτες σε κάθε μήνυμα συνίσταται η απενεργοποίηση αυτής της επιλογής για "
 "την αποφυγή της λήξης χρόνου εκτέλεσης."
 
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS"
+msgid "Superusers receive site emails"
+msgstr "Οι υπερχρήστες λαμβάνουν τα email των ιστοτόπων"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS_HELP"
+msgid "Enable (recommended for most installations) to send every email about a site to the Superusers, as well as to the people who look after that site. Disable on a self-service monitoring service, where the Superuser runs the service, not the customers' sites, and would otherwise receive every email about every customer's site. Emails about Panopticon itself, such as a new Panopticon version or a registration awaiting approval, always go to all Superusers."
+msgstr "Ενεργοποιήστε (συνιστάται στις περισσότερες εγκαταστάσεις) για να αποστέλλεται κάθε email για έναν ιστότοπο και στους υπερχρήστες, εκτός από τα άτομα που φροντίζουν τον ιστότοπο. Απενεργοποιήστε το σε μια υπηρεσία παρακολούθησης αυτοεξυπηρέτησης, όπου ο υπερχρήστης διαχειρίζεται την υπηρεσία και όχι τους ιστοτόπους των πελατών, και διαφορετικά θα λάμβανε κάθε email για κάθε ιστότοπο κάθε πελάτη. Τα email για το ίδιο το Panopticon, όπως μια νέα έκδοση του Panopticon ή μια εγγραφή που αναμένει έγκριση, αποστέλλονται πάντα σε όλους τους υπερχρήστες."
+
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
 msgid "Inline Images in Email"
 msgstr "Εικόνες στο Σώμα Του Ηλεκτρονικού Ταχυδρομείου"

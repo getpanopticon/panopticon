@@ -334,7 +334,7 @@ class SSLTLSExpiration extends AbstractCallback
 			]
 		);
 		$data->set('email_variables_by_lang', $perLanguageVariables);
-		$data->set('permissions', ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
+		$data->set('audience', 'site');
 		$data->set('email_cc', $this->getSiteNotificationEmails($siteConfig->toObject()));
 
 		$this->logger->debug("Sending email ssl_tls_expiring (SSL/TLS certificate expiration warning)", $data->toArray());

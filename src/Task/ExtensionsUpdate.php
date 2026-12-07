@@ -610,7 +610,7 @@ class ExtensionsUpdate extends AbstractCallback
 		$data->set('template', $emailKey);
 		$data->set('email_variables', $variables);
 		$data->set('email_variables_by_lang', $perLanguageVars);
-		$data->set('permissions', ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
+		$data->set('audience', 'site');
 		$data->set('email_cc', $cc);
 		$data->set('email_attachment', $logFilePath);
 		$data->set('email_attachment_groups', $hasFailures ? $this->getLogAttachmentGroups($site) : null);
@@ -700,7 +700,7 @@ class ExtensionsUpdate extends AbstractCallback
 			$data->set('email_variables_by_lang', $perLanguageVars);
 		}
 
-		$data->set('permissions', ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
+		$data->set('audience', 'site');
 		$data->set('email_cc', $this->getSiteNotificationEmails($config));
 
 		return $data;

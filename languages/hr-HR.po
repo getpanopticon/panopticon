@@ -6893,6 +6893,16 @@ msgid "Enable to sends emails right when they are generated. Disable to enqueue 
 msgstr "Active para enviar correos electrónicos inmediatamente cuando se generan. Desactive para poner los correos en cola y enviarlos en lotes."
 
 #, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS"
+msgid "Superusers receive site emails"
+msgstr "Superkorisnici primaju e-poštu o web-mjestima"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS_HELP"
+msgid "Enable (recommended for most installations) to send every email about a site to the Superusers, as well as to the people who look after that site. Disable on a self-service monitoring service, where the Superuser runs the service, not the customers' sites, and would otherwise receive every email about every customer's site. Emails about Panopticon itself, such as a new Panopticon version or a registration awaiting approval, always go to all Superusers."
+msgstr "Uključite (preporučeno za većinu instalacija) da se svaka e-poruka o web-mjestu šalje i superkorisnicima, uz osobe koje se brinu o tom web-mjestu. Isključite na usluzi za praćenje sa samoposluživanjem, gdje superkorisnik upravlja uslugom, a ne web-mjestima klijenata, pa bi inače primao svaku e-poruku o svakom web-mjestu svakog klijenta. E-poruke o samom Panopticonu, poput nove verzije Panopticona ili registracije koja čeka odobrenje, uvijek se šalju svim superkorisnicima."
+
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
 msgid "Inline Images in Email"
 msgstr "Imágenes incrustadas en el correo electrónico"

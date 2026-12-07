@@ -45,6 +45,23 @@ $user   = $this->container->userManager->getUser();
             </div>
         </div>
 
+        {{--superuser_site_emails--}}
+        <div class="row mb-3">
+            <div class="col-sm-9 offset-sm-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="options[superuser_site_emails]" id="superuser_site_emails"
+                            {{ $config->get('superuser_site_emails', true) ? 'checked' : '' }}
+                    >
+                    <label class="form-check-label" for="superuser_site_emails">
+                        @lang('PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS')
+                    </label>
+                </div>
+                <div class="form-text">
+                    @lang('PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS_HELP')
+                </div>
+            </div>
+        </div>
+
         {{--mail_inline_images--}}
         <div class="row mb-3" data-showon='[{"field":"options[mail_online]","values":["1"],"sign":"=","op":""}]'>
             <div class="col-sm-9 offset-sm-3">

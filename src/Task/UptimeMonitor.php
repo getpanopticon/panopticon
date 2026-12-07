@@ -427,12 +427,7 @@ class UptimeMonitor extends AbstractCallback
 	private function sendEmail(
 		string $mailTemplate,
 		Site $site,
-		?int $downSince = null,
-		array $permissions = [
-			'panopticon.super',
-			'panopticon.admin',
-			'panopticon.editown',
-		]
+		?int $downSince = null
 	): void
 	{
 		$this->logger->debug(
@@ -491,7 +486,7 @@ class UptimeMonitor extends AbstractCallback
 		$data->set('template', $mailTemplate);
 		$data->set('email_variables', $variables);
 		$data->set('email_variables_by_lang', $perLanguageVariables);
-		$data->set('permissions', $permissions);
+		$data->set('audience', 'site');
 		$data->set('email_cc', $cc);
 
 		$this->enqueueEmail($data, $site->id, 'now');

@@ -88,6 +88,7 @@ trait DefaultConfigurationTrait
 			'dbbackup_maxfiles'        => 15,
 			'mail_online'              => false,
 			'immediate_email'          => true,
+			'superuser_site_emails'    => true,
 			'mail_inline_images'       => false,
 			'mail_multi_recipient'     => 'undisclosed',
 			'mailer'                   => 'mail',
@@ -136,7 +137,7 @@ trait DefaultConfigurationTrait
 			'accurate_php_cli', 'log_rotate_compress', 'dbencryption', 'dbsslverifyservercert', 'dbbackup_auto',
 			'dbbackup_compress', 'mail_online', 'mail_inline_images', 'smtpauth', 'session_encrypt',
 			'login_lockout_extend', 'login_failure_enable', 'session_use_default_path',
-			'user_registration_block_usernames', 'mcp_enabled', 'sticky_chrome' => [
+			'user_registration_block_usernames', 'mcp_enabled', 'sticky_chrome', 'superuser_site_emails' => [
 				'true',
 				'yes',
 				'1',
@@ -186,7 +187,7 @@ trait DefaultConfigurationTrait
 			'accurate_php_cli', 'log_rotate_compress', 'dbencryption', 'dbsslverifyservercert', 'dbbackup_auto',
 			'dbbackup_compress', 'mail_online', 'mail_inline_images', 'smtpauth', 'session_encrypt',
 			'login_lockout_extend', 'login_failure_enable', 'session_use_default_path',
-			'user_registration_block_usernames', 'mcp_enabled', 'sticky_chrome'
+			'user_registration_block_usernames', 'mcp_enabled', 'sticky_chrome', 'superuser_site_emails'
 			=> [$this, 'validateBool'],
 			'mcp_disallowed_tools' => [$this, 'validateMcpToolList'],
 			'forbidden_ip_ranges' => [$this, 'validateIpRangeList'],

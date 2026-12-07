@@ -839,7 +839,7 @@ class Users extends DataModel
 			'SITEURL'   => Uri::base(),
 			'ADMIN_URL' => $adminUrl,
 		]);
-		$data->set('permissions', ['panopticon.super', 'panopticon.admin']);
+		$data->set('audience', 'superusers');
 
 		$this->enqueueEmail($data, null);
 	}

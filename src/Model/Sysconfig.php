@@ -121,6 +121,7 @@ class Sysconfig extends Model
 			'smtpport'              => is_int($value) && ($value >= 1) && ($value <= 65535),
 			'smtpsecure'            => in_array($value, ['none', 'ssl', 'tls']),
 			'smtpauth'              => filter_var($value, FILTER_VALIDATE_BOOL),
+			'superuser_site_emails' => filter_var($value, FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE) !== null,
 			'smtpuser'              => true,
 			'smtppass'              => true,
 
@@ -547,6 +548,7 @@ class Sysconfig extends Model
 			// Email
 			'mail_online', 'mailer', 'mailfrom', 'fromname', 'smtphost', 'smtpport',
 			'smtpsecure', 'smtpauth', 'smtpuser', 'smtppass', 'mail_inline_images', 'mail_multi_recipient',
+			'superuser_site_emails',
 			'log_attachment_groups',
 			// Proxy
 			'proxy_enabled',

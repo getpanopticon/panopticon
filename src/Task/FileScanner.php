@@ -257,7 +257,7 @@ class FileScanner extends AbstractCallback
 		$data = new Registry();
 		$data->set('template', 'filescanner_failed');
 		$data->set('email_variables', $vars);
-		$data->set('permissions', ['panopticon.admin', 'panopticon.editown']);
+		$data->set('audience', 'site');
 		$data->set('email_attachment', $this->getLogAttachmentPath($logIdentifier));
 		$data->set('email_attachment_groups', $this->getLogAttachmentGroups($this->site));
 

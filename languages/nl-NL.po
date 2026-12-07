@@ -6893,6 +6893,16 @@ msgid "Enable to sends emails right when they are generated. Disable to enqueue 
 msgstr "Inschakelen om e-mails direct te verzenden wanneer ze worden gegenereerd. Uitschakelen om e-mails in een wachtrij te plaatsen voor verzending op een later tijdstip. Als je tientallen tot honderden ontvangers hebt voor elke e-mail, moet je deze optie uitschakelen om time-outs te voorkomen."
 
 #, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS"
+msgid "Superusers receive site emails"
+msgstr "Superbeheerders ontvangen e-mails over sites"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS_HELP"
+msgid "Enable (recommended for most installations) to send every email about a site to the Superusers, as well as to the people who look after that site. Disable on a self-service monitoring service, where the Superuser runs the service, not the customers' sites, and would otherwise receive every email about every customer's site. Emails about Panopticon itself, such as a new Panopticon version or a registration awaiting approval, always go to all Superusers."
+msgstr "Schakel in (aanbevolen voor de meeste installaties) om elke e-mail over een site ook naar de superbeheerders te sturen, naast de mensen die voor die site zorgen. Schakel uit bij een zelfbedieningsmonitoringdienst, waar de superbeheerder de dienst beheert en niet de sites van de klanten, en anders elke e-mail over elke site van elke klant zou ontvangen. E-mails over Panopticon zelf, zoals een nieuwe versie van Panopticon of een registratie die op goedkeuring wacht, gaan altijd naar alle superbeheerders."
+
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
 msgid "Inline Images in Email"
 msgstr "Inline Afbeeldingen in E-mail"

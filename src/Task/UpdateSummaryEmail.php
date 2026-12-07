@@ -476,14 +476,13 @@ class UpdateSummaryEmail extends AbstractCallback
 			]
 		);
 		$data->set('email_variables_by_lang', $perLanguageVars);
-		$data->set('permissions', ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
+		$data->set('audience', 'site');
 		$data->set('email_cc', $this->getSiteNotificationEmails($this->site->getConfig()));
 
 		if (!empty($this->emailGroups))
 		{
 			// Email groups selected. Send the emil ONLY to users belonging in these groups.
 			$data->set('email_cc', []);
-			$data->set('permissions', []);
 			$data->set('email_groups', $this->emailGroups);
 			$data->set('only_email_groups', true);
 		}

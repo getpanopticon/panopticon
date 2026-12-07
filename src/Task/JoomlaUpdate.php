@@ -1801,7 +1801,6 @@ class JoomlaUpdate extends AbstractCallback
 	private function sendEmail(
 		string $emailKey,
 		Registry $storage,
-		array $permissions = ['panopticon.super', 'panopticon.admin', 'panopticon.editown'],
 		array $additionalVariables = []
 	)
 	{
@@ -1822,7 +1821,7 @@ class JoomlaUpdate extends AbstractCallback
 		$data->set('template', $emailKey);
 		$data->set('email_variables', $variables);
 		$data->set('email_variables_by_lang', $perLanguageVariables);
-		$data->set('permissions', $permissions);
+		$data->set('audience', 'site');
 		$data->set('email_cc', $storage->get('email_cc', []));
 		$data->set('email_attachment', $storage->get('email_attachment', null));
 		$data->set('email_attachment_groups', $storage->get('email_attachment_groups', null));
@@ -1965,7 +1964,7 @@ class JoomlaUpdate extends AbstractCallback
 			&& $storage->get('email_after', true)
 		)
 		{
-			$this->sendEmail('joomlaupdate_installed', $storage, ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
+			$this->sendEmail('joomlaupdate_installed', $storage);
 		}
 
 		$this->advanceState();
@@ -2051,7 +2050,7 @@ class JoomlaUpdate extends AbstractCallback
 		$storage->set('email_attachment', $logFilePath);
 		$storage->set('email_attachment_groups', $this->getLogAttachmentGroups($site));
 
-		$this->sendEmail('joomlaupdate_failed', $storage, ['panopticon.super', 'panopticon.admin', 'panopticon.editown'], [
+		$this->sendEmail('joomlaupdate_failed', $storage, [
 				'MESSAGE' => $e->getMessage(),
 				'LOG_URL' => $logUrl,
 			]

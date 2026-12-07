@@ -381,6 +381,43 @@ class AccessPolicy
 	}
 
 	/**
+	 * SQL condition: the user has the Superuser flag.
+	 *
+	 * Matches what User::isSuperUser() accepts in PHP: JSON true, 1, or the string "1" (e.g. written by
+	 * user:config:set). A bare `= TRUE` comparison would miss the string form.
+	 *
+	 * @param   string  $parametersColumn  The quoted name of the column holding the user parameters
+	 *
+	 * @return  string
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function superuserCondition(string $parametersColumn = ''): string
+	{
+		$db     = $this->container->db;
+		$column = $parametersColumn ?: $db->quoteName('parameters');
+
+		return 'JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', ' . $db->quote('$.acl.panopticon.super') . ')) IN ('
+		       . $db->quote('true') . ', ' . $db->quote('1') . ')';
+	}
+
+	/**
+	 * The IDs of all Superusers.
+	 *
+	 * @return  int[]  Sorted, without duplicates
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function superuserIds(): array
+	{
+		$db    = $this->container->db;
+		$query = $db->getQuery(true)
+			->select($db->quoteName('id'))
+			->from($db->quoteName('#__users'))
+			->where($this->superuserCondition());
+
+		return $this->uniqueSorted(array_map('intval', $db->setQuery($query)->loadColumn() ?: []));
+	}
+
+	/**
 	 * The IDs of the users who get a site's notifications by default.
 	 *
 	 * Superusers, when asked; the members of every Viewer or Manager group which receives site emails and is
@@ -400,12 +437,7 @@ class AccessPolicy
 
 		if ($includeSuperusers)
 		{
-			$query = $db->getQuery(true)
-				->select($db->quoteName('id'))
-				->from($db->quoteName('#__users'))
-				->where('JSON_EXTRACT(' . $db->quoteName('parameters') . ', ' . $db->quote('$.acl.panopticon.super') . ') = TRUE');
-
-			$ids = array_merge($ids, array_map('intval', $db->setQuery($query)->loadColumn() ?: []));
+			$ids = array_merge($ids, $this->superuserIds());
 		}
 
 		if ($site === null)
