@@ -101,8 +101,9 @@ denials, no partial grants.
 ## Removed names
 
 `panopticon.view`, `.run`, `.admin`, `.addown`, `.editown` and the methods `User::authorise()`, `User::canReadSite()`,
-`getGroupPrivileges()` and `Groups::setPrivileges()/getPrivileges()/normalisePrivileges()` no longer exist. Their data is
-converted on upgrade. `Library\Permissions\RemovedPrivileges` lists the names and their replacements: `User::getPrivilege()`
+`getGroupPrivileges()` and `Groups::setPrivileges()/getPrivileges()` no longer exist. Their data is converted on upgrade.
+`Groups::normalisePrivileges()` remains for the migration alone, which reads the old `#__groups.privileges` column with it;
+nothing else may read that column. `Library\Permissions\RemovedPrivileges` lists the names and their replacements: `User::getPrivilege()`
 returns false for a removed name, for everybody including Superusers, and logs one warning naming the replacement; the
 CLI refuses them with an error. The architecture scan `tests/Unit/Architecture/RemovedPrivilegeNamesTest.php` fails the
 build if code outside its allow-list mentions one; `tests/Integration/Permissions/StaleLegacyDataTest.php` covers old data.
