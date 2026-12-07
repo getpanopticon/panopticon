@@ -11175,8 +11175,8 @@ msgid "Password reset allowed for these groups"
 msgstr "Wachtwoordherstel toegestaan voor deze groepen"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
-msgid "Leaving empty will allow users in any user group to reset their password. Superuser and administrator restrictions take precedence over this option."
-msgstr "Als u dit leeg laat, kunnen gebruikers in elke gebruikersgroep hun wachtwoord herstellen. Beperkingen voor superbeheerders en beheerders hebben voorrang op deze optie."
+msgid "Leaving empty will allow users in any user group to reset their password. Superuser and Manager restrictions take precedence over this option."
+msgstr "Als u dit leeg laat, kunnen gebruikers in elke gebruikersgroep hun wachtwoord herstellen. Beperkingen voor superbeheerders en Managers hebben voorrang op deze optie."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION"
 msgid "User registration"

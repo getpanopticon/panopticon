@@ -7514,8 +7514,8 @@ msgstr "Passwortzurücksetzung für diese Gruppen erlaubt"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
-msgid "Leaving empty will allow users in any user group to reset their password. Superuser and administrator restrictions take precedence over this option."
-msgstr "Wenn leer gelassen, können Benutzer in jeder Benutzergruppe ihr Passwort zurücksetzen. Einschränkungen für Superbenutzer und Administratoren haben Vorrang vor dieser Option."
+msgid "Leaving empty will allow users in any user group to reset their password. Superuser and Manager restrictions take precedence over this option."
+msgstr "Wenn leer gelassen, können Benutzer in jeder Benutzergruppe ihr Passwort zurücksetzen. Einschränkungen für Superbenutzer und Manager haben Vorrang vor dieser Option."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION"

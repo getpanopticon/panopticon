@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 2.5.1\n"
-"POT-Creation-Date: 2026-12-07 18:34:22\n"
+"POT-Creation-Date: 2026-12-07 18:54:15\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -7684,7 +7684,7 @@ msgstr ""
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
-msgid "Leaving empty will allow users in any user group to reset their password. Superuser and administrator restrictions take precedence over this option."
+msgid "Leaving empty will allow users in any user group to reset their password. Superuser and Manager restrictions take precedence over this option."
 msgstr ""
 
 #, phpformat

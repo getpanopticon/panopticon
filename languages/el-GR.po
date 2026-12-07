@@ -7749,11 +7749,11 @@ msgstr "Επιτρέπεται η επαναφορά κωδικού πρόσβα
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
 msgid ""
 "Leaving empty will allow users in any user group to reset their password. "
-"Superuser and administrator restrictions take precedence over this option."
+"Superuser and Manager restrictions take precedence over this option."
 msgstr ""
 "Αν το αφήσετε κενό, θα επιτρέψετε στους χρήστες οποιασδήποτε ομάδας χρηστών "
 "να επαναφέρουν τον κωδικό πρόσβασής τους. Οι περιορισμοί των υπερχρηστών και "
-"των διαχειριστών υπερισχύουν αυτής της επιλογής."
+"των Διαχειριστών υπερισχύουν αυτής της επιλογής."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_TABLE_CAPTION"
 msgid "Table of known extensions and their automatic update preferences"

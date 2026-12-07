@@ -11254,8 +11254,8 @@ msgstr "Resetiranje lozinke dopušteno za ove grupe"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
-msgid "Leaving empty will allow users in any user group to reset their password. Superuser and administrator restrictions take precedence over this option."
-msgstr "Ostavljanjem praznog bit će dopušteno korisnicima u bilo kojoj grupi resetiranje lozinke. Superuporabnici i administratori uvijek se zasebno konfiguriraju."
+msgid "Leaving empty will allow users in any user group to reset their password. Superuser and Manager restrictions take precedence over this option."
+msgstr "Ostavljanjem praznog bit će dopušteno korisnicima u bilo kojoj grupi resetiranje lozinke. Ograničenja za superkorisnike i Upravitelje imaju prednost pred ovom opcijom."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION"
