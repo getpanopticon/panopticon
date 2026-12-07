@@ -69,7 +69,6 @@ Akeeba Panopticon 2.6.0
 # [LOW] Extensions, Extension Updates, Core Updates: the site filter listed every site's name to every user
 # [LOW] Sites, Extensions, update and dashboard pages showed the names of groups of sites the user could not see
 # [LOW] Scheduled report emails could be sent to user groups which have nothing to do with the site
-# [LOW] Edit Own users without View could not reload the information of their own sites
 # [LOW] JSON API, MCP server: users with Execute could not read the scheduled tasks of their sites
 # [LOW] JSON API: Edit Own users could not read or set the extension download keys of their sites
 # [LOW] Users with Edit Own could publish and unpublish their sites by editing them
