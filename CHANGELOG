@@ -60,6 +60,7 @@ Akeeba Panopticon 2.6.0
 # [LOW] Reports: the name and username of the user who caused an action were not escaped
 # [LOW] Action summary email: the username of the user who caused an action was not escaped
 # [LOW] MFA: the method selection page did not escape the method's title
+# [LOW] A Superuser flag set to "false" with user:config:set still made the user a Superuser
 # [LOW] Extensions, Extension Updates, Core Updates: the site filter listed every site's name to every user
 # [LOW] Scheduled report emails could be sent to user groups which have nothing to do with the site
 # [LOW] Edit Own users without View could not reload the information of their own sites

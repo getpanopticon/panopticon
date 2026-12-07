@@ -30,6 +30,8 @@ use Awf\Database\Query;
  * so that lists, reports and email recipients cannot disagree with the single-site checks. Neither ever answers
  * "everything" because a list of conditions turned out to be empty: nothing to match means nothing matches.
  *
+ * The user flags (Superuser, Self-serve) are read by one rule in both: see isFlagSet() and superuserCondition().
+ *
  * @since __DEPLOY_VERSION__
  */
 class AccessPolicy
@@ -41,6 +43,23 @@ class AccessPolicy
 	// ------------------------------------------------------------------------------------------------------------
 	// Questions which do not involve a site
 	// ------------------------------------------------------------------------------------------------------------
+
+	/**
+	 * Is a stored flag (Superuser, Self-serve) set?
+	 *
+	 * The one rule for PHP and SQL: the flag is set by `true`, `1`, `"1"` and `"true"`, which is exactly what
+	 * `JSON_UNQUOTE(JSON_EXTRACT(...)) IN ('true', '1')` matches. Anything else (`false`, `0`, `"0"`, `""`, `"false"`,
+	 * `"no"`, `"off"`, NULL, arrays, other numbers) means it is not set. `user:config:set` can only store strings.
+	 *
+	 * @param   mixed  $value  The value as stored
+	 *
+	 * @return  bool
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public static function isFlagSet(mixed $value): bool
+	{
+		return $value === true || $value === 1 || $value === '1' || $value === 'true';
+	}
 
 	/**
 	 * Is the user a Superuser?
@@ -383,8 +402,8 @@ class AccessPolicy
 	/**
 	 * SQL condition: the user has the Superuser flag.
 	 *
-	 * Matches what User::isSuperUser() accepts in PHP: JSON true, 1, or the string "1" (e.g. written by
-	 * user:config:set). A bare `= TRUE` comparison would miss the string form.
+	 * Matches exactly what isFlagSet() accepts in PHP: JSON true, 1, the string "1" or the string "true" (the strings
+	 * are what user:config:set writes). A bare `= TRUE` comparison would miss the string forms.
 	 *
 	 * @param   string  $parametersColumn  The quoted name of the column holding the user parameters
 	 *

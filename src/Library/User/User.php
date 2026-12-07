@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Factory;
 use Akeeba\Panopticon\Library\Password\HIBPCheck;
+use Akeeba\Panopticon\Library\Permissions\AccessPolicy;
 use Akeeba\Panopticon\Library\Permissions\RemovedPrivileges;
 use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Model\Groups;
@@ -56,6 +57,12 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 
 		$result = parent::getPrivilege($privilege, $default);
 
+		// The flags are strict: "false", "no" and the like are not set. The SQL conditions say the same.
+		if ($privilege === 'panopticon.super' || $privilege === 'panopticon.selfserve')
+		{
+			$result = AccessPolicy::isFlagSet($result);
+		}
+
 		// The panopticon.super privilege magically grants you all other privileges
 		if ($privilege !== 'panopticon.super')
 		{
@@ -84,7 +91,7 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 	 */
 	public function isSelfServe(): bool
 	{
-		return (bool) parent::getPrivilege('panopticon.selfserve');
+		return AccessPolicy::isFlagSet(parent::getPrivilege('panopticon.selfserve'));
 	}
 
 	/**

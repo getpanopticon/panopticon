@@ -432,7 +432,7 @@ class LegacyPermissionsMigration
 	}
 
 	/**
-	 * `true`, `1` and `"1"` are held; `false`, `0`, `"0"`, `""` and NULL are not.
+	 * `true`, `1`, `"1"` and `"true"` are held; everything else is not (fail closed). Same rule as the new flags.
 	 *
 	 * @param   mixed  $value
 	 *
@@ -441,12 +441,7 @@ class LegacyPermissionsMigration
 	 */
 	private static function isTruthy(mixed $value): bool
 	{
-		if (is_string($value))
-		{
-			return !in_array(strtolower(trim($value)), ['', '0', 'false'], true);
-		}
-
-		return (bool) $value;
+		return AccessPolicy::isFlagSet($value);
 	}
 
 	/**

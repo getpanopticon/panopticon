@@ -312,6 +312,28 @@ class LegacyPermissionsMigrationTest extends AbstractIntegrationTestCase
 		$this->assertNull($this->entryFor($id));
 	}
 
+	public function testFalseLikeStringsAreNotHeld(): void
+	{
+		$id = $this->legacyUser($this->params([
+			'view' => 'no', 'run' => 'off', 'admin' => 'FALSE', 'addown' => 'null', 'editown' => [1],
+		]));
+
+		$this->migrate();
+
+		$this->assertSame([], (array) $this->userParams($id)['acl']['panopticon']);
+		$this->assertArrayNotHasKey('usergroups', $this->userParams($id));
+		$this->assertNull($this->entryFor($id));
+	}
+
+	public function testSuperSetToAFalseLikeStringIsNotASuperuser(): void
+	{
+		$id = $this->legacyUser($this->params(['super' => 'no', 'run' => true]));
+
+		$this->migrate();
+
+		$this->assertSame([$this->allSitesGroupId('managers')], $this->userParams($id)['usergroups']);
+	}
+
 	public function testTruthyIntegerAndStringValuesAreHeld(): void
 	{
 		$id = $this->legacyUser($this->params(['view' => 1, 'run' => '1']));
