@@ -61,7 +61,7 @@ $shownMethods = [];
 						</span>
 					@else
 						<span class="fs-4 fw-bold text-body">
-							{{ $record->title }}
+							{{{ $record->title }}}
 						</span>
 						<span class="text-muted small">
 							{{ $methodName }}
