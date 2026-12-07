@@ -12360,6 +12360,11 @@ msgid "You must provide an extension download URL or upload a package file."
 msgstr "Πρέπει να δώσετε ένα URL λήψης επέκτασης ή να μεταφορτώσετε ένα αρχείο πακέτου."
 
 #, phpformat
+msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NOT_ZIP"
+msgid "The package file must be a ZIP archive, with a name ending in .zip."
+msgstr "Το αρχείο πακέτου πρέπει να είναι συμπιεσμένο αρχείο ZIP, με όνομα που τελειώνει σε .zip."
+
+#, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_UPLOAD_TOO_LARGE"
 msgid "The package file you selected is larger than this server's upload size limit. Please ask your host to increase the PHP <code>upload_max_filesize</code> and <code>post_max_size</code> settings, or install the extension from a download URL instead."
 msgstr "Το αρχείο πακέτου που επιλέξατε είναι μεγαλύτερο από το όριο μεγέθους μεταφόρτωσης αυτού του διακομιστή. Ζητήστε από τον πάροχο φιλοξενίας σας να αυξήσει τις ρυθμίσεις PHP <code>upload_max_filesize</code> και <code>post_max_size</code>, ή εγκαταστήστε την επέκταση από ένα URL λήψης."

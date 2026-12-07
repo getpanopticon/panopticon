@@ -136,6 +136,19 @@ class Extensioninstall extends Controller
 		$view->display();
 	}
 
+	/**
+	 * Move an uploaded file into place. A method of its own so that tests can stand in for a real HTTP upload.
+	 *
+	 * @param   string  $from  The temporary file PHP received
+	 * @param   string  $to    Where to put it
+	 *
+	 * @return  bool
+	 */
+	protected function moveUpload(string $from, string $to): bool
+	{
+		return move_uploaded_file($from, $to);
+	}
+
 	public function install()
 	{
 		// PHP discards the entire POST body when it exceeds post_max_size, leaving $_POST and $_FILES
@@ -181,6 +194,21 @@ class Extensioninstall extends Controller
 
 		if (!empty($file) && !empty($file['name']) && $file['error'] === UPLOAD_ERR_OK)
 		{
+			// Packages are ZIP files, and nothing else may land in this folder: it is under the web root, and not every
+			// web server honours its .htaccess. The `accept` attribute of the form is only a hint to the browser.
+			$clientName = basename((string) $file['name']);
+
+			if (strtolower(substr($clientName, -4)) !== '.zip')
+			{
+				$this->setRedirect(
+					$this->container->router->route('index.php?view=extensioninstall'),
+					$this->getLanguage()->text('PANOPTICON_EXTENSIONINSTALL_ERR_NOT_ZIP'),
+					'error'
+				);
+
+				return;
+			}
+
 			$cacheDir = APATH_CACHE . '/extension_install';
 
 			if (!is_dir($cacheDir))
@@ -188,43 +216,11 @@ class Extensioninstall extends Controller
 				@mkdir($cacheDir, 0755, true);
 			}
 
-			$safeName = preg_replace('/[^a-zA-Z0-9_\-.]/', '', basename($file['name']));
+			// No dots, so that the name has just the one extension; a random part, so that it cannot be guessed
+			$stem     = preg_replace('/[^a-zA-Z0-9_\-]/', '', substr($clientName, 0, -4)) ?: 'package';
+			$filePath = $cacheDir . '/' . substr($stem, 0, 100) . '-' . bin2hex(random_bytes(8)) . '.zip';
 
-			if (empty($safeName))
-			{
-				$safeName = 'package.zip';
-			}
-
-			$filePath = $cacheDir . '/' . $safeName;
-
-			if (file_exists($filePath))
-			{
-				// Supported package extensions, compound (tar.*) variants first so they win over
-				// their single suffix. The random uniqueness token goes BEFORE the extension so the
-				// remote site still receives a filename with a valid archive extension.
-				static $knownExtensions = [
-					'.tar.gz', '.tar.bz2', '.tar.xz', '.tar.zst', '.tar.zstd', '.tar.z', '.zip',
-				];
-
-				$lower = strtolower($safeName);
-				$ext   = '';
-				$stem  = $safeName;
-
-				foreach ($knownExtensions as $candidate)
-				{
-					if (substr($lower, -strlen($candidate)) === $candidate)
-					{
-						$ext  = substr($safeName, -strlen($candidate));
-						$stem = substr($safeName, 0, -strlen($candidate));
-
-						break;
-					}
-				}
-
-				$filePath = $cacheDir . '/' . $stem . '-' . bin2hex(random_bytes(4)) . $ext;
-			}
-
-			if (!move_uploaded_file($file['tmp_name'], $filePath))
+			if (!$this->moveUpload($file['tmp_name'], $filePath))
 			{
 				$this->setRedirect(
 					$this->container->router->route('index.php?view=extensioninstall'),

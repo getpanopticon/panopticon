@@ -1,11 +1,11 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: 2.5.0\n"
-"POT-Creation-Date: 2026-12-03 17:15:47\n"
+"Project-Id-Version: 2.5.1\n"
+"POT-Creation-Date: 2026-12-07 09:41:13\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Panopticon ini_to_po 2.5.0\n"
+"X-Generator: Panopticon ini_to_po 2.5.1\n"
 
 #, phpformat
 msgctxt "LANGUAGE_NAME_IN_ENGLISH"
@@ -11080,6 +11080,11 @@ msgstr ""
 #, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NO_URL_OR_FILE"
 msgid "You must provide an extension download URL or upload a package file."
+msgstr ""
+
+#, phpformat
+msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NOT_ZIP"
+msgid "The package file must be a ZIP archive, with a name ending in .zip."
 msgstr ""
 
 #, phpformat

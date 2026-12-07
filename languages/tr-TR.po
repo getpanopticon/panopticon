@@ -11115,6 +11115,11 @@ msgstr ""
 "gerekir."
 
 #, phpformat
+msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NOT_ZIP"
+msgid "The package file must be a ZIP archive, with a name ending in .zip."
+msgstr "Paket dosyası, adı .zip ile biten bir ZIP arşivi olmalıdır."
+
+#, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_UPLOAD_TOO_LARGE"
 msgid "The package file you selected is larger than this server's upload size limit. Please ask your host to increase the PHP <code>upload_max_filesize</code> and <code>post_max_size</code> settings, or install the extension from a download URL instead."
 msgstr "Seçtiğiniz paket dosyası, bu sunucunun yükleme boyutu sınırından daha büyük. Lütfen barındırma sağlayıcınızdan PHP <code>upload_max_filesize</code> ve <code>post_max_size</code> ayarlarını artırmasını isteyin veya eklentiyi bunun yerine bir indirme bağlantısından yükleyin."

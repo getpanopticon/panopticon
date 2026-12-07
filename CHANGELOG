@@ -10,6 +10,7 @@ Akeeba Panopticon 2.5.1
 + Extension Updates and Extensions pages: filter by security level [gh-1120]
 + Security level of extension updates in Site Reports, Scheduled Update Summary emails and the MCP server [gh-1120]
 ~ Upgraded web-token/jwt-library, used for Web Push notifications, to 4.3.1 (security fixes)
+# [CRITICAL] Extension installation accepted any file; on some web servers an uploaded PHP file could be run
 # [CRITICAL] Site administrators could read and delete any file on the server through the JSON API
 # [HIGH] JSON API, MCP server: only Super Users could read or refresh a site, despite View permission [gh-1122]
 # [HIGH] API Tokens: error 500 and API calls failed for users whose groups set exactly one token limit [gh-1123]

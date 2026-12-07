@@ -11,6 +11,9 @@ When creating a new feature or improving an existing one in Panopticon, apply th
   `canRun`.
 - **Loading by ID:** AWF `DataModel::find()` ignores `where()` filters, so filtering the model in `getModel()` does **not** confine `edit`/`save`/`remove`/`publish`/`copy` to those records. Check the requested IDs themselves, e.g. `SiteTaskGuardTrait`.
 - **Every ID:** authorise each ID a task can act on, not one of them. `DataController` prefers `cid` over `id`, and `$this->input->get` (the URL alone) can differ from `$this->input` (form data wins). `ACLTrait::hasAccessToSites()` covers all three for the `sites` view.
+- **Uploads:** check the file type on the server and choose the file name there; a form's `accept` attribute restricts
+  nothing. Never rely on `.htaccess` to stop a file under the web root from running: the FrankenPHP image and NginX
+  ignore it.
 - **Reading a site in the API / MCP:** use `getReadableSite()` (`view` or creator; read-only data only). Without `admin` on the site, never return its configuration or extension records except through `SiteSecretsFilter`, whose allow-lists decide what is public.
 - After finishing the work, run a **self-evaluation** over the touched files for these issues. Prefer launching a subagent (Opus model, medium/high thinking effort) to review.
 - If any security issue is found, **notify me immediately** with its existence and severity, and offer to fix it. Do not bury it in a summary.

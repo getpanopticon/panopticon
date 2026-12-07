@@ -12203,6 +12203,11 @@ msgid "You must provide an extension download URL or upload a package file."
 msgstr "Musíte zadat URL ke stažení rozšíření nebo nahrát soubor balíčku."
 
 #, phpformat
+msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_NOT_ZIP"
+msgid "The package file must be a ZIP archive, with a name ending in .zip."
+msgstr "Soubor balíčku musí být archiv ZIP s názvem končícím na .zip."
+
+#, phpformat
 msgctxt "PANOPTICON_EXTENSIONINSTALL_ERR_UPLOAD_TOO_LARGE"
 msgid "The package file you selected is larger than this server's upload size limit. Please ask your host to increase the PHP <code>upload_max_filesize</code> and <code>post_max_size</code> settings, or install the extension from a download URL instead."
 msgstr "Vybraný soubor balíčku je větší než limit velikosti nahrávání tohoto serveru. Požádejte svého poskytovatele hostingu o zvýšení nastavení PHP <code>upload_max_filesize</code> a <code>post_max_size</code>, nebo nainstalujte rozšíření z URL ke stažení."

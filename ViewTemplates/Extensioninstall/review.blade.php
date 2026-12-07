@@ -127,7 +127,7 @@ $token = $this->container->session->getCsrfToken()->getValue();
                             @lang('PANOPTICON_EXTENSIONINSTALL_LBL_FILE')
                         </label>
                         <input type="file" class="form-control" id="package_file" name="package_file"
-                               accept=".zip,.tar,.tar.gz,.tgz,.tar.bz2,.tbz2">
+                               accept=".zip">
                         <div class="form-text">
                             @lang('PANOPTICON_EXTENSIONINSTALL_LBL_FILE_HELP')
                         </div>
