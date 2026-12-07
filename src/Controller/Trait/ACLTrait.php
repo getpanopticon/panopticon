@@ -348,18 +348,7 @@ trait ACLTrait
 		// Per-site privileges for the Site view
 		if (in_array(strtolower($view), ['sites', 'site']) && !empty($id))
 		{
-			return array_reduce(
-				$requiredPrivileges,
-				fn(
-					$carry,
-					$privilege
-				) => $carry
-				     && (($privilege === '*') || ($privilege === '#')
-				         || $user->authorise(
-							'panopticon.' . $privilege, $id
-						)),
-				true
-			);
+			return $this->hasAccessToSites($requiredPrivileges, $id);
 		}
 
 		// Global privileges for everything else
@@ -371,5 +360,50 @@ trait ACLTrait
 			) => $carry || ($privilege === '*') || $user->getPrivilege('panopticon.' . $privilege),
 			false
 		);
+	}
+
+	/**
+	 * Does the current user have all the privileges on every site the request names?
+	 *
+	 * DataController acts on `cid` in preference to `id`, so checking just one of them is not enough.
+	 *
+	 * @param   array  $requiredPrivileges  Privileges, without the `panopticon.` prefix.
+	 * @param   int    $id                  The site ID the request names.
+	 *
+	 * @return  bool
+	 */
+	private function hasAccessToSites(array $requiredPrivileges, int $id): bool
+	{
+		$user    = $this->container->userManager->getUser();
+		$siteIds = [$id];
+
+		foreach ($this->input->get('cid', [], 'array') as $value)
+		{
+			if (in_array($value, [null, '', 0, '0'], true))
+			{
+				continue;
+			}
+
+			// The database would happily read a number out of a string such as "12abc"
+			if (!is_scalar($value) || !ctype_digit((string) $value))
+			{
+				return false;
+			}
+
+			$siteIds[] = (int) $value;
+		}
+
+		foreach (array_unique($siteIds) as $siteId)
+		{
+			foreach ($requiredPrivileges as $privilege)
+			{
+				if (!in_array($privilege, ['*', '#']) && !$user->authorise('panopticon.' . $privilege, $siteId))
+				{
+					return false;
+				}
+			}
+		}
+
+		return true;
 	}
 }
