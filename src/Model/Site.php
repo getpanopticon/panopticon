@@ -2213,7 +2213,7 @@ class Site extends DataModel
 			}
 		}
 
-		if ($task->last_exit_code !== Status::INITIAL_SCHEDULE->value
+		if ((int) $task->last_exit_code !== Status::INITIAL_SCHEDULE->value
 		    && $task->next_execution < ($this->container->dateFactory()))
 		{
 			return false;

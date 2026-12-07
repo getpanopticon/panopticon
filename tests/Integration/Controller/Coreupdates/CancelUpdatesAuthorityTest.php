@@ -95,4 +95,27 @@ class CancelUpdatesAuthorityTest extends AbstractControllerIntegrationTestCase
 			'A super user must be able to cancel a site\'s scheduled core update.'
 		);
 	}
+
+	/**
+	 * An update which is due, but which no CRON run has picked up yet, can still be cancelled.
+	 */
+	public function testSuperUserCanCancelAnOverdueUpdate(): void
+	{
+		$site = $this->createSite();
+		$task = $this->makeScheduledUpdateTask((int) $site->getId());
+
+		$db    = $this->container->db;
+		$query = $db->getQuery(true)
+			->update($db->qn('#__tasks'))
+			->set($db->qn('next_execution') . ' = ' . $db->q($this->container->dateFactory('now -1 minute')->toSql()))
+			->where($db->qn('id') . ' = ' . (int) $task->getId());
+		$db->setQuery($query)->execute();
+
+		$super = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
+		$this->loginAs((int) $super->getId());
+
+		$this->dispatch(Coreupdates::class, 'cancelUpdates', ['eid' => [(int) $site->getId()]]);
+
+		$this->assertFalse($this->taskIsEnabled((int) $task->getId()), 'The overdue update must be cancelled.');
+	}
 }
