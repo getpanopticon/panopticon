@@ -252,6 +252,12 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 			$this->dispatch(Extupdates::class, 'update', $input);
 
 			$this->assertSame(1, $this->countTasks($siteId, 'extensionsupdate'));
+
+			$ownSite = $this->site(['cmsType' => 'joomla']);
+			$this->loginAs($this->owner);
+			$this->dispatch(Extupdates::class, 'update', ['view' => 'extupdates', 'eid' => [$ownSite . '_123']]);
+
+			$this->assertSame(1, $this->countTasks($ownSite, 'extensionsupdate'), 'Owner');
 		}
 		finally
 		{
