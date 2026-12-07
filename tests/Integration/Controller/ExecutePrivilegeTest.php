@@ -26,7 +26,7 @@ use Akeeba\Panopticon\View\Sites\Html;
 
 /**
  * Scheduling updates, taking backups, running scans and managing a site's scheduled tasks needs the Execute (`run`)
- * privilege on that site. Neither Administration nor Edit Own stand in for it.
+ * privilege on that site. Administration does not stand in for it. Edit Own includes it, on the sites I created only.
  */
 class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 {
@@ -35,6 +35,8 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 	private int $administrator;
 
 	private int $owner;
+
+	private int $stranger;
 
 	private int $runGroup;
 
@@ -49,6 +51,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		$this->runner        = (int) $this->createUser(['parameters' => ['usergroups' => [$this->runGroup]]])->getId();
 		$this->administrator = (int) $this->createUser(['parameters' => ['usergroups' => [$this->adminGroup]]])->getId();
 		$this->owner         = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
+		$this->stranger      = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
 	}
 
 	public static function siteTaskProvider(): array
@@ -70,10 +73,13 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		$siteId = $this->site();
 		$input  = ['view' => 'sites', 'id' => $siteId];
 
-		$this->loginAs($this->runner);
-		$this->runAclCheck(Sites::class, $task, $input);
+		foreach ([$this->runner, $this->owner] as $userId)
+		{
+			$this->loginAs($userId);
+			$this->runAclCheck(Sites::class, $task, $input);
+		}
 
-		foreach (['Administration' => $this->administrator, 'Edit Own' => $this->owner] as $who => $userId)
+		foreach (['Administration' => $this->administrator, "Edit Own on others' sites" => $this->stranger] as $who => $userId)
 		{
 			$this->loginAs($userId);
 
@@ -95,7 +101,9 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		$method = new \ReflectionMethod(Sites::class, 'canScheduleUpdateForSite');
 		$method->setAccessible(true);
 
-		foreach ([[$this->runner, true], [$this->administrator, false], [$this->owner, false]] as [$userId, $expected])
+		$cases = [[$this->runner, true], [$this->owner, true], [$this->administrator, false], [$this->stranger, false]];
+
+		foreach ($cases as [$userId, $expected])
 		{
 			$this->loginAs($userId);
 			$site = $this->container->mvcFactory->makeTempModel('Site');
@@ -129,7 +137,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 			'id'      => $taskId,
 		];
 
-		foreach ([$this->administrator, $this->owner] as $userId)
+		foreach ([$this->administrator, $this->stranger] as $userId)
 		{
 			$this->loginAs($userId);
 
@@ -150,6 +158,32 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		$this->assertRowCount('#__tasks', $taskId, 0);
 	}
 
+	public function testOwnersManageUpdatesAndSchedulesOfTheirSite(): void
+	{
+		$siteId = $this->site(['cmsType' => 'joomla']);
+		$taskId = $this->createTask($siteId, 'akeebabackup');
+
+		$this->loginAs($this->owner);
+		$this->dispatch(Coreupdates::class, 'scheduledUpdates', ['view' => 'coreupdates', 'eid' => [$siteId]]);
+		$this->dispatch(Backuptasks::class, 'remove', ['view' => 'backuptasks', 'site_id' => $siteId, 'id' => $taskId]);
+
+		$this->assertSame(1, $this->countTasks($siteId, 'joomlaupdate'));
+		$this->assertRowCount('#__tasks', $taskId, 0);
+	}
+
+	/**
+	 * Edit Own includes Execute, not deleting the site.
+	 */
+	public function testOwnersCannotDeleteTheirSite(): void
+	{
+		$siteId = (int) $this->createSite(['created_by' => $this->owner])->getId();
+
+		$this->loginAs($this->owner);
+		$this->expectException(AccessDenied::class);
+
+		$this->runAclCheck(Sites::class, 'remove', ['view' => 'sites', 'id' => $siteId]);
+	}
+
 	public static function cmsProvider(): array
 	{
 		return ['Joomla' => ['joomla', 'joomlaupdate'], 'WordPress' => ['wordpress', 'wordpressupdate']];
@@ -163,7 +197,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		$siteId = $this->site(['cmsType' => $cmsType]);
 		$input  = ['view' => 'coreupdates', 'eid' => [$siteId]];
 
-		foreach ([$this->administrator, $this->owner] as $userId)
+		foreach ([$this->administrator, $this->stranger] as $userId)
 		{
 			$this->loginAs($userId);
 			$this->dispatch(Coreupdates::class, 'scheduledUpdates', $input);
@@ -206,7 +240,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 
 		try
 		{
-			foreach ([$this->administrator, $this->owner] as $userId)
+			foreach ([$this->administrator, $this->stranger] as $userId)
 			{
 				$this->loginAs($userId);
 				$this->dispatch(Extupdates::class, 'update', $input);

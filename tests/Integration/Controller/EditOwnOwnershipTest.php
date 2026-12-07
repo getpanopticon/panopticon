@@ -116,21 +116,14 @@ class EditOwnOwnershipTest extends AbstractControllerIntegrationTestCase
 	/**
 	 * @dataProvider taskControllerProvider
 	 */
-	public function testEditOwnAloneDoesNotReachScheduledTasks(string $controller, string $type): void
+	public function testOwnersManageTheScheduledTasksOfTheirSite(string $controller, string $type): void
 	{
 		$taskId = $this->createTask($type);
 
 		$this->loginAs((int) $this->owner->getId());
+		$this->removeTask($controller, $taskId);
 
-		try
-		{
-			$this->removeTask($controller, $taskId);
-			$this->fail('Access must be denied: scheduled tasks need the Execute privilege');
-		}
-		catch (AccessDenied)
-		{
-			$this->assertRowCount('#__tasks', $taskId, 1);
-		}
+		$this->assertRowCount('#__tasks', $taskId, 0);
 	}
 
 	public function testCoreChecksumsOfAnothersSiteAreOutOfReach(): void

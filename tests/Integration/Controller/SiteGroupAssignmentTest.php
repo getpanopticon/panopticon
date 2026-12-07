@@ -54,7 +54,7 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 		$this->saveForm($siteId, $input($this->power));
 
 		$this->assertSame([$this->existing], $this->groupsOf($siteId));
-		$this->assertFalse($this->container->userManager->getUser($owner)->authorise('panopticon.run', $siteId));
+		$this->assertFalse($this->container->userManager->getUser($owner)->authorise('panopticon.admin', $siteId));
 	}
 
 	public function testGlobalAdministratorChoosesGroupsInTheForm(): void
