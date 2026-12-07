@@ -14,6 +14,7 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Library\Notification\RecipientResolver;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use Awf\Registry\Registry;
+use Awf\User\User;
 
 /**
  * Tests for RecipientResolver::resolveUserIds() — the shared recipient-resolution logic used by
@@ -96,6 +97,41 @@ class RecipientResolverTest extends AbstractControllerIntegrationTestCase
 		$this->assertContains((int) $super->getId(), $userIds, 'Super User');
 		$this->assertContains((int) $admin->getId(), $userIds, 'Group administrator');
 		$this->assertNotContains((int) $viewer->getId(), $userIds, 'View-only member');
+	}
+
+	/**
+	 * Edit Own reaches only the person who created the site, whether it comes from the user account or from a group.
+	 */
+	public function testEditOwnOnlyReachesTheOwnerOfTheSite(): void
+	{
+		// The Groups page no longer offers Edit Own, but stored data may still grant it.
+		$group = $this->createGroup(['panopticon.editown']);
+
+		$globalOwner = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
+		$groupOwner  = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
+		$plainOwner  = $this->createUser();
+		$globalOther = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
+		$groupOther  = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
+
+		$data = new Registry();
+		$data->set('permissions', ['panopticon.editown']);
+
+		$resolve = function (User $owner) use ($group, $data): array
+		{
+			$site = $this->createSite(
+				[
+					'created_by' => (int) $owner->getId(),
+					'config'     => json_encode(['config' => ['groups' => [$group]]]),
+				]
+			);
+
+			return (new RecipientResolver())->resolveUserIds($data, (int) $site->getId());
+		};
+
+		$this->assertSame([(int) $globalOwner->getId()], $resolve($globalOwner), 'Owner, user account privilege');
+		$this->assertSame([(int) $groupOwner->getId()], $resolve($groupOwner), 'Owner, group privilege');
+		$this->assertSame([], $resolve($plainOwner), 'Owner without Edit Own');
+		$this->assertSame([], (new RecipientResolver())->resolveUserIds($data, null), 'No site');
 	}
 
 	/**

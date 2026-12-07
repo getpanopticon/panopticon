@@ -13,6 +13,7 @@ use Akeeba\Panopticon\Factory;
 use Akeeba\Panopticon\Model\Groups;
 use Akeeba\Panopticon\Model\Site;
 use Awf\Container\Container;
+use Awf\Database\Query;
 use Awf\Registry\Registry;
 use Awf\Utils\ArrayHelper;
 
@@ -65,7 +66,8 @@ class RecipientResolver
 	 * Find the users who match the given permissions, or belong to one of the groups.
 	 *
 	 * A user matches when they hold any of the permissions globally, belong to a group of the site which grants any of
-	 * the permissions, or belong to one of the mail groups.
+	 * the permissions, or belong to one of the mail groups. The exception is panopticon.editown: it only ever matches
+	 * the user who created the site, whether they hold it globally or through a group of the site.
 	 *
 	 * @param   string[]    $permissions  The permissions to check
 	 * @param   Site|null   $site         The site for per-site (group) permissions
@@ -78,6 +80,10 @@ class RecipientResolver
 	public function findUsers(array $permissions, ?Site $site, ?array $mailGroups, array $columns): array
 	{
 		$db = $this->container->db;
+
+		// Edit Own is about the site's owner only; the other permissions apply to everyone who holds them
+		$ownerId     = in_array('panopticon.editown', $permissions) ? (int) ($site?->created_by ?? 0) : 0;
+		$permissions = array_values(array_diff($permissions, ['panopticon.editown']));
 
 		// If we have a site we need to find which groups it belongs to
 		$groupIDs = [];
@@ -95,6 +101,8 @@ class RecipientResolver
 		 * This is done in PHP, not SQL: JSON_SEARCH() returns a path string, e.g. "$[0]", which MariaDB treats as false
 		 * when used as a condition.
 		 */
+		$ownerGroupIDs = [];
+
 		if ($groupIDs)
 		{
 			$query = $db->getQuery(true)
@@ -102,22 +110,29 @@ class RecipientResolver
 				->from($db->quoteName('#__groups'))
 				->where($db->quoteName('id') . ' IN(' . implode(',', $groupIDs) . ')');
 
-			$groupIDs = array_map(
-				fn(object $group) => $group->id,
-				array_filter(
-					$db->setQuery($query)->loadObjectList() ?: [],
-					fn(object $group) => !empty(
-						array_intersect(Groups::normalisePrivileges($group->privileges), $permissions)
-					)
-				)
-			);
+			$groupIDs = [];
+
+			foreach ($db->setQuery($query)->loadObjectList() ?: [] as $group)
+			{
+				$privileges = Groups::normalisePrivileges($group->privileges);
+
+				if (array_intersect($privileges, $permissions))
+				{
+					$groupIDs[] = $group->id;
+				}
+
+				if (in_array('panopticon.editown', $privileges))
+				{
+					$ownerGroupIDs[] = $group->id;
+				}
+			}
 		}
 
 		// Combine all groups
 		$groupIDs = array_unique(array_merge($groupIDs, $mailGroups ?? []));
 
 		// Nothing to match. A query without any condition would return every user.
-		if (empty($permissions) && empty($groupIDs))
+		if (empty($permissions) && empty($groupIDs) && $ownerId <= 0)
 		{
 			return [];
 		}
@@ -129,28 +144,63 @@ class RecipientResolver
 		// Look for permissions...
 		foreach ($permissions as $permission)
 		{
+			$query->where($this->hasPermission($query, $permission), 'OR');
+		}
+
+		// ...or any of the group IDs
+		foreach ($this->isMemberOfAny($query, $groupIDs) as $condition)
+		{
+			$query->where($condition, 'OR');
+		}
+
+		// ...or being the site's owner, with the Edit Own privilege
+		if ($ownerId > 0)
+		{
+			$editOwn = [
+				$this->hasPermission($query, 'panopticon.editown'),
+				...$this->isMemberOfAny($query, $ownerGroupIDs),
+			];
+
 			$query->where(
-				$query->jsonExtract($db->quoteName('parameters'), '$.acl.' . $permission) . ' = TRUE',
+				'(' . $db->quoteName('id') . ' = ' . $ownerId . ' AND (' . implode(' OR ', $editOwn) . '))',
 				'OR'
 			);
 		}
 
-		// ...or any of the group IDs, which may be stored as numbers or as strings
+		return $db->setQuery($query)->loadObjectList() ?: [];
+	}
+
+	/**
+	 * SQL condition: the user holds this permission globally.
+	 */
+	private function hasPermission(Query $query, string $permission): string
+	{
+		return $query->jsonExtract($this->container->db->quoteName('parameters'), '$.acl.' . $permission) . ' = TRUE';
+	}
+
+	/**
+	 * SQL conditions, to be joined with OR: the user belongs to any of these groups.
+	 *
+	 * Group IDs may be stored as numbers or as strings.
+	 *
+	 * @return  string[]
+	 */
+	private function isMemberOfAny(Query $query, array $groupIDs): array
+	{
+		$db         = $this->container->db;
+		$conditions = [];
+
 		foreach ($groupIDs as $groupID)
 		{
 			foreach ([(string) (int) $groupID, '"' . (int) $groupID . '"'] as $candidate)
 			{
-				$query->where(
-					$query->jsonContains(
-						$db->quoteName('parameters'),
-						$db->quote($candidate),
-						$db->quote('$.usergroups')
-					), 'OR'
+				$conditions[] = $query->jsonContains(
+					$db->quoteName('parameters'), $db->quote($candidate), $db->quote('$.usergroups')
 				);
 			}
 		}
 
-		return $db->setQuery($query)->loadObjectList() ?: [];
+		return $conditions;
 	}
 
 	/**
