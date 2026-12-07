@@ -297,8 +297,10 @@ class Html extends DataViewHtml
 		$result = $this->onBeforeBrowseCrud();
 
 		// Groups map
-		$this->groupMap     = $this->getModel('groups')->getGroupMap(false);
-		$this->groupColours = $this->getModel('groups')->getGroupColours(false);
+		// Only the groups of the sites this user can see; a group title must not leak from a site they cannot view
+		$currentUser        = $this->container->userManager->getUser();
+		$this->groupMap     = $this->getModel('groups')->getGroupMap(false, $currentUser);
+		$this->groupColours = $this->getModel('groups')->getGroupColours(false, $currentUser);
 
 		$user      = $this->container->userManager->getUser();
 		$canAdd    = $user->canAddSites();

@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Model;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Library\User\User;
 use Awf\Container\Container;
 use Awf\Mvc\DataModel;
 use Awf\Utils\ArrayHelper;
@@ -277,14 +278,17 @@ class Groups extends DataModel
 	/**
 	 * Get the groups currently used in sites.
 	 *
+	 * @param   bool       $forEnabledSitesOnly  Whether to only consider enabled sites.
+	 * @param   User|null  $visibleTo            Only consider the sites this user can view. NULL: all sites.
+	 *
 	 * @return  array
 	 * @since   1.0.5
 	 */
-	public function getGroupMap(bool $forEnabledSitesOnly = true): array
+	public function getGroupMap(bool $forEnabledSitesOnly = true, ?User $visibleTo = null): array
 	{
 		$db = $this->getDbo();
 
-		$usedGroupIds = $this->getUsedGroupIds($forEnabledSitesOnly);
+		$usedGroupIds = $this->getUsedGroupIds($forEnabledSitesOnly, $visibleTo);
 
 		if (empty($usedGroupIds))
 		{
@@ -317,16 +321,17 @@ class Groups extends DataModel
 	 * Returns exactly the same set of IDs as {@see getGroupMap()}, so the two arrays have
 	 * identical keys and a template can safely do `$this->groupColours[$gid] ?? null`.
 	 *
-	 * @param   bool  $forEnabledSitesOnly  Whether to only consider enabled sites.
+	 * @param   bool       $forEnabledSitesOnly  Whether to only consider enabled sites.
+	 * @param   User|null  $visibleTo            Only consider the sites this user can view. NULL: all sites.
 	 *
 	 * @return  array<int, string|null>  id => sanitised colour, or NULL.
 	 * @since   2.2.1
 	 */
-	public function getGroupColours(bool $forEnabledSitesOnly = true): array
+	public function getGroupColours(bool $forEnabledSitesOnly = true, ?User $visibleTo = null): array
 	{
 		$db = $this->getDbo();
 
-		$usedGroupIds = $this->getUsedGroupIds($forEnabledSitesOnly);
+		$usedGroupIds = $this->getUsedGroupIds($forEnabledSitesOnly, $visibleTo);
 
 		if (empty($usedGroupIds))
 		{
@@ -364,12 +369,13 @@ class Groups extends DataModel
 	/**
 	 * Collect the group IDs actually referenced by sites' `$.config.groups` JSON array.
 	 *
-	 * @param   bool  $forEnabledSitesOnly  Whether to only consider enabled sites.
+	 * @param   bool       $forEnabledSitesOnly  Whether to only consider enabled sites.
+	 * @param   User|null  $visibleTo            Only consider the sites this user can view. NULL: all sites.
 	 *
 	 * @return  int[]
 	 * @since   2.2.1
 	 */
-	private function getUsedGroupIds(bool $forEnabledSitesOnly): array
+	private function getUsedGroupIds(bool $forEnabledSitesOnly, ?User $visibleTo = null): array
 	{
 		$db = $this->getDbo();
 
@@ -387,6 +393,11 @@ class Groups extends DataModel
 		$query->where(
 			$query->jsonExtract($db->quoteName('config'), '$.config.groups[0]') . ' IS NOT NULL'
 		);
+
+		if ($visibleTo !== null)
+		{
+			$this->getContainer()->accessPolicy->scopeSites($query, $visibleTo, SiteRole::VIEWER);
+		}
 
 		$rawItems = $db->setQuery($query)->loadColumn() ?: [];
 
