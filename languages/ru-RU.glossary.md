@@ -126,7 +126,7 @@ Scopes | Области доступа | API access scopes
 Download Key | Ключ загрузки | Extension download key
 Permission | Право доступа | In privileges context
 Add Own | Добавлять собственные | Privilege
-Edit Own | Редактировать собственные | Privilege
+Self-Manage | Самоуправление | Privilege
 User Registration | Регистрация пользователей |
 Register New Account | Зарегистрировать новый аккаунт |
 Activation Token | Токен активации |

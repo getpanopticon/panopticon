@@ -53,7 +53,7 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 
 	public function authorise(string $privilege, int|Site $site): bool
 	{
-		// Edit Own never applies by itself: only to the sites I created. See .claude/memory/permissions.md
+		// Self-Manage never applies by itself: only to the sites I created. See .claude/memory/permissions.md
 		$isEditOwn = $privilege === 'panopticon.editown';
 
 		// Am I a Super User, or have this privilege globally?
@@ -89,7 +89,7 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 			}
 		}
 
-		// Edit Own includes View and Execute on the sites I created
+		// Self-Manage includes View and Execute on the sites I created
 		if (
 			in_array($privilege, ['panopticon.view', 'panopticon.run'], true)
 			&& $this->authorise('panopticon.editown', $site)

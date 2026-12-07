@@ -405,18 +405,18 @@ msgstr "Dodaj vlastito"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_ADDOWN_HELP"
-msgid "Allows adding new sites, owned by the user. To view and edit the sites the user additionally needs either the View and Administration privileges, or the Edit Own privilege."
-msgstr "Omogućuje dodavanje novih stranica u vlasništvu korisnika. Za pregled i uređivanje stranica korisniku su dodatno potrebne privilegije za Pregled i Administraciju ili Povlastice za vlastito uređivanje."
+msgid "Allows adding new sites, owned by the user. The user can always view them. To edit them they additionally need either the Administration or the Self-Manage privilege."
+msgstr "Omogućuje dodavanje novih stranica u vlasništvu korisnika. Korisnik ih uvijek može pregledati. Za njihovo uređivanje dodatno mu je potrebna privilegija Administracija ili Samoupravljanje."
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN"
-msgid "Edit Own"
-msgstr "Uredi vlastito"
+msgid "Self-Manage"
+msgstr "Samoupravljanje"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN_HELP"
-msgid "Allows viewing and editing any site owned by the user, even if the user does not have the View or Administration privilege respectively."
-msgstr "Omogućuje pregledavanje i uređivanje bilo kojeg web mjesta u vlasništvu korisnika, čak i ako korisnik nema prava za Pregled ili Administraciju."
+msgid "Applies only to the sites the user created. Allows viewing and editing them, and executing actions on them such as updates, backups and scans. It does not allow deleting, publishing or unpublishing them."
+msgstr "Odnosi se samo na stranice koje je korisnik stvorio. Omogućuje njihov pregled i uređivanje te izvršavanje radnji na njima, kao što su ažuriranja, sigurnosne kopije i skeniranja. Ne omogućuje njihovo brisanje, objavljivanje ni poništavanje objave."
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_FIELD_CREATED_ON"

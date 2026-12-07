@@ -378,7 +378,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	}
 
 	/**
-	 * Load a site by ID which the user may edit: Administration on it, or Edit Own as its creator.
+	 * Load a site by ID which the user may edit: Administration on it, or Self-Manage as its creator.
 	 *
 	 * @param   int  $id  The site ID.
 	 *

@@ -128,7 +128,7 @@ Scopes | Oprávnění | API access scopes
 Download Key | Klíč ke stažení | Extension download key
 Permission | Oprávnění | In privileges context
 Add Own | Přidat vlastní | Privilege
-Edit Own | Upravit vlastní | Privilege
+Self-Manage | Samospráva | Privilege
 User Registration | Registrace uživatelů |
 Register New Account | Registrace nového účtu |
 Activation Token | Aktivační token |

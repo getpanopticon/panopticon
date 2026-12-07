@@ -126,7 +126,7 @@ Scopes | Bereiken | API access scopes
 Download Key | Downloadsleutel | Extension download key
 Permission | Toestemming | In privileges context
 Add Own | Eigen toevoegen | Privilege
-Edit Own | Eigen bewerken | Privilege
+Self-Manage | Zelfbeheer | Privilege
 User Registration | Gebruikersregistratie |
 Register New Account | Nieuw account registreren |
 Activation Token | Activeringstoken |

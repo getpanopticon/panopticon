@@ -134,7 +134,7 @@ Scopes | Opsezi | API access scopes
 Download Key | Ključ za preuzimanje | Extension download key
 Permission | Dozvola | In privileges context
 Add Own | Dodaj vlastito | Privilege
-Edit Own | Uredi vlastito | Privilege
+Self-Manage | Samoupravljanje | Privilege
 User Registration | Registracija korisnika |
 Register New Account | Registriraj novi račun |
 Activation Token | Token za aktivaciju |

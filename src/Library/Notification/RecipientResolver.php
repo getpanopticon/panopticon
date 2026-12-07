@@ -81,7 +81,7 @@ class RecipientResolver
 	{
 		$db = $this->container->db;
 
-		// Edit Own is about the site's owner only; the other permissions apply to everyone who holds them
+		// Self-Manage is about the site's owner only; the other permissions apply to everyone who holds them
 		$ownerId     = in_array('panopticon.editown', $permissions) ? (int) ($site?->created_by ?? 0) : 0;
 		$permissions = array_values(array_diff($permissions, ['panopticon.editown']));
 
@@ -153,7 +153,7 @@ class RecipientResolver
 			$query->where($condition, 'OR');
 		}
 
-		// ...or being the site's owner, with the Edit Own privilege
+		// ...or being the site's owner, with the Self-Manage privilege
 		if ($ownerId > 0)
 		{
 			$editOwn = [

@@ -127,7 +127,7 @@ Scopes | Εμβέλειες | API access scopes
 Download Key | Κλειδί Λήψης | Extension download key
 Permission | Δικαίωμα | In privileges context
 Add Own | Προσθήκη Ιδίου | Privilege
-Edit Own | Επεξεργασία Ιδίου | Privilege
+Self-Manage | Αυτοδιαχείριση | Privilege
 User Registration | Εγγραφή Χρηστών |
 Register New Account | Εγγραφή Νέου Λογαριασμού |
 Activation Token | Διακριτικό Ενεργοποίησης |

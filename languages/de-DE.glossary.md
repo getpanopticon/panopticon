@@ -126,7 +126,7 @@ Scopes | Geltungsbereiche | API access scopes
 Download Key | Download-Schlüssel | Extension download key
 Permission | Berechtigung | In privileges context
 Add Own | Eigene hinzufügen | Privilege
-Edit Own | Eigene bearbeiten | Privilege
+Self-Manage | Selbstverwaltung | Privilege
 User Registration | Benutzerregistrierung |
 Register New Account | Neues Konto registrieren |
 Activation Token | Aktivierungs-Token |

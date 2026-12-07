@@ -128,7 +128,7 @@ Scopes | Portées | API access scopes
 Download Key | Clé de téléchargement | Extension download key
 Permission | Autorisation | In privileges context
 Add Own | Ajouter le sien | Privilege
-Edit Own | Modifier le sien | Privilege
+Self-Manage | Autogestion | Privilege
 User Registration | Inscription des utilisateurs |
 Register New Account | Créer un nouveau compte |
 Activation Token | Jeton d'activation |

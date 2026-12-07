@@ -127,7 +127,7 @@ Download Key | İndirme Anahtarı | Extension download key
 Passkey | Geçiş Anahtarı | WebAuthn/FIDO2 passkey; now translated (previously kept in English)
 Permission | İzin | In privileges context
 Add Own | Kendininkini Ekle | Privilege
-Edit Own | Kendininkini Düzenle | Privilege
+Self-Manage | Kendi Kendine Yönetim | Privilege
 User Registration | Kullanıcı Kaydı |
 Register New Account | Yeni Hesap Kaydet |
 Activation Token | Etkinleştirme Belirteci |

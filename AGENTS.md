@@ -32,7 +32,7 @@ Tests: `composer test`, `composer test:unit`, `composer test:integration`; brows
 - **Schema migrations:** column checks use `<condition type="missing" value="col"/>` (attribute form), never element text.
 - **`assets/`** is excluded from release archives; never put runtime-required files there.
 - **Security:** state-changing tasks call `csrfProtection()`; controllers do `aclCheck()`. Self-review per `security-self-review.md`.
-- **Permissions:** read `permissions.md` before writing any privilege check. `admin` does not include `run`; Edit Own means editing plus `run` on the user's own sites only.
+- **Permissions:** read `permissions.md` before writing any privilege check. `admin` does not include `run`; Self-Manage means editing plus `run` on the user's own sites only.
 - **Release:** Panopticon deviates from the generic Akeeba release-workflow recipe. See the `panopticon-release` skill before running any Phing release target.
 - PHP 8.3 minimum; tabs and Allman braces; every PHP file starts with `defined('AKEEBA') || die;`.
 

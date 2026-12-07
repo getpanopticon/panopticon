@@ -405,18 +405,18 @@ msgstr "Lägg till egen"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_ADDOWN_HELP"
-msgid "Allows adding new sites, owned by the user. To view and edit the sites the user additionally needs either the View and Administration privileges, or the Edit Own privilege."
-msgstr "Tillåter att lägga till nya webbplatser, ägda av användaren. För att visa och redigera webbplatserna behöver användaren dessutom antingen Visa och Administrationsbehörigheter, eller Redigera egen behörighet."
+msgid "Allows adding new sites, owned by the user. The user can always view them. To edit them they additionally need either the Administration or the Self-Manage privilege."
+msgstr "Tillåter att lägga till nya webbplatser, ägda av användaren. Användaren kan alltid visa dem. För att redigera dem behövs dessutom antingen behörigheten Administration eller behörigheten Självhantering."
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN"
-msgid "Edit Own"
-msgstr "Redigera egen"
+msgid "Self-Manage"
+msgstr "Självhantering"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN_HELP"
-msgid "Allows viewing and editing any site owned by the user, even if the user does not have the View or Administration privilege respectively."
-msgstr "Tillåter visning och redigering av alla webbplatser som ägs av användaren, även om användaren inte har Visa- eller Administrationsbehörighet."
+msgid "Applies only to the sites the user created. Allows viewing and editing them, and executing actions on them such as updates, backups and scans. It does not allow deleting, publishing or unpublishing them."
+msgstr "Gäller endast de webbplatser som användaren har skapat. Tillåter att visa och redigera dem och att utföra åtgärder på dem, till exempel uppdateringar, säkerhetskopior och genomsökningar. Det går inte att ta bort, publicera eller avpublicera dem."
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_FIELD_CREATED_ON"

@@ -9,6 +9,7 @@ Akeeba Panopticon 2.5.1
 + "Security Update Found" email and push notification for Joomla! extension security releases [gh-1120]
 + Extension Updates and Extensions pages: filter by security level [gh-1120]
 + Security level of extension updates in Site Reports, Scheduled Update Summary emails and the MCP server [gh-1120]
+~ The Edit Own privilege is now called Self-Manage; on your own sites it also gives View and Execute
 ~ Upgraded web-token/jwt-library, used for Web Push notifications, to 4.3.1 (security fixes)
 # [CRITICAL] Extension installation accepted any file; on some web servers an uploaded PHP file could be run
 # [CRITICAL] Site administrators could read and delete any file on the server through the JSON API
@@ -21,14 +22,14 @@ Akeeba Panopticon 2.5.1
 # [HIGH] Uptime monitor: sites with a search string were always reported as down [gh-1127]
 # [HIGH] Reports and other site emails never reached the site group's Administrators on MariaDB [gh-1130]
 # [HIGH] Site up/down and core update emails only reached Super Users, not others who manage the site
-# [HIGH] Edit Own let users manage scheduled reports, backups and scans of sites they did not create
+# [HIGH] Self-Manage let users manage scheduled reports, backups and scans of sites they did not create
 # [HIGH] Managing one site's schedules allowed deleting or changing any scheduled task, even system ones
 # [HIGH] Administrators of one site could delete, publish or unpublish other sites
 # [HIGH] Access to one site allowed scheduling updates and other actions on any site
 # [HIGH] JSON API: site administrators could create tasks which act on other sites or on Panopticon itself
 # [MEDIUM] JSON API: users could re-enable a Super User's installation task which reaches other sites
 # [MEDIUM] Users could give themselves privileges on a site by attaching a group they belong to
-# [MEDIUM] Users with the Edit Own privilege were emailed about every site, not only the sites they created
+# [MEDIUM] Users with the Self-Manage privilege were emailed about every site, not only the sites they created
 # [MEDIUM] Execute privilege could not unschedule updates, schedule WordPress updates or start backups and scans
 # [MEDIUM] JSON API: fixing a Joomla core update site needed Administration instead of Execute
 # [MEDIUM] Extensions, Extension Updates: auto-update icons used the first site's preferences for all sites [gh-1120]
@@ -43,10 +44,10 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] Site Reports: the uptime monitor never recorded a site going down or coming back up
 # [MEDIUM] A plugin or user_code registering its own task at startup made all built-in tasks disappear
 # [LOW] Scheduled report emails could be sent to user groups which have nothing to do with the site
-# [LOW] Edit Own users without View could not reload the information of their own sites
+# [LOW] Self-Manage users without View could not reload the information of their own sites
 # [LOW] JSON API, MCP server: users with Execute could not read the scheduled tasks of their sites
-# [LOW] JSON API: Edit Own users could not read or set the extension download keys of their sites
-# [LOW] Users with Edit Own could publish and unpublish their sites by editing them
+# [LOW] JSON API: Self-Manage users could not read or set the extension download keys of their sites
+# [LOW] Users with Self-Manage could publish and unpublish their sites by editing them
 # [LOW] Site emails had an empty To address; emails with only CC addresses to go to were not sent
 # [LOW] CC addresses written as Name <address> lost their last character, so the email never arrived
 # [LOW] Scheduled Update Summary emails were not sent to the site's CC addresses

@@ -405,18 +405,18 @@ msgstr "Aggiungi propri"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_ADDOWN_HELP"
-msgid "Allows adding new sites, owned by the user. To view and edit the sites the user additionally needs either the View and Administration privileges, or the Edit Own privilege."
-msgstr "Permette di aggiungere nuovi siti, di proprietà dell\'utente. Per visualizzare e modificare i siti, l\'utente ha bisogno delle autorizzazioni Visualizza e Amministrazione, o dell\'autorizzazione Modifica propri."
+msgid "Allows adding new sites, owned by the user. The user can always view them. To edit them they additionally need either the Administration or the Self-Manage privilege."
+msgstr "Permette di aggiungere nuovi siti, di proprietà dell'utente. L'utente può sempre visualizzarli. Per modificarli ha bisogno inoltre dell'autorizzazione Amministrazione o dell'autorizzazione Autogestione."
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN"
-msgid "Edit Own"
-msgstr "Modifica propri"
+msgid "Self-Manage"
+msgstr "Autogestione"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN_HELP"
-msgid "Allows viewing and editing any site owned by the user, even if the user does not have the View or Administration privilege respectively."
-msgstr "Permette di visualizzare e modificare qualsiasi sito di proprietà dell\'utente, anche se l\'utente non ha le autorizzazioni Visualizza o Amministrazione."
+msgid "Applies only to the sites the user created. Allows viewing and editing them, and executing actions on them such as updates, backups and scans. It does not allow deleting, publishing or unpublishing them."
+msgstr "Si applica solo ai siti creati dall'utente. Permette di visualizzarli e modificarli, e di eseguirvi azioni come aggiornamenti, backup e scansioni. Non permette di eliminarli, pubblicarli o sospenderne la pubblicazione."
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_FIELD_CREATED_ON"

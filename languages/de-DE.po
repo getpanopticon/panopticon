@@ -405,18 +405,18 @@ msgstr "Eigene hinzufügen"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_ADDOWN_HELP"
-msgid "Allows adding new sites, owned by the user. To view and edit the sites the user additionally needs either the View and Administration privileges, or the Edit Own privilege."
-msgstr "Ermöglicht das Hinzufügen neuer Websites, die dem Benutzer gehören. Um die Websites anzuzeigen und zu bearbeiten, benötigt der Benutzer zusätzlich entweder die Berechtigungen „Anzeigen\" und „Verwaltung\" oder die Berechtigung „Eigene bearbeiten\"."
+msgid "Allows adding new sites, owned by the user. The user can always view them. To edit them they additionally need either the Administration or the Self-Manage privilege."
+msgstr "Ermöglicht das Hinzufügen neuer Websites, die dem Benutzer gehören. Der Benutzer kann sie immer anzeigen. Um sie zu bearbeiten, benötigt er zusätzlich entweder die Berechtigung „Verwaltung“ oder die Berechtigung „Selbstverwaltung“."
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN"
-msgid "Edit Own"
-msgstr "Eigene bearbeiten"
+msgid "Self-Manage"
+msgstr "Selbstverwaltung"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_EDITOWN_HELP"
-msgid "Allows viewing and editing any site owned by the user, even if the user does not have the View or Administration privilege respectively."
-msgstr "Ermöglicht das Anzeigen und Bearbeiten jeder Website, die dem Benutzer gehört, auch wenn der Benutzer nicht über die Berechtigungen „Anzeigen\" bzw. „Verwaltung\" verfügt."
+msgid "Applies only to the sites the user created. Allows viewing and editing them, and executing actions on them such as updates, backups and scans. It does not allow deleting, publishing or unpublishing them."
+msgstr "Gilt nur für die Websites, die der Benutzer erstellt hat. Ermöglicht es, sie anzuzeigen und zu bearbeiten und Aktionen darauf auszuführen, etwa Updates, Backups und Scans. Das Löschen, Veröffentlichen oder Zurückziehen ist damit nicht möglich."
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_FIELD_CREATED_ON"

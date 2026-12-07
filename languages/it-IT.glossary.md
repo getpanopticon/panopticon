@@ -137,7 +137,7 @@ Scopes | Ambiti | API access scopes
 Download Key | Chiave di download | Extension download key
 Permission | Autorizzazione | In privileges context
 Add Own | Aggiungi proprio | Privilege
-Edit Own | Modifica proprio | Privilege
+Self-Manage | Autogestione | Privilege
 User Registration | Registrazione utenti |
 Register New Account | Registra nuovo account |
 Activation Token | Token di attivazione |
