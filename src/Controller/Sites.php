@@ -1800,6 +1800,11 @@ class Sites extends DataController
 			$groups = (array) ($config->get('config.groups', []) ?: []);
 			$config->set('config.apiKey', $token);
 
+			// What the site had stored as groups which receive the log files, before the form data is applied
+			$storedLogGroups = array_values(
+				array_filter(\Awf\Utils\ArrayHelper::toInteger((array) ($config->get('config.core_update.email_log_groups', []) ?: [])))
+			);
+
 			// Get the connection-relevant information BEFORE making any changes to the site
 			$currentConnectionInfo = [
 				'url'      => $model->url,
@@ -1856,13 +1861,24 @@ class Sites extends DataController
 
 			// Handle array config keys that may be absent from POST when empty (multi-select with no selection)
 			$rawEmailLogGroups = $data['config']['config.core_update.email_log_groups'] ?? null;
+			$emailLogGroups    = $rawEmailLogGroups === null
+				? []
+				: array_values(array_filter(\Awf\Utils\ArrayHelper::toInteger((array) $rawEmailLogGroups)));
 
-			if ($rawEmailLogGroups !== null)
+			if (!$canAssign)
 			{
-				$config->set(
-					'config.core_update.email_log_groups',
-					array_values(array_filter(\Awf\Utils\ArrayHelper::toInteger((array) $rawEmailLogGroups)))
-				);
+				// The form only offers the site's own groups to anyone but a Superuser. Accept nothing else, and keep
+				// the groups a Superuser chose which the form did not show.
+				$offered        = array_values(array_filter(array_map('intval', $groups)));
+				$emailLogGroups = array_values(array_unique(array_merge(
+					array_intersect($emailLogGroups, $offered),
+					array_diff($storedLogGroups, $offered)
+				)));
+			}
+
+			if ($rawEmailLogGroups !== null || !empty($emailLogGroups))
+			{
+				$config->set('config.core_update.email_log_groups', $emailLogGroups);
 			}
 			else
 			{

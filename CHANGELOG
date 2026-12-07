@@ -63,6 +63,7 @@ Akeeba Panopticon 2.6.0
 # [LOW] A Superuser flag set to "false" with user:config:set still made the user a Superuser
 # [LOW] Joomla! update debug logs, which can be emailed, contained the extraction password
 # [LOW] Update summary email: version numbers and extension IDs reported by the site were not escaped
+# [LOW] Site editing: users who could edit a site saw the names of every user group
 # [LOW] Extensions, Extension Updates, Core Updates: the site filter listed every site's name to every user
 # [LOW] Scheduled report emails could be sent to user groups which have nothing to do with the site
 # [LOW] Edit Own users without View could not reload the information of their own sites
