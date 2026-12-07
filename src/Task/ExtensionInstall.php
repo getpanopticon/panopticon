@@ -42,7 +42,7 @@ class ExtensionInstall extends AbstractCallback
 
 		$siteIds        = $params->get('sites', []);
 		$url            = $params->get('url', '');
-		$filePath       = $params->get('file', '');
+		$filePath       = $this->uploadedPackagePath($params->get('file', ''));
 		$initiatingUser = $params->get('initiating_user', 0);
 
 		$results      = (array) $storage->get('results', []);
@@ -175,6 +175,36 @@ class ExtensionInstall extends AbstractCallback
 		$storage->set('currentIndex', $currentIndex + 1);
 
 		return Status::WILL_RESUME->value;
+	}
+
+	/**
+	 * Return the `file` parameter only if it names a package in the upload folder, an empty string otherwise.
+	 *
+	 * Task parameters are stored data, and this file is sent to the sites and then deleted. Without this check, a task
+	 * could do that to any file on this server, e.g. its configuration.
+	 *
+	 * @param   mixed  $path  The `file` parameter of the task
+	 *
+	 * @return  string
+	 */
+	private function uploadedPackagePath(mixed $path): string
+	{
+		if (!is_string($path) || $path === '')
+		{
+			return '';
+		}
+
+		$uploads  = realpath(APATH_CACHE . '/extension_install');
+		$realPath = realpath($path);
+
+		if ($uploads === false || $realPath === false || !str_starts_with($realPath, $uploads . DIRECTORY_SEPARATOR))
+		{
+			$this->logger->warning(sprintf('Ignoring a package file which is not in the upload folder: %s', $path));
+
+			return '';
+		}
+
+		return $realPath;
 	}
 
 	/**

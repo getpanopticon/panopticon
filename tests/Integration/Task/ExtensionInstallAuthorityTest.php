@@ -101,6 +101,60 @@ class ExtensionInstallAuthorityTest extends AbstractIntegrationTestCase
 		return (array) $storage->get('results')[$siteId];
 	}
 
+	/**
+	 * Only packages in the upload folder may be sent to a site or cleaned up, whoever created the task.
+	 */
+	public function testFileOutsideTheUploadFolderIsNeitherSentNorDeleted(): void
+	{
+		$uploads = APATH_CACHE . '/extension_install';
+		is_dir($uploads) || mkdir($uploads, 0755, true);
+
+		$outside = APATH_CACHE . '/not-a-package-' . bin2hex(random_bytes(4)) . '.txt';
+		file_put_contents($outside, 'secret');
+
+		try
+		{
+			foreach ([$outside, $uploads . '/../' . basename($outside)] as $path)
+			{
+				$task         = new \stdClass();
+				$task->params = new Registry(['sites' => [$this->ownSiteId], 'file' => $path]);
+				$storage      = new Registry();
+
+				(new ExtensionInstall($this->container))($task, $storage);
+
+				$this->assertSame(
+					'No URL or file path provided.', ((array) $storage->get('results')[$this->ownSiteId])['message']
+				);
+
+				// The second run finds no more sites, and cleans up
+				(new ExtensionInstall($this->container))($task, $storage);
+
+				$this->assertFileExists($outside);
+			}
+		}
+		finally
+		{
+			@unlink($outside);
+		}
+	}
+
+	public function testUploadedPackageIsCleanedUp(): void
+	{
+		$uploads = APATH_CACHE . '/extension_install';
+		is_dir($uploads) || mkdir($uploads, 0755, true);
+
+		$package = $uploads . '/package-' . bin2hex(random_bytes(4)) . '.zip';
+		file_put_contents($package, 'zip');
+
+		$task         = new \stdClass();
+		$task->params = new Registry(['sites' => [$this->ownSiteId], 'file' => $package]);
+		$storage      = new Registry(['currentIndex' => 1]);
+
+		(new ExtensionInstall($this->container))($task, $storage);
+
+		$this->assertFileDoesNotExist($package);
+	}
+
 	public function testSiteTheInitiatingUserCannotAdministerIsRefused(): void
 	{
 		$result = $this->runFor($this->otherSiteId, $this->adminId);

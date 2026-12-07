@@ -19,6 +19,10 @@ still protects you if some creation route skips the guard.
 **How to apply:** when adding a task type that takes site IDs or a user from its params, put a per-site check like
 `userMayInstallOnSite()` in the task, and make `guardTaskParams()` validate the new key if it selects sites.
 
+**Server paths:** `params.file` of `extensioninstall` is sent to the sites and deleted afterwards. The API refuses it from
+non-super users, and the task only accepts files inside `APATH_CACHE/extension_install`. Never act on a path from task
+params without confining it to the folder your own code writes to.
+
 ## Decided on purpose
 
 - `guardTaskParams()` forces `initiating_user` only when `sites` or `initiating_user` is present. Forcing it for every

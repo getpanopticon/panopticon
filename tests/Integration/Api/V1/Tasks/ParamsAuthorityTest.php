@@ -134,6 +134,17 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 		return $this->invokeHandler(Add::class);
 	}
 
+	/**
+	 * `file` is a path on this server which gets sent to the site and then deleted. Only the upload form may set it.
+	 */
+	public function testAddRejectsAServerFilePath(): void
+	{
+		$response = $this->add(['sites' => [$this->ownSiteId], 'file' => '/etc/passwd']);
+
+		$this->assertSame(403, $response['status']);
+		$this->assertSame('auth.forbidden', $response['body']['code']);
+	}
+
 	public function testAddRejectsSitesTheUserDoesNotAdminister(): void
 	{
 		$response = $this->add(['sites' => [$this->ownSiteId, $this->otherSiteId]]);

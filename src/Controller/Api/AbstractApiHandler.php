@@ -277,6 +277,12 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 			return $params;
 		}
 
+		// A path on this server, which is sent to the sites and then deleted. Only the upload form may set it.
+		if (array_key_exists('file', $params))
+		{
+			$this->sendJsonError(403, 'You do not have permission to set params.file.', 'auth.forbidden');
+		}
+
 		if (array_key_exists('sites', $params))
 		{
 			$sites = $params['sites'];
