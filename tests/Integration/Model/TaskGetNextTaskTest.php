@@ -119,7 +119,7 @@ class TaskGetNextTaskTest extends AbstractIntegrationTestCase
 		);
 
 		$this->assertSame(
-			$willResume->getId(),
+			(int) $willResume->getId(),
 			$this->nextTaskId(),
 			'A WILL_RESUME task must run before routine tasks, regardless of priority.'
 		);
@@ -146,7 +146,7 @@ class TaskGetNextTaskTest extends AbstractIntegrationTestCase
 		);
 
 		$this->assertSame(
-			$lowPriorityLater->getId(),
+			(int) $lowPriorityLater->getId(),
 			$this->nextTaskId(),
 			'Within non-WILL_RESUME tasks the priority-then-next_execution ordering must be preserved.'
 		);
@@ -159,7 +159,7 @@ class TaskGetNextTaskTest extends AbstractIntegrationTestCase
 		$db->setQuery($query)->execute();
 
 		$this->assertSame(
-			$earliestPriority1->getId(),
+			(int) $earliestPriority1->getId(),
 			$this->nextTaskId(),
 			'The priority-1 task should be picked next once the priority-0 task is consumed.'
 		);

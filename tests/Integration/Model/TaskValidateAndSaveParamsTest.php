@@ -93,7 +93,7 @@ class TaskValidateAndSaveParamsTest extends AbstractIntegrationTestCase
 	{
 		$task = $this->create(['params' => self::PARAMS, 'storage' => '{}']);
 
-		$raw = $this->rawColumn($task->getId(), 'params');
+		$raw = $this->rawColumn((int) $task->getId(), 'params');
 
 		$this->assertNotNull($raw, 'params must not be stored as NULL');
 		$this->assertEquals(self::PARAMS, json_decode($raw, true));
@@ -103,7 +103,7 @@ class TaskValidateAndSaveParamsTest extends AbstractIntegrationTestCase
 	{
 		$task = $this->create(['params' => json_encode(self::PARAMS), 'storage' => '{}']);
 
-		$raw = $this->rawColumn($task->getId(), 'params');
+		$raw = $this->rawColumn((int) $task->getId(), 'params');
 
 		$this->assertNotNull($raw, 'params must not be stored as NULL');
 		$this->assertEquals(self::PARAMS, json_decode($raw, true));
@@ -118,8 +118,8 @@ class TaskValidateAndSaveParamsTest extends AbstractIntegrationTestCase
 		$model->setState('disable_next_execution_recalculation', true);
 		$model->validateAndSave(['params' => self::PARAMS, 'storage' => ['currentIndex' => 2]]);
 
-		$params  = $this->rawColumn($task->getId(), 'params');
-		$storage = $this->rawColumn($task->getId(), 'storage');
+		$params  = $this->rawColumn((int) $task->getId(), 'params');
+		$storage = $this->rawColumn((int) $task->getId(), 'storage');
 
 		$this->assertNotNull($params, 'params must not be stored as NULL');
 		$this->assertEquals(self::PARAMS, json_decode($params, true));
