@@ -41,7 +41,7 @@ is installed by `node ../buildfiles/playwright/run.mjs install`, which `run.sh` 
 State is set up programmatically, never by clicking. Users and groups go through the application's CLI (`user:add`,
 `group:add`); the site records are inserted with SQL because their `config` JSON is what the site page renders. Both
 sites point at `http://panopticon-e2e.invalid/` (never resolves), so an action which contacts the remote fails fast. The
-Joomla site is visible to the `e2eviewer` user through a group with `panopticon.view`; the WordPress site is not.
+Joomla site is visible to the `e2eviewer` user through a Viewer group; the WordPress site is not.
 `resetSites()` puts the sites back (config, tasks, update queue) before specs which change them.
 
 Not seeded: Akeeba Backup and Admin Tools information (needs a live remote), so those sections show "not found" and

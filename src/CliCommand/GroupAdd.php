@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\CliCommand\Attribute\ConfigAssertion;
 use Akeeba\Panopticon\Factory;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Model\Groups;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -49,26 +50,38 @@ class GroupAdd extends AbstractCommand
 			$input->setOption('title', $title);
 		}
 
-		$privileges = $input->getOption('privilege');
+		$role = $input->getOption('role');
 
-		if (empty($privileges))
+		if (empty($role))
 		{
-			$privileges = $this->ioStyle->choice(
-				'Please select the privileges for this group (comma separated)',
-				['panopticon.view', 'panopticon.run', 'panopticon.admin'],
-				'panopticon.view',
-				true
+			$role = $this->ioStyle->choice(
+				'Please select the role of this group',
+				['none', 'viewer', 'manager'],
+				'viewer'
 			);
 
-			$input->setOption('privilege', $privileges);
+			$input->setOption('role', $role);
 		}
 	}
 
 	protected function execute(InputInterface $input, OutputInterface $output): int
 	{
 		$title      = $input->getOption('title');
-		$privileges = $input->getOption('privilege');
+		$roleName   = strtolower(trim((string) $input->getOption('role')));
+		$allSites   = (bool) $input->getOption('all-sites');
+		$siteEmails = $input->getOption('site-emails');
 		$overwrite  = (bool)$input->getOption('overwrite');
+
+		$role = SiteRole::tryFrom($roleName);
+
+		if ($role === null)
+		{
+			$this->ioStyle->error(
+				sprintf('Invalid role "%s". Use one of: none, viewer, manager.', $roleName)
+			);
+
+			return Command::FAILURE;
+		}
 
 		$container = Factory::getContainer();
 		/** @var Groups $model */
@@ -101,7 +114,9 @@ class GroupAdd extends AbstractCommand
 		}
 
 		$group->title = $title;
-		$group->setPrivileges($privileges);
+		$group->setRole($role);
+		$group->setAppliesToAllSites($allSites);
+		$group->setReceivesSiteEmails($siteEmails === null ? null : (bool) $siteEmails);
 
 		try
 		{
@@ -125,7 +140,9 @@ class GroupAdd extends AbstractCommand
 	{
 		$this
 			->addOption('title', 't', InputOption::VALUE_REQUIRED, 'Group title')
-			->addOption('privilege', 'p', InputOption::VALUE_IS_ARRAY | InputOption::VALUE_REQUIRED, 'Which privilege(s) to add to the group')
+			->addOption('role', 'r', InputOption::VALUE_REQUIRED, 'The role of the group on its sites: none, viewer or manager')
+			->addOption('all-sites', null, InputOption::VALUE_NEGATABLE, 'Does the group apply to all sites, current and future?', false)
+			->addOption('site-emails', null, InputOption::VALUE_NEGATABLE, 'Do the members receive site emails? Default: yes for managers, no otherwise', null)
 			->addOption('overwrite', 'o', InputOption::VALUE_NEGATABLE, 'Overwrite an existing group?', false);
 	}
 }

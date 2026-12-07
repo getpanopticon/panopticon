@@ -13,6 +13,7 @@ use Akeeba\Panopticon\Application\UserAuthenticationPassword;
 use Akeeba\Panopticon\Application\UserPrivileges;
 use Akeeba\Panopticon\CliCommand\Attribute\ConfigAssertion;
 use Akeeba\Panopticon\Factory;
+use Akeeba\Panopticon\Library\Permissions\RemovedPrivileges;
 use Complexify\Complexify;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -29,6 +30,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 #[ConfigAssertion(true)]
 class UserAdd extends AbstractCommand
 {
+	private const ALLOWED_PERMISSIONS = ['panopticon.super', 'panopticon.selfserve'];
+
 	protected function interact(InputInterface $input, OutputInterface $output)
 	{
 		$username = $input->getOption('username');
@@ -196,6 +199,32 @@ class UserAdd extends AbstractCommand
 
 		foreach ($privileges as $privilege)
 		{
+			if (RemovedPrivileges::isRemoved($privilege))
+			{
+				$this->ioStyle->error(
+					sprintf(
+						'%s was removed in Panopticon 2.6.0. Use %s instead.',
+						$privilege, RemovedPrivileges::replacementFor($privilege)
+					)
+				);
+
+				return Command::FAILURE;
+			}
+
+			if (!in_array($privilege, self::ALLOWED_PERMISSIONS, true))
+			{
+				$this->ioStyle->error(
+					sprintf(
+						'Unknown permission %s. Use panopticon.super or panopticon.selfserve.', $privilege
+					)
+				);
+
+				return Command::FAILURE;
+			}
+		}
+
+		foreach ($privileges as $privilege)
+		{
 			$user->setPrivilege($privilege, true);
 		}
 
@@ -230,7 +259,7 @@ class UserAdd extends AbstractCommand
 			->addOption('email', null, InputOption::VALUE_REQUIRED, 'Email address')
 			->addOption('name', null, InputOption::VALUE_OPTIONAL, 'Full name')
 			->addOption('overwrite', null, InputOption::VALUE_NEGATABLE, 'Overwrite an existing user?', false)
-			->addOption('permission', null, InputOption::VALUE_IS_ARRAY | InputOption::VALUE_REQUIRED, 'Which permission(s) to add to the user account')
+			->addOption('permission', null, InputOption::VALUE_IS_ARRAY | InputOption::VALUE_REQUIRED, 'Which permission(s) to add to the user account: panopticon.super, panopticon.selfserve')
 		;
 	}
 

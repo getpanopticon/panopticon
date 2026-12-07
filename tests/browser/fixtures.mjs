@@ -148,8 +148,8 @@ function wordpressConfig()
  */
 export function provision()
 {
-	// The entrypoint's admin is a Super User (user:create makes one). The viewer has no privileges of their own: they
-	// get them through a group, which seed() creates.
+	// The entrypoint's admin is a Super User (user:create makes one). The viewer has no flags of their own: they
+	// get their access through a Viewer group, which seed() creates.
 	cli(
 		"user:add", `--username=${viewer.username}`, `--password=${viewer.password}`, `--email=${viewer.email}`,
 		"--name=E2E Viewer", "--overwrite"
@@ -171,7 +171,7 @@ function seed()
 	sql(`DELETE FROM #__sites WHERE name LIKE 'E2E %'`);
 	sql(`DELETE FROM #__groups WHERE title = 'E2E viewers'`);
 
-	cli("group:add", "--title=E2E viewers", "--privilege=panopticon.view");
+	cli("group:add", "--title=E2E viewers", "--role=viewer");
 
 	const groupId = Number(sql(`SELECT id FROM #__groups WHERE title = 'E2E viewers'`));
 
@@ -193,7 +193,7 @@ function seed()
 	};
 
 	const fixtures = {
-		// Visible to the viewer (group has panopticon.view).
+		// Visible to the viewer (a Viewer group).
 		joomla:    insert("E2E Joomla", joomlaConfig([groupId])),
 		// Not visible to the viewer.
 		wordpress: insert("E2E WordPress", wordpressConfig()),
