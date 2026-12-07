@@ -49,6 +49,7 @@ Akeeba Panopticon 2.6.0
 # [MEDIUM] Emails to several people showed the first recipient's address to everyone else [gh-1132]
 # [MEDIUM] Updates due but not yet started did not show as scheduled; core updates could not be cancelled
 # [LOW] Reports: the printable report page did not escape the site's name
+# [LOW] Reports: the name and username of the user who caused an action were not escaped
 # [LOW] Scheduled report emails could be sent to user groups which have nothing to do with the site
 # [LOW] Self-Manage users without View could not reload the information of their own sites
 # [LOW] JSON API, MCP server: users with Execute could not read the scheduled tasks of their sites

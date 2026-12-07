@@ -145,4 +145,39 @@ class RawAccessTest extends AbstractControllerIntegrationTestCase
 			'<title>&lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt;</title>', $output
 		);
 	}
+
+	public function testUserNameAndUsernameAreEscapedInTheReportsList(): void
+	{
+		$site = $this->namedSite('Site', []);
+		$user = $this->makeAccessUser('super');
+		$db   = $this->container->db;
+
+		$db->setQuery(
+			$db->getQuery(true)
+				->update($db->quoteName('#__users'))
+				->set($db->quoteName('name') . ' = ' . $db->quote('<img src=x onerror=alert(1)>'))
+				->set($db->quoteName('username') . ' = ' . $db->quote('<svg onload=alert(2)>'))
+				->where($db->quoteName('id') . ' = ' . (int) $user->getId())
+		)->execute();
+
+		$report = \Akeeba\Panopticon\Model\Reports::fromBackup((int) $site->getId(), 1, true);
+		$report->created_by = (int) $user->getId();
+		$report->save();
+
+		$this->accessLoginAs((int) $user->getId());
+
+		$model = new Reports($this->container);
+		$model->setIgnoreRequest(true);
+		$model->setState('site_id', (int) $site->getId());
+
+		$view = new \Akeeba\Panopticon\View\Reports\Html($this->container);
+		$view->setDefaultModel($model);
+		(new \ReflectionMethod($view, 'onBeforeMain'))->invoke($view);
+
+		$html = (string) $view->loadAnyTemplate('Reports/default');
+
+		$this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt;', $html);
+		$this->assertStringNotContainsString('<img src=x', $html);
+		$this->assertStringNotContainsString('<svg onload', $html);
+	}
 }
