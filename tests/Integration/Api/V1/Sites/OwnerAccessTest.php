@@ -15,46 +15,67 @@ use Akeeba\Panopticon\Controller\Api\V1\Site\Add;
 use Akeeba\Panopticon\Controller\Api\V1\Site\ExtensionDownloadKeyGet;
 use Akeeba\Panopticon\Controller\Api\V1\Site\ExtensionDownloadKeySet;
 use Akeeba\Panopticon\Controller\Api\V1\Site\Modify;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Api\AbstractApiIntegrationTestCase;
 
 /**
- * What Edit Own owners may do with their site through the API: the same as on the web.
+ * What Self-serve owners may do with their site through the API: the same as on the web. An owner without the
+ * Self-serve flag gets nothing from having created the site.
  */
 class OwnerAccessTest extends AbstractApiIntegrationTestCase
 {
+	use AccessFixtures;
+
+	/** A Self-serve user who owns the site. */
 	private int $owner;
 
+	/** A Self-serve user who owns another site. */
 	private int $stranger;
 
+	/** A user without the Self-serve flag who created the site. */
+	private int $ownerWithoutFlag;
+
 	private int $siteId;
+
+	private int $unflaggedSiteId;
 
 	protected function setUp(): void
 	{
 		parent::setUp();
 
-		$creator        = (int) $this->createUser(['parameters' => ['acl.panopticon.super' => 1]])->getId();
-		$this->owner    = (int) $this->createUser(
-			['parameters' => ['acl.panopticon.editown' => 1, 'acl.panopticon.addown' => 1, 'acl.panopticon.selfserve' => 1]]
-		)->getId();
-		$this->stranger = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
+		$this->owner            = (int) $this->makeAccessUser('selfserve')->getId();
+		$this->stranger         = (int) $this->makeAccessUser('selfserve')->getId();
+		$this->ownerWithoutFlag = (int) $this->makeAccessUser('plain')->getId();
 
-		$this->loginAs($creator);
-		$site = $this->container->mvcFactory->makeTempModel('Site');
-		$site->save(
-			[
-				'name'       => 'Owned site',
-				'url'        => 'https://owned-' . bin2hex(random_bytes(3)) . '.example/api',
-				'enabled'    => 1,
-				'created_by' => $this->owner,
-				'config'     => json_encode(
-					[
-						'cmsType'    => 'joomla',
-						'extensions' => ['list' => [42 => ['id' => 42, 'name' => 'com_example']]],
-					]
-				),
-			]
+		$config = ['extensions' => ['list' => [42 => ['id' => 42, 'name' => 'com_example']]]];
+
+		$this->siteId          = (int) $this->makeAccessSite($this->owner, [], $config)->getId();
+		$this->unflaggedSiteId = (int) $this->makeAccessSite($this->ownerWithoutFlag, [], $config)->getId();
+	}
+
+	protected function tearDown(): void
+	{
+		parent::tearDown();
+
+		$this->purgeCommittedAccessFixtures();
+	}
+
+	public function testOwnersWithoutTheSelfServeFlagGetNothing(): void
+	{
+		$this->loginAs($this->ownerWithoutFlag);
+
+		$this->setJsonRequestBody(['name' => 'Renamed']);
+		$this->assertSame(403, $this->invokeHandler(Modify::class, ['id' => $this->unflaggedSiteId])['status']);
+
+		$this->assertSame(
+			403,
+			$this->invokeHandler(ExtensionDownloadKeyGet::class, ['id' => $this->unflaggedSiteId, 'extId' => 42])['status']
 		);
-		$this->siteId = (int) $site->getId();
+
+		$this->setJsonRequestBody(
+			['name' => 'New', 'url' => 'https://new-' . bin2hex(random_bytes(3)) . '.example/api', 'enabled' => true]
+		);
+		$this->assertSame(403, $this->invokeHandler(Add::class)['status']);
 	}
 
 	public function testOwnersCannotUnpublish(): void

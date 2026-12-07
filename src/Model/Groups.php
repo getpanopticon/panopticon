@@ -177,18 +177,15 @@ class Groups extends DataModel
 		$this->site_emails = $receives === null ? null : ($receives ? 1 : 0);
 	}
 
-	public function getPrivileges(): array
-	{
-		return self::normalisePrivileges($this->privileges);
-	}
-
 	/**
 	 * Coerce a raw `privileges` value into a list of privilege names.
 	 *
 	 * The `privileges` column does not always hold a JSON array. The default "Users" group used to be seeded with the
-	 * JSON object `{}`, and `setPrivileges()` used to emit an object whenever it filtered out a privilege which was not
+	 * JSON object `{}`, and the old setter used to emit an object whenever it filtered out a privilege which was not
 	 * the last one in the list, since `array_filter()` preserves keys. Decoding those rows returns an object, not an
 	 * array, which used to be a fatal error in every consumer.
+	 *
+	 * Only the upgrade migration reads the old `privileges` column, through this method. Nothing else may.
 	 *
 	 * @param   mixed  $raw  Raw column value: JSON string, decoded array or object, or NULL.
 	 *
@@ -275,28 +272,6 @@ class Groups extends DataModel
 		);
 
 		$this->mcp_disallowed_tools = empty($tools) ? null : json_encode($tools);
-	}
-
-	/**
-	 * @param   string[]  $privileges
-	 *
-	 * @return  void
-	 * @deprecated 2.6.0 Removed in step 11 of gh-1131; use setRole()
-	 */
-	public function setPrivileges(array $privileges): void
-	{
-		// array_filter() preserves keys, so array_values() has to come last, otherwise we'd store a JSON object.
-		$privileges = array_values(
-			array_filter(
-				$privileges,
-				fn($x) => in_array($x, ['panopticon.view', 'panopticon.run', 'panopticon.admin'])
-			)
-		);
-
-		$this->privileges = json_encode($privileges);
-
-		// Transitional: keep the role in step with the legacy privileges.
-		$this->setRole(SiteRole::fromLegacyPrivileges($privileges));
 	}
 
 	/**

@@ -111,23 +111,6 @@ class GroupsRoleTest extends AbstractIntegrationTestCase
 		$this->assertFalse($off->appliesToAllSites());
 	}
 
-	public function testSetPrivilegesSetsTheMatchingRole(): void
-	{
-		$cases = [
-			[[], SiteRole::NONE],
-			[['panopticon.view'], SiteRole::VIEWER],
-			[['panopticon.view', 'panopticon.run'], SiteRole::MANAGER],
-			[['panopticon.admin'], SiteRole::MANAGER],
-		];
-
-		foreach ($cases as $i => [$privileges, $expected])
-		{
-			$group = $this->save('Legacy ' . $i, fn(Groups $g) => $g->setPrivileges($privileges));
-
-			$this->assertSame($expected, $group->getRole());
-		}
-	}
-
 	public function testTheRoleColumnsExist(): void
 	{
 		$columns = array_keys($this->container->db->getTableColumns('#__groups', false));

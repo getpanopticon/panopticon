@@ -209,7 +209,7 @@ class TasksStayPausedTest extends AbstractSelfupdateTestCase
 	{
 		$this->setFlag(true);
 
-		$user = $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]]);
+		$user = $this->createUser(['parameters' => ['acl.panopticon.selfserve' => 1]]);
 		$this->loginAs((int) $user->getId());
 
 		try
@@ -252,7 +252,7 @@ class TasksStayPausedTest extends AbstractSelfupdateTestCase
 
 	public function testResumeButtonIsHiddenFromOtherUsers(): void
 	{
-		$user = $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]]);
+		$user = $this->createUser(['parameters' => ['acl.panopticon.selfserve' => 1]]);
 		$this->loginAs((int) $user->getId());
 
 		$html = $this->renderNotice(true);

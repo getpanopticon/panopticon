@@ -12,6 +12,7 @@ namespace Akeeba\Panopticon\Tests\Integration\Controller\Users;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Users;
+use Akeeba\Panopticon\Library\Permissions\RemovedPrivileges;
 use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 
@@ -96,12 +97,7 @@ class PrivilegeFlagsTest extends AbstractControllerIntegrationTestCase
 
 		$this->loginAs($admin);
 		$this->saveUser($target, [
-			'permissions' => [
-				'panopticon.admin'    => '1',
-				'panopticon.view'     => '1',
-				'panopticon.run'      => '1',
-				'panopticon.addown'   => '1',
-				'panopticon.editown'  => '1',
+			'permissions' => array_fill_keys(RemovedPrivileges::NAMES, '1') + [
 				'panopticon.nonsense' => '1',
 				'other.thing'         => '1',
 			],

@@ -51,9 +51,11 @@ class FormTest extends AbstractIntegrationTestCase
 		}
 
 		$this->assertStringNotContainsString('permissions[', $html);
-		$this->assertStringNotContainsString('panopticon.admin', $html);
-		$this->assertStringNotContainsString('panopticon.run', $html);
-		$this->assertStringNotContainsString('panopticon.view', $html);
+
+		foreach (\Akeeba\Panopticon\Library\Permissions\RemovedPrivileges::NAMES as $name)
+		{
+			$this->assertStringNotContainsString($name, $html);
+		}
 	}
 
 	public function testFormShowsTheStoredSettings(): void

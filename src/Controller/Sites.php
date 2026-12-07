@@ -1481,7 +1481,7 @@ class Sites extends DataController
 	 *
 	 * @return  bool
 	 */
-	protected function canReadSite(SiteModel $site): bool
+	protected function userMayReadSite(SiteModel $site): bool
 	{
 		$user = $this->container->userManager->getUser();
 
@@ -1503,7 +1503,7 @@ class Sites extends DataController
 			$this->getIDsFromRequest($model, true);
 		}
 
-		if (!$this->canReadSite($model))
+		if (!$this->userMayReadSite($model))
 		{
 			throw new AccessDenied();
 		}

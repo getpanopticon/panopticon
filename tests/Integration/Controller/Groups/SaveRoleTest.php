@@ -82,10 +82,10 @@ class SaveRoleTest extends AbstractControllerIntegrationTestCase
 
 	public function testOldPrivilegesAreIgnored(): void
 	{
-		$group = $this->save(['role' => 'viewer', 'permissions' => ['panopticon.admin' => 'on', 'panopticon.run' => 'on']]);
+		$group = $this->save(['role' => 'viewer', 'permissions' => array_fill_keys(\Akeeba\Panopticon\Library\Permissions\RemovedPrivileges::NAMES, 'on')]);
 
 		$this->assertSame(SiteRole::VIEWER, $group->getRole());
-		$this->assertSame([], $group->getPrivileges());
+		$this->assertSame([], \Akeeba\Panopticon\Model\Groups::normalisePrivileges($group->privileges));
 	}
 
 	public function testNewGroupWithoutTheEmailsSwitchFollowsTheRole(): void

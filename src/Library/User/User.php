@@ -11,20 +11,22 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Factory;
 use Akeeba\Panopticon\Library\Password\HIBPCheck;
+use Akeeba\Panopticon\Library\Permissions\RemovedPrivileges;
 use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Model\Groups;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Model\Trait\UserAvatarTrait;
 use Awf\Container\ContainerAwareInterface;
 use Awf\Container\ContainerAwareTrait;
-use Awf\Registry\Registry;
+use Psr\Log\LoggerInterface;
 
 class User extends \Awf\User\User implements ContainerAwareInterface
 {
 	use UserAvatarTrait;
 	use ContainerAwareTrait;
 
-	private array $groupPrivileges = [];
+	/** @var array<string, true> Removed privilege names we already warned about. */
+	private array $warnedRemoved = [];
 
 	/** @var array<int, array{role: SiteRole, all_sites: bool, site_emails: bool}> */
 	private array $groupGrants = [];
@@ -39,12 +41,19 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 	{
 		parent::bind($data);
 
-		$this->groupPrivileges = $this->loadGroupPrivileges();
 		$this->groupGrants     = $this->loadGroupGrants();
 	}
 
 	public function getPrivilege($privilege, $default = false)
 	{
+		// Privileges removed in 2.6.0 fail closed, whatever the user's stored data says. Even for Superusers.
+		if (is_string($privilege) && RemovedPrivileges::isRemoved($privilege))
+		{
+			$this->warnAboutRemovedPrivilege($privilege);
+
+			return false;
+		}
+
 		$result = parent::getPrivilege($privilege, $default);
 
 		// The panopticon.super privilege magically grants you all other privileges
@@ -76,98 +85,6 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 	public function isSelfServe(): bool
 	{
 		return (bool) parent::getPrivilege('panopticon.selfserve');
-	}
-
-	public function authorise(string $privilege, int|Site $site): bool
-	{
-		// Self-Manage never applies by itself: only to the sites I created. See .claude/memory/permissions.md
-		$isEditOwn = $privilege === 'panopticon.editown';
-
-		// Am I a Super User, or have this privilege globally?
-		if ($this->getPrivilege($isEditOwn ? 'panopticon.super' : $privilege))
-		{
-			return true;
-		}
-
-		// If I have a site ID let me grab the actual site object
-		if (is_int($site))
-		{
-			try
-			{
-				$site = $this->getContainer()->mvcFactory->makeTempModel('Site')
-					->findOrFail($site);
-			}
-			catch (\Exception)
-			{
-				return false;
-			}
-		}
-
-		if ($isEditOwn)
-		{
-			if ((int) $this->getId() <= 0 || (int) $site->created_by !== (int) $this->getId())
-			{
-				return false;
-			}
-
-			if ($this->getPrivilege($privilege))
-			{
-				return true;
-			}
-		}
-
-		// Self-Manage includes View and Execute on the sites I created
-		if (
-			in_array($privilege, ['panopticon.view', 'panopticon.run'], true)
-			&& $this->authorise('panopticon.editown', $site)
-		)
-		{
-			return true;
-		}
-
-		// Get the user groups for this site
-		$config = ($site->config instanceof Registry)
-			? $site->config
-			: new Registry($site->config ?? '{}');
-
-		$groupIDs = $config->get('config.groups', []) ?: [];
-
-		if (empty($groupIDs))
-		{
-			return false;
-		}
-
-		// Evaluate user group privileges
-		foreach ($groupIDs as $gid)
-		{
-			if (!isset($this->groupPrivileges[$gid]))
-			{
-				continue;
-			}
-
-			if (in_array($privilege, $this->groupPrivileges[$gid]))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	/**
-	 * May I read this site's information? I need the `view` privilege on it, or to be the one who created it.
-	 *
-	 * @since  __DEPLOY_VERSION__
-	 */
-	public function canReadSite(Site $site): bool
-	{
-		return $this->authorise('panopticon.view', $site)
-		       || ((int) $this->getId() > 0 && (int) $site->created_by === (int) $this->getId());
-	}
-
-	public function getGroupPrivileges(): array
-	{
-		return $this->groupPrivileges;
 	}
 
 	/**
@@ -268,34 +185,39 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 	}
 
 
-	private function loadGroupPrivileges(): array
+	/**
+	 * Log, once per name for this user object, that code asked for a privilege removed in 2.6.0.
+	 *
+	 * @param   string  $privilege  The removed privilege name
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private function warnAboutRemovedPrivilege(string $privilege): void
 	{
-		$db       = $this->getContainer()->db;
-		$groupIDs = implode(
-			',',
-			array_map(
-				$db->quote(...),
-				$this->getParameters()->get('usergroups', [])
-			)
-		);
-
-		if (empty($groupIDs))
+		if (isset($this->warnedRemoved[$privilege]))
 		{
-			return [];
+			return;
 		}
 
-		$query    = $db->getQuery(true)
-			->select([
-				$db->quoteName('id'),
-				$db->quoteName('privileges'),
-			])
-			->from($db->quoteName('#__groups'))
-			->where($db->quoteName('id') . ' IN(' . $groupIDs . ')');
+		$this->warnedRemoved[$privilege] = true;
 
-		return array_map(
-			fn(object $x) => Groups::normalisePrivileges($x->privileges),
-			$db->setQuery($query)->loadObjectList('id') ?: []
-		);
+		try
+		{
+			/** @var LoggerInterface $logger */
+			$logger = $this->getContainer()->loggerFactory->get('panopticon');
+			$logger->warning(
+				sprintf(
+					'%s was removed in Panopticon 2.6.0; use %s instead.',
+					$privilege,
+					RemovedPrivileges::replacementFor($privilege)
+				)
+			);
+		}
+		catch (\Throwable)
+		{
+			// Logging must never break an access check.
+		}
 	}
 
 	/**
