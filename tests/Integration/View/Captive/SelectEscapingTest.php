@@ -38,7 +38,8 @@ class SelectEscapingTest extends AbstractControllerIntegrationTestCase
 	public function testMethodTitleIsEscaped(): void
 	{
 		$view = new Html($this->container);
-		$view->setDefaultModel(new Captive($this->container));
+		$model = new Captive($this->container);
+		$view->setDefaultModel($model);
 
 		$record         = new \stdClass();
 		$record->id     = 7;
