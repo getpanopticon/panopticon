@@ -43,7 +43,7 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 			$db->getQuery(true)
 				->insert($db->quoteName('#__groups'))
 				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values($db->quote('Site admins') . ', ' . $db->quote('["panopticon.view","panopticon.admin"]'))
+				->values($db->quote('Site admins') . ', ' . $db->quote('["panopticon.view","panopticon.admin","panopticon.run"]'))
 		)->execute();
 		$this->groupId = (int) $db->insertid();
 

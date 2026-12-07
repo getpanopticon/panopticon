@@ -20,7 +20,7 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  *
  * Modify an existing task. Updatable fields: params, cron_expression, enabled, type.
  *
- * ACL: super-user always; OR `panopticon.admin` on the task's site (for site-bound tasks).
+ * ACL: super-user always; OR `panopticon.run` on the task's site (for site-bound tasks).
  *
  * @since  1.4.0
  */
@@ -55,7 +55,7 @@ class Modify extends AbstractApiHandler
 		{
 			$siteId = $model->site_id === null ? 0 : (int) $model->site_id;
 
-			if ($siteId <= 0 || !$user->authorise('panopticon.admin', $siteId))
+			if ($siteId <= 0 || !$user->authorise('panopticon.run', $siteId))
 			{
 				$this->sendJsonError(
 					403,

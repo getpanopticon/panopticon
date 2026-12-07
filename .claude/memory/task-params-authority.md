@@ -6,7 +6,7 @@ params must not trust them.
 ## The two layers (gh-1089)
 
 1. **Creation, JSON API:** `AbstractApiHandler::guardTaskParams()`, called by `Api\V1\Task\Add` and `Modify`. Non-super
-   users need `panopticon.admin` on every ID in `params.sites`, and `initiating_user` is overwritten with the caller's
+   users need `panopticon.run` on the task's site, and `panopticon.admin` or `panopticon.run` on every ID in `params.sites`, and `initiating_user` is overwritten with the caller's
    ID. Super users are unrestricted.
 2. **Execution, in the task:** `ExtensionInstall` re-checks, per site, that `initiating_user` has `panopticon.admin` or
    `panopticon.run` (the same rule as `Controller\Extensioninstall`, see `userMayInstallOnSite()`). A site that fails is

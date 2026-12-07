@@ -21,7 +21,7 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  * Create a new task. Body fields: site_id (nullable for system tasks), type, params,
  * cron_expression, enabled.
  *
- * ACL: super-user always; OR `panopticon.admin` on the target `site_id` for site tasks.
+ * ACL: super-user always; OR `panopticon.run` on the target `site_id` for site tasks.
  * System tasks (`site_id` null/0) require super.
  *
  * @since  1.4.0
@@ -59,7 +59,7 @@ class Add extends AbstractApiHandler
 				);
 			}
 
-			if (!$user->authorise('panopticon.admin', $siteId))
+			if (!$user->authorise('panopticon.run', $siteId))
 			{
 				$this->sendJsonError(
 					403,

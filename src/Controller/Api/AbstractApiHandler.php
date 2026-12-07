@@ -299,11 +299,16 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 
 			foreach ($sites as $siteId)
 			{
-				if (!is_numeric($siteId) || !$user->authorise('panopticon.admin', (int) $siteId))
+				// The same rule as installing extensions: either of the two
+				if (
+					!is_numeric($siteId)
+					|| (!$user->authorise('panopticon.admin', (int) $siteId)
+						&& !$user->authorise('panopticon.run', (int) $siteId))
+				)
 				{
 					$this->sendJsonError(
 						403,
-						'You do not have admin permission on every site listed in params.sites.',
+						'You may not install extensions on every site listed in params.sites.',
 						'auth.forbidden'
 					);
 				}
