@@ -16,6 +16,7 @@ Akeeba Panopticon 2.6.0
 # [CRITICAL] Any logged-in user could change another user's password, email and name, even a Superuser's
 # [CRITICAL] Extension installation accepted any file; on some web servers an uploaded PHP file could be run
 # [CRITICAL] Site administrators could read and delete any file on the server through the JSON API
+# [HIGH] Saving a site could overwrite a different site, letting site editors take over other sites
 # [HIGH] JSON API, MCP server: only Super Users could read or refresh a site, despite View permission [gh-1122]
 # [HIGH] API Tokens: error 500 and API calls failed for users whose groups set exactly one token limit [gh-1123]
 # [HIGH] Monthly Site Action Summary emails were always empty; their date range was in year 0026 [gh-1117]

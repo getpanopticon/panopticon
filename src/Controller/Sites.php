@@ -1850,6 +1850,38 @@ class Sites extends DataController
 		return $canSee;
 	}
 
+	/**
+	 * Make sure the request names no site other than the one whose access was checked.
+	 *
+	 * AWF loads the site from `cid` (which wins over `id`) and the privilege checks look at that one, whereas the form
+	 * data carries its own `id`. A request in which they disagree is trying to have one site's privileges applied to
+	 * another site.
+	 *
+	 * @param   int  $checkedId  ID of the site which was loaded and checked; 0 when adding a new site
+	 *
+	 * @return  void
+	 * @throws  AccessDenied
+	 */
+	private function assertRequestNamesOnlySite(int $checkedId): void
+	{
+		$cid = $this->input->get('cid', [], 'array');
+		$cid = array_map('intval', is_array($cid) ? $cid : [$cid]);
+		$id  = $this->input->getInt('id', 0);
+
+		if ($id !== 0 && $id !== $checkedId)
+		{
+			throw new AccessDenied();
+		}
+
+		foreach ($cid as $requestedId)
+		{
+			if ($requestedId !== $checkedId)
+			{
+				throw new AccessDenied();
+			}
+		}
+	}
+
 	protected function applySave()
 	{
 		/** @var SiteModel $model */
@@ -1866,6 +1898,9 @@ class Sites extends DataController
 
 		$id     = $model->getId() ?: 0;
 		$status = true;
+
+		// onBeforeSave/onBeforeApply checked the site loaded above (0 for a new site). That is the one we must write.
+		$this->assertRequestNamesOnlySite((int) $id);
 
 		try
 		{
@@ -1984,8 +2019,8 @@ class Sites extends DataController
 				$this->onBeforeApplySave($data);
 			}
 
-			// Bind the new data
-			$model->bind($data);
+			// Bind the new data. The ID is never taken from the request: it is the one of the site we checked.
+			$model->bind($data, ['id']);
 			$model->check();
 
 			/**
@@ -2034,7 +2069,12 @@ class Sites extends DataController
 				}
 			}
 
-			// Save the data
+			// Save the data, but only ever the site whose access we checked
+			if ((int) $model->getId() !== (int) $id)
+			{
+				throw new AccessDenied();
+			}
+
 			$model->save();
 
 			if (!empty($id))
