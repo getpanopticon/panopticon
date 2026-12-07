@@ -32,7 +32,7 @@ Tests: `composer test`, `composer test:unit`, `composer test:integration`; brows
 - **Schema migrations:** column checks use `<condition type="missing" value="col"/>` (attribute form), never element text.
 - **`assets/`** is excluded from release archives; never put runtime-required files there.
 - **Security:** state-changing tasks call `csrfProtection()`; controllers do `aclCheck()`. Self-review per `security-self-review.md`.
-- **Permissions:** read `permissions.md` before writing any privilege check. `admin` does not include `run`; Self-Manage means editing plus `run` on the user's own sites only.
+- **Permissions:** read `permissions.md` before writing any privilege check. Two levels, view and manage; ask `AccessPolicy` or the `User::can*Site()` wrappers, never test flags or groups by hand; the old `panopticon.view|run|admin|addown|editown` names are gone.
 - **Release:** Panopticon deviates from the generic Akeeba release-workflow recipe. See the `panopticon-release` skill before running any Phing release target.
 - PHP 8.3 minimum; tabs and Allman braces; every PHP file starts with `defined('AKEEBA') || die;`.
 
@@ -53,8 +53,7 @@ Project memory lives in `.claude/memory/`. Read the matching file before startin
 | [`list-view-conventions.md`](.claude/memory/list-view-conventions.md) | Before adding or changing a browse/list/edit view, its model or controller |
 | [`awf-blade-syntax.md`](.claude/memory/awf-blade-syntax.md) | Before writing or reviewing any `.blade.php` template |
 | [`task-callbacks.md`](.claude/memory/task-callbacks.md) | Before writing or changing a callback in `src/Task/` |
-| [`permissions.md`](.claude/memory/permissions.md) | Before writing or changing any privilege check, or any action, button or API route which needs one |
-| [`permissions-2.6.0.md`](.claude/memory/permissions-2.6.0.md) | Before planning, implementing, testing or documenting the 2.6.0 permissions model, or writing its migration or release notes |
+| [`permissions.md`](.claude/memory/permissions.md) | Before writing or changing any privilege check, or any action, button, list, email audience or API route which needs one |
 | [`task-params-authority.md`](.claude/memory/task-params-authority.md) | Before adding a task type that targets sites or users from its params, or changing the task API's `params` handling |
 | [`schema-migrations.md`](.claude/memory/schema-migrations.md) | Before editing `src/schema/mysql.xml` or writing any migration |
 | [`language-files.md`](.claude/memory/language-files.md) | Before adding, changing or translating any language string, or touching `LanguageTools` |

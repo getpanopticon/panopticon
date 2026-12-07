@@ -93,7 +93,7 @@ For stdio-only clients, or clients that do not let you set a raw header, bridge 
 The MCP server is designed so that an AI agent can never exceed the boundaries of the token it uses:
 
 - **Same permissions as the API.** Every tool enforces the same access control as the equivalent API endpoint. A user
-  who can only access sites A and B will not even see that sites C and D exist when listing sites.
+  who can only view sites A and B will not even see that sites C and D exist when listing sites.
 - **Token scopes apply.** A tool is only offered if the token grants the scope that the matching API endpoint requires
   (for example, the `schedule_cms_update` tool needs the `sites:cms-update` scope). A token with no explicit scopes is
   treated as granting all scopes, exactly as in the API.
@@ -129,7 +129,7 @@ lets a Super User deny specific tools to members of that group.
 | `get_site` | Get a single site's details | `sites:read` | no |
 | `get_site_status` | Health summary for a site (CMS/PHP/extensions/backup) | `sites:read` | no |
 | `list_site_extensions` | List a site's extensions/plugins and update state | `sites:extensions` | no |
-| `list_tasks` | List scheduled tasks (others must pass a `site_id` they administer) | `tasks:read` | no |
+| `list_tasks` | List scheduled tasks (others must pass a `site_id` they may manage) | `tasks:read` | no |
 | `get_task` | Get a single scheduled task | `tasks:read` | no |
 | `get_stats` | Global dashboard counters across all sites/tasks | `sites:read` | yes |
 | `get_sysconfig` | Read non-sensitive system configuration | `sysconfig:read` | yes |
@@ -138,6 +138,10 @@ lets a Super User deny specific tools to members of that group.
 | `schedule_cms_update` | Schedule a CMS core update for a site | `sites:cms-update` | no |
 | `cancel_cms_update` | Cancel a scheduled CMS update | `sites:cms-update` | no |
 | `schedule_extension_update` | Schedule an extension/plugin update | `sites:extensions` | no |
+
+Tools which read a site, or refresh its information, need view access to it. Tools which schedule or cancel anything,
+and the task tools, need manage access to the site: a Manager group which covers it, or being its Self-serve owner. Superusers
+have both on every site.
 | `cancel_extension_update` | Cancel a queued extension/plugin update | `sites:extensions` | no |
 
 ## Setting up the MCP server in AI tools

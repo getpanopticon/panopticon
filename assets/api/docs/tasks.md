@@ -9,9 +9,13 @@ Tasks are background jobs executed by Panopticon's task runner. Each task has a 
 ## Access control
 
 - **Super-user**: full access to every endpoint, every task.
-- **Non-super user with `panopticon.admin` on a site**: can list / read / create / modify
-  tasks **scoped to that site only**. System tasks (`site_id` null/0) always require
-  super-user.
+- **Non-super user who may manage a site** (a Manager group which covers it, or its Self-serve owner): can list / read /
+  create / modify tasks **scoped to that site only**. Viewers cannot read tasks. System tasks (`site_id` null/0) always
+  require a Superuser.
+- A task's `storage` (its internal state, which may hold secrets) is shown to Superusers and to those who may manage the
+  task's site; it is empty for everybody else.
+- Non-super users may only create and modify the task types which act on their site, and every site ID in a task's
+  `params` must be a site they may manage.
 
 Listing without an explicit `site_id` filter requires super-user.
 
@@ -48,7 +52,7 @@ Read a single task by id.
 | 200 | — | Task record. |
 | 400 | `validation.bad_request` | `id` missing/non-positive. |
 | 401 | `auth.invalid_token` | |
-| 403 | `auth.forbidden` | Non-super, and lacks `panopticon.admin` on the task's site, OR target is a system task. |
+| 403 | `auth.forbidden` | Non-super, and may not manage the task's site, OR target is a system task. |
 | 404 | `task.not_found` | Unknown task id. |
 
 ## `PUT /v1/task`
@@ -72,7 +76,7 @@ Omit `site_id` (or pass `null` / `0`) to create a system task — requires super
 | 201 | — | Created; response contains the new task record. |
 | 400 | `validation.bad_request` | Missing `type` or `cron_expression`. |
 | 401 | `auth.invalid_token` | |
-| 403 | `auth.forbidden` | Insufficient privileges (system tasks; or no admin on `site_id`). |
+| 403 | `auth.forbidden` | Insufficient privileges (system tasks; or the caller may not manage `site_id`). |
 | 422 | `task.unknown_type` | The `type` is not registered with the task registry. |
 | 422 | `task.invalid_cron` | The cron expression failed validation. |
 
@@ -88,7 +92,7 @@ Supported fields: `type`, `cron_expression`, `enabled`, `params`.
 | 200 | — | Updated record. |
 | 400 | `validation.bad_request` | No updatable fields supplied. |
 | 401 | `auth.invalid_token` | |
-| 403 | `auth.forbidden` | Non-super lacking `panopticon.admin` on the site. |
+| 403 | `auth.forbidden` | Non-super who may not manage the site. |
 | 404 | `task.not_found` | Unknown task id. |
 | 422 | `task.unknown_type` / `task.invalid_cron` | Validation failure. |
 

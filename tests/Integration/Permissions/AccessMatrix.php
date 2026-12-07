@@ -14,7 +14,7 @@ defined('AKEEBA') || die;
 /**
  * The 2.6.0 permissions, row by row: the single source of truth for who may do what to a site.
  *
- * The rows are written by hand from the table in gh-1131 and `.claude/memory/permissions-2.6.0.md`. They are not
+ * The rows are written by hand from the table in gh-1131 and `.claude/memory/permissions.md`. They are not
  * computed, so that a bug in the policy cannot hide in the test. Read any row and check it against the rules:
  *
  * - A Superuser may do everything.

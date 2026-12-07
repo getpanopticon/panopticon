@@ -6,26 +6,26 @@ When creating a new feature or improving an existing one in Panopticon, apply th
 
 **How to apply:**
 - **CSRF:** every state-changing controller task must call `$this->csrfProtection()`. AWF `DataController` self-protects standard CRUD tasks; raw `Controller` subclasses and any *custom* tasks on a `DataController` must call it themselves. GET links that trigger a protected task must carry the token (`&<token>=1` alt form, or `token=<value>`).
-- **Authority:** a controller must `use ACLTrait` + override `execute()` to call `$this->aclCheck($task)` — there is no central ACL. `$aclChecks` task keys MUST be lower-case (`hasAccess()` lower-cases the task). The per-site ACL block only applies to the `sites`/`site` views; other views get a *global* privilege check, so per-site enforcement for them must be done in-controller via `$user->authorise('panopticon.<priv>', $site)`. Verify the object being authorised is the real target (watch `id` vs `site_id`). A logged-in check alone is never sufficient authority.
-- **Which privilege:** see `permissions.md`, the only place which defines them. Hide the matching buttons with the view's
-  `canRun`.
+- **Authority:** a controller must `use ACLTrait` + override `execute()` to call `$this->aclCheck($task)` — there is no central ACL. `$aclChecks` task keys MUST be lower-case (`hasAccess()` lower-cases the task). The per-site ACL block only applies to the `sites`/`site` views; other views get a *global* privilege check, so per-site enforcement for them must be done in-controller via the policy (`$user->canViewSite($site)`, `canManageSite($site)`, `canPublishSite($site)`; see `permissions.md`). Verify the object being authorised is the real target (watch `id` vs `site_id`). A logged-in check alone is never sufficient authority.
+- **Which access:** view or manage, see `permissions.md`, the only place which defines them. Hide the matching buttons with the
+  view's `canRun` (it means `canManageSite()`). Lists use `AccessPolicy::scopeSites()`; do not hand-write a site filter.
 - **Loading by ID:** AWF `DataModel::find()` ignores `where()` filters, so filtering the model in `getModel()` does **not** confine `edit`/`save`/`remove`/`publish`/`copy` to those records. Check the requested IDs themselves, e.g. `SiteTaskGuardTrait`.
 - **Every ID:** authorise each ID a task can act on, not one of them. `DataController` prefers `cid` over `id`, and `$this->input->get` (the URL alone) can differ from `$this->input` (form data wins). `ACLTrait::hasAccessToSites()` covers all three for the `sites` view.
 - **Uploads:** check the file type on the server and choose the file name there; a form's `accept` attribute restricts
   nothing. Never rely on `.htaccess` to stop a file under the web root from running: the FrankenPHP image and NginX
   ignore it.
-- **Reading a site in the API / MCP:** use `getReadableSite()` (`view` or creator; read-only data only). Without `admin` on the site, never return its configuration or extension records except through `SiteSecretsFilter`, whose allow-lists decide what is public.
+- **Reading a site in the API / MCP:** use `getReadableSite()` (view access; read-only data only). Without manage access to the site, never return its configuration or extension records except through `SiteSecretsFilter`, whose allow-lists decide what is public.
 - After finishing the work, run a **self-evaluation** over the touched files for these issues. Prefer launching a subagent (Opus model, medium/high thinking effort) to review.
 - If any security issue is found, **notify me immediately** with its existence and severity, and offer to fix it. Do not bury it in a summary.
 
 ## Not a finding: Admin Tools secret word in the admin login link
 
-The admin login link (`Site::getAdminUrl()`) shown to users with `view` on a site contains the Admin Tools secret word.
+The admin login link (`Site::getAdminUrl()`) shown to users who may view a site contains the Admin Tools secret word.
 This is intended.
 
 **Why:** whoever is authorised to view a site is authorised to visit its backend, so they already know the secret word.
 
-**How to apply:** do not report it as a security issue, and do not hide the link or the word from `view` users. This is
+**How to apply:** do not report it as a security issue, and do not hide the link or the word from users who may view the site. This is
 about that link only; it does not change what `SiteSecretsFilter` removes from API and MCP responses.
 
 Related: `permissions.md`, `list-view-conventions.md`, `task-params-authority.md`.
