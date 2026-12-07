@@ -118,6 +118,37 @@ class TaskCheckCronRecalcTest extends AbstractIntegrationTestCase
 		);
 	}
 
+	/**
+	 * A task read back from the database must be recognised as WILL_RESUME too.
+	 *
+	 * The mysqli driver returns last_exit_code as a string, so a strict comparison with the WILL_RESUME value never
+	 * matched and re-saving a half-finished task (e.g. disabling and re-enabling it) put it off until the next date
+	 * matching its CRON expression.
+	 */
+	public function testResavingALoadedWillResumeTaskKeepsItImmediate(): void
+	{
+		$task = $this->makeTask(
+			[
+				'last_exit_code'  => Status::WILL_RESUME->value,
+				'cron_expression' => '0 0 1 1 *',
+				// Not the default: check() takes 2000-01-01 to mean a brand new task, and resets its status.
+				'next_execution'  => '2020-01-01 00:00:00',
+			]
+		);
+		$task->setState('disable_next_execution_recalculation', true);
+		$task->save();
+
+		$loaded = $this->reload($task);
+		$this->assertEquals(Status::WILL_RESUME->value, $loaded->last_exit_code, 'The task must be half-finished');
+		$loaded->save();
+
+		$nextExec     = new \DateTimeImmutable((string) $this->reload($task)->next_execution, new \DateTimeZone('UTC'));
+		$secondsAhead = $nextExec->getTimestamp() - time();
+
+		$this->assertGreaterThanOrEqual(0, $secondsAhead);
+		$this->assertLessThanOrEqual(30, $secondsAhead);
+	}
+
 	public function testCheckOnRegularCronStillRespectsExpression(): void
 	{
 		// A CRON expression that resolves to a known future time. * * * * 3 means

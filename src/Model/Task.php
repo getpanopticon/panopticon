@@ -418,7 +418,7 @@ class Task extends DataModel
 			 */
 			if (!$this->getState('disable_next_execution_recalculation', false, 'bool'))
 			{
-				if ($this->last_exit_code === Status::WILL_RESUME->value)
+				if ((int) $this->last_exit_code === Status::WILL_RESUME->value)
 				{
 					$this->next_execution = $this->container->dateFactory('now + 2 seconds', 'UTC')->toSql();
 				}

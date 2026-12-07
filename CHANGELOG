@@ -64,6 +64,7 @@ Akeeba Panopticon 2.6.0
 # [LOW] Uptime monitor: a search string was not found when the page separated its words with non-breaking spaces
 # [LOW] The "Users" group was created again by updates after you had renamed or deleted it [gh-1130]
 # [LOW] A failed refresh after an automatic core update did not show as an error
+# [LOW] Disabling or enabling a half-finished task put it off until its next scheduled date
 
 Akeeba Panopticon 2.5.0
 ================================================================================
