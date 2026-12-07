@@ -27,7 +27,7 @@ class FixJoomlaCoreUpdate extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::SitesCmsUpdate);
 		$id   = $this->input->getInt('id', 0);
-		$site = $this->getSiteWithPermission($id, 'admin');
+		$site = $this->getSiteWithPermission($id, 'run');
 		$user = $this->container->userManager->getUser();
 
 		if ($site->cmsType() !== CMSType::JOOMLA)
