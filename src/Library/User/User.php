@@ -89,8 +89,11 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 			}
 		}
 
-		// Edit Own includes Execute on the sites I created
-		if ($privilege === 'panopticon.run' && $this->authorise('panopticon.editown', $site))
+		// Edit Own includes View and Execute on the sites I created
+		if (
+			in_array($privilege, ['panopticon.view', 'panopticon.run'], true)
+			&& $this->authorise('panopticon.editown', $site)
+		)
 		{
 			return true;
 		}

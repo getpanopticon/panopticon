@@ -41,6 +41,7 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] Uptime monitor: a site which stayed down showed as down since the last check, not since it went down
 # [MEDIUM] Site Reports: the uptime monitor never recorded a site going down or coming back up
 # [MEDIUM] A plugin or user_code registering its own task at startup made all built-in tasks disappear
+# [LOW] Edit Own users without View could not reload the information of their own sites
 # [LOW] JSON API, MCP server: users with Execute could not read the scheduled tasks of their sites
 # [LOW] JSON API: Edit Own users could not read or set the extension download keys of their sites
 # [LOW] Users with Edit Own could publish and unpublish their sites by editing them

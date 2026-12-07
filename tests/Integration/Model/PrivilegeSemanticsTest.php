@@ -27,7 +27,7 @@ class PrivilegeSemanticsTest extends AbstractControllerIntegrationTestCase
 			'admin does not include run'    => ['admin', false, ['admin']],
 			'run does not include admin'    => ['run', false, ['run']],
 			'view'                          => ['view', false, ['view']],
-			'edit own, own site'            => ['editown', true, ['run', 'editown']],
+			'edit own, own site'            => ['editown', true, ['view', 'run', 'editown']],
 			"edit own, someone else's site" => ['editown', false, []],
 			'add own, own site'             => ['addown', true, []],
 		];

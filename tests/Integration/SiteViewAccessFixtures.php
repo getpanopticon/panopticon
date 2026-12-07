@@ -46,6 +46,7 @@ trait SiteViewAccessFixtures
 		$parameters = match ($kind)
 		{
 			'global' => ['acl.panopticon.view' => 1],
+			'owner-editown' => ['acl.panopticon.editown' => 1],
 			'super' => ['acl.panopticon.super' => 1],
 			default => [],
 		};
@@ -99,7 +100,7 @@ trait SiteViewAccessFixtures
 		];
 
 		// Saving a site records the current user as its creator.
-		$creator = $kind === 'owner' ? $user : $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
+		$creator = in_array($kind, ['owner', 'owner-editown'], true) ? $user : $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
 		$this->loginAs((int) $creator->getId());
 
 		$site = $this->container->mvcFactory->makeTempModel('Site');

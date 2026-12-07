@@ -86,6 +86,15 @@ class ViewAccessTest extends AbstractApiIntegrationTestCase
 	}
 
 	#[DataProvider('refreshHandlers')]
+	public function testEditOwnOwnerMayRefresh(string $handler): void
+	{
+		$this->stubRefreshTasks();
+		$id = $this->loginViewerOfNewSite('owner-editown');
+
+		$this->assertSame(200, $this->invokeHandler($handler, ['id' => $id])['status']);
+	}
+
+	#[DataProvider('refreshHandlers')]
 	public function testViewerMayRefresh(string $handler): void
 	{
 		$this->stubRefreshTasks();

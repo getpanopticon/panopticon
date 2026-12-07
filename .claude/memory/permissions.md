@@ -26,17 +26,17 @@ Valid names: `super`, `admin`, `view`, `run`, `addown`, `editown` (prefixed `pan
 
 - Only `super` implies other privileges. **`admin` does not include `run`**, nor the other way around.
 - **Edit Own** applies only to sites the user created (`created_by`), and only if they hold the privilege. On those sites
-  it allows **editing the site** and includes **`run`**. It does not include `admin`, so no deleting, publishing or
+  it allows **editing the site** and includes **`view`** and **`run`**. It does not include `admin`, so no deleting, publishing or
   unpublishing, also not through the edit form or the site payload of the API. It gives nothing on anyone else's site. (Stored data may grant it through a group; same limits.)
 - Decided: a site's **creator** may always see it, with or without `view`. Otherwise someone with Add Own would have to
   ask an administrator for View on each site they add, before carrying on. Do not "fix" this.
-  Current: this is reading only (`canReadSite()`); reloading its information still takes `view`.
+  This is reading only (`canReadSite()`): without Edit Own, reloading its information still takes `view`.
 - Global privileges apply to every site; group privileges only to the sites the group is attached to.
 
 ## Checking
 
 - Per site: `$user->authorise('panopticon.<priv>', $site)`. It already handles `super`, groups, and Edit Own including
-  `run`; never add `|| editown` next to a `run` check.
+  `view` and `run`; never add `|| editown` next to those checks.
 - `$user->getPrivilege()` only looks at global privileges. Use it alone only when there is no site (e.g. adding one), or
   when the rule says "global".
 - To read: `$user->canReadSite($site)` (API: `getReadableSite()`).
@@ -61,7 +61,7 @@ Valid names: `super`, `admin`, `view`, `run`, `addown`, `editown` (prefixed `pan
 | Add a site | global `addown` or `admin` | Current | `ACLTrait`, `Api\V1\Site\Add` |
 | Publish, unpublish a site, by any route | `admin`, never through Edit Own | Decided | `ACLTrait`, `Sites::applySave()`, `Site::applyApiPayload()` |
 | Delete or relink backups, Admin Tools actions other than a scan | `admin` | Current | `ACLTrait` (`sites` `*` default) |
-| Reload site or extension information | `view` | Current | `ACLTrait`, `Api\V1\Site\Refresh` |
+| Reload site or extension information | `view`, which Edit Own includes | Decided | `ACLTrait`, `Api\V1\Site\Refresh` |
 | Read and set download keys, web and API | as editing | Decided | `Sites::dlkey()`, `getEditableSite()` |
 | Read a site's configuration and secrets in the API / MCP | `admin` | Current | `SiteSecretsFilter` |
 
