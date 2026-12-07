@@ -901,6 +901,27 @@ class JoomlaUpdate extends AbstractCallback
 	}
 
 	/**
+	 * Encode the activation response for the log, without the extraction password.
+	 *
+	 * Debug logs can be attached to emails, and the password is all it takes to run the extraction script.
+	 *
+	 * @param   mixed  $raw  The decoded response
+	 *
+	 * @return  string
+	 */
+	private function redactActivationResponse(mixed $raw): string
+	{
+		$copy = unserialize(serialize($raw));
+
+		if (is_object($copy) && is_object($copy->data?->attributes ?? null) && isset($copy->data->attributes->password))
+		{
+			$copy->data->attributes->password = '***';
+		}
+
+		return (string) json_encode($copy);
+	}
+
+	/**
 	 * Enable the Joomla Update extraction script
 	 *
 	 * @param   object    $task     The current task object
@@ -938,7 +959,7 @@ class JoomlaUpdate extends AbstractCallback
 
 		if (empty($raw) || empty($raw->data?->attributes?->password))
 		{
-			$this->logger->debug(json_encode($raw));
+			$this->logger->debug($this->redactActivationResponse($raw));
 
 			throw new RuntimeException($this->getLanguage()->text('PANOPTICON_TASK_JOOMLAUPDATE_ERR_ENABLE_FAILED'));
 		}
@@ -949,7 +970,7 @@ class JoomlaUpdate extends AbstractCallback
 
 		if (basename((string) $baseName) != $storage->get('update.basename') || $filesize <= 0)
 		{
-			$this->logger->debug(json_encode($raw));
+			$this->logger->debug($this->redactActivationResponse($raw));
 
 			throw new RuntimeException(
 				$this->getLanguage()->text('PANOPTICON_TASK_JOOMLAUPDATE_ERR_UPDATE_DISAPPEARED')
@@ -958,7 +979,7 @@ class JoomlaUpdate extends AbstractCallback
 
 		if (empty($password))
 		{
-			$this->logger->debug(json_encode($raw));
+			$this->logger->debug($this->redactActivationResponse($raw));
 
 			throw new RuntimeException($this->getLanguage()->text('PANOPTICON_TASK_JOOMLAUPDATE_ERR_NO_PASSWORD'));
 		}
