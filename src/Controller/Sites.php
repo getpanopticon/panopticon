@@ -1326,10 +1326,7 @@ class Sites extends DataController
 
 			$user = $this->container->userManager->getUser();
 
-			if (
-				$user->getId() <= 0
-				|| !($user->authorise('panopticon.view', $site) || $user->authorise('panopticon.admin', $site))
-			)
+			if ($user->getId() <= 0 || !$user->canViewSite($site))
 			{
 				return [];
 			}
@@ -1483,12 +1480,9 @@ class Sites extends DataController
 	 * Can the current user read (open the overview page of) this site?
 	 *
 	 * The `read` ACL entry is `*`, so the per-site check has to happen here, against the real site. The rule matches
-	 * what the Browse page lists: a Super User, or a user with the `view` privilege on the site (globally or through
-	 * one of the site's groups), or the user who created the site.
-	 *
-	 * Deliberate decision: `editown` alone does NOT grant read access. canAddEditOrSave() lets an owner with
-	 * `editown` edit their own site, but the site's creator can read it anyway (the Browse page lists it), so
-	 * `editown` adds nothing here.
+	 * what the Browse page lists: a Super User, the owner of the site if they have the Self-serve flag, or a member
+	 * of a Viewer or Manager group of the site (or which applies to all sites). Having created the site means
+	 * nothing without the Self-serve flag.
 	 *
 	 * @param   SiteModel  $site  The site to check
 	 *
@@ -1503,8 +1497,7 @@ class Sites extends DataController
 			return false;
 		}
 
-		return $user->authorise('panopticon.view', $site)
-		       || (int) $site->created_by === (int) $user->getId();
+		return $user->canViewSite($site);
 	}
 
 	protected function onBeforeRead(): bool

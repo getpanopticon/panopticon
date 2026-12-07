@@ -12,6 +12,7 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Factory;
 use Akeeba\Panopticon\Library\Enumerations\ExtensionSecurityLevel;
 use Akeeba\Panopticon\Library\Enumerations\ReportAction;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Library\User\User;
 use Awf\Container\Container;
 use Awf\Database\Query;
@@ -637,6 +638,17 @@ class Reports extends DataModel
 		return $query;
 	}
 
+	/**
+	 * Limit the reports to those of sites the user can view.
+	 *
+	 * Superusers see everything, including reports which belong to no site. Everyone else sees only the reports of
+	 * sites they can view (see AccessPolicy::scopeSites()); a report without a site is never visible to them.
+	 *
+	 * @param   Query  $query
+	 *
+	 * @return  void
+	 * @since   1.0.0
+	 */
 	protected function applySiteVisibilityFilter(Query $query): void
 	{
 		if (defined('AKEEBA_CLI'))
@@ -644,68 +656,20 @@ class Reports extends DataModel
 			return;
 		}
 
-		// Get the user, so we can apply per group privilege checks
 		$user = $this->container->userManager->getUser();
 
-		// If the user has a global view privilege, we have no checks to make
-		if ($user->getPrivilege('panopticon.view'))
+		if ($user->isSuperUser())
 		{
 			return;
 		}
 
-		// Get the subquery for the EXISTS clause
 		$db       = $this->getDbo();
 		$subQuery = $db->getQuery(true)
 			->select('1')
 			->from($db->quoteName('#__sites', 's'))
 			->where($db->quoteName('s.id') . ' = ' . $db->quoteName('#__reports.site_id'));
 
-		// In any other case, get the list of groups for the user and limit listing sites visible to these groups
-		$groupPrivileges = $user->getGroupPrivileges();
-
-		if (empty($groupPrivileges))
-		{
-			// There are no groups the user belongs to. Therefore, the user can only see their own sites.
-			$subQuery->where($db->quoteName('created_by') . ' = ' . $db->quote($user->getId()));
-
-			$query->where('EXISTS(' . $subQuery . ')');
-
-			return;
-		}
-
-		// Filter out groups with read privileges
-		$groupPrivileges = array_filter(
-			$groupPrivileges,
-			fn($privileges) => in_array('panopticon.view', $privileges)
-		);
-
-		if (empty($groupPrivileges))
-		{
-			// There are no groups with read privileges the user belongs to. Therefore, the user can only see their own sites.
-			$subQuery->where($db->quoteName('created_by') . ' = ' . $db->quote($user->getId()));
-
-			$query->where('EXISTS(' . $subQuery . ')');
-
-			return;
-		}
-
-		// We allow the user to view their own sites
-		$clauses = [
-			$db->quoteName('created_by') . ' = ' . $db->quote($user->getId()),
-		];
-
-		// Basically: a bunch of JSON_CONTAINS(`config`, '1', '$.config.groups') with ORs between them
-		foreach (array_keys($groupPrivileges) as $gid)
-		{
-			$clauses[] = $query->jsonContains(
-				$db->quoteName('config'), $db->quote('"' . (int) $gid . '"'), $db->quote('$.config.groups')
-			);
-			$clauses[] = $query->jsonContains(
-				$db->quoteName('config'), $db->quote((int) $gid), $db->quote('$.config.groups')
-			);
-		}
-
-		$subQuery->extendWhere('AND', $clauses, 'OR');
+		$this->container->accessPolicy->scopeSites($subQuery, $user, SiteRole::VIEWER, 's');
 
 		$query->where('EXISTS(' . $subQuery . ')');
 	}

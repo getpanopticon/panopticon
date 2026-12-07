@@ -60,11 +60,7 @@ class Corechecksums extends DataController
 
 		$user = $this->getContainer()->userManager->getUser();
 
-		if (
-			!$user->authorise('panopticon.admin', $this->site)
-			&& !$user->authorise('panopticon.view', $this->site)
-			&& !$user->authorise('panopticon.editown', $this->site)
-		)
+		if (!$user->canViewSite($this->site))
 		{
 			throw new AccessDenied();
 		}

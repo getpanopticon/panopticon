@@ -9,81 +9,40 @@ namespace Akeeba\Panopticon\Model\Trait;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Awf\Database\Query;
 
 trait ApplyUserGroupsToSiteQueryTrait
 {
 	/**
-	 * Limit display of sites only to those the user is allowed to view / access.
+	 * Limit display of sites only to those the user is allowed to access.
 	 *
-	 * This is common code, used by models which query the `#__sites` table.
+	 * This is common code, used by models which query the `#__sites` table. The rules live in the access policy
+	 * (`$container->accessPolicy->scopeSites()`): Superusers see every site; a Self-serve user sees the sites they
+	 * own (owning a site means nothing without the Self-serve flag); everyone else sees the sites attached to a
+	 * group of theirs whose role is at least `$minimum`, or any site when such a group applies to all sites.
 	 *
-	 * The filtering has no effect when the model is used under the CLI, or when the user is a super user, or has the
-	 * global view privilege.
+	 * The filtering has no effect when the model is used under the CLI.
 	 *
-	 * @param   Query  $query
+	 * @param   Query     $query    The query to restrict
+	 * @param   SiteRole  $minimum  The least role the user needs on a site for it to be listed
+	 * @param   string    $alias    The alias of `#__sites` in the query, if it has one
 	 *
 	 * @return  void
 	 * @since   1.0.5
 	 */
-	private function applyUserGroupsToQuery(Query $query): void
+	private function applyUserGroupsToQuery(
+		Query $query, SiteRole $minimum = SiteRole::VIEWER, string $alias = ''
+	): void
 	{
 		if (defined('AKEEBA_CLI'))
 		{
 			return;
 		}
 
-		// Get the user, so we can apply per group privilege checks
 		$user = $this->container->userManager->getUser();
 
-		// If the user is a Super User, or has a global view privilege, we have no checks to make
-		if ($user->getPrivilege('panopticon.super') || $user->getPrivilege('panopticon.view'))
-		{
-			return;
-		}
-
-		// In any other case, get the list of groups for the user and limit listing sites visible to these groups
-		$groupPrivileges = $user->getGroupPrivileges();
-
-		if (empty($groupPrivileges))
-		{
-			// There are no groups the user belongs to. Therefore, the user can only see their own sites.
-			$query->where($query->quoteName('created_by') . ' = ' . $query->quote($user->getId()));
-
-			return;
-		}
-
-		// Filter out groups with read privileges
-		$groupPrivileges = array_filter(
-			$groupPrivileges,
-			fn($privileges) => in_array('panopticon.view', $privileges)
-		);
-
-		if (empty($groupPrivileges))
-		{
-			// There are no groups with read privileges the user belongs to. Therefore, the user can only see their own sites.
-			$query->where($query->quoteName('created_by') . ' = ' . $query->quote($user->getId()));
-
-			return;
-		}
-
-		// We allow the user to view their own sites
-		$clauses = [
-			$query->quoteName('created_by') . ' = ' . $query->quote($user->getId()),
-		];
-
-		// Basically: a bunch of JSON_CONTAINS(`config`, '1', '$.config.groups') with ORs between them
-		foreach (array_keys($groupPrivileges) as $gid)
-		{
-			$clauses[] = $query->jsonContains(
-				$query->quoteName('config'), $query->quote('"' . (int) $gid . '"'), $query->quote('$.config.groups')
-			);
-			$clauses[] = $query->jsonContains(
-				$query->quoteName('config'), $query->quote((int) $gid), $query->quote('$.config.groups')
-			);
-		}
-
-		$query->extendWhere('AND', $clauses, 'OR');
+		$this->container->accessPolicy->scopeSites($query, $user, $minimum, $alias);
 	}
 
 }

@@ -212,8 +212,13 @@ trait ACLTrait
 			'*'                                  => ['admin'],
 		],
 		'reports'       => [
-			// The reports browser aggregates action reports across all sites with no per-user scoping.
-			'*' => ['super'],
+			// Anyone may open the reports browser: the model limits it to the reports of the sites the user can view.
+			// Reports without a site are visible to Superusers only. Anything else stays Superuser-only.
+			''        => ['*'],
+			'default' => ['*'],
+			'browse'  => ['*'],
+			'main'    => ['*'],
+			'*'       => ['super'],
 		],
 		'selfupdate'    => [
 			'resumetasks' => ['super'],
