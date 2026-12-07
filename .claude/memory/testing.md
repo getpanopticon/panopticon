@@ -66,3 +66,32 @@ Assert against text translated through `$this->container->language`, not English
 **Why:** the full suite shares one container, and tests that switch the mail or UI language (e.g. to `de-DE`) can leave it switched, so English literals pass alone and fail in `composer test`. A `dispatch()` run after Controller tests can see request or session state, or model state, left behind by them, so a list renders empty or stale.
 
 **How to apply:** compute expected strings with `$language->text()` / `plural()`; see `tests/Integration/View/Extensions/SecurityFilterRenderTest.php` and `tests/Integration/View/Main/SecurityHighlightTest.php`. Run the new test alone and inside the full suite.
+
+## Running the PHPUnit suite on the remote test host
+
+Run it by hand on the host named by `e2e.docker.host`.
+
+**Why:** tests run remotely first, but only the browser tests have a harness (`remote.sh`); PHPUnit has none.
+
+**How to apply:** resolve that one property without opening the shared properties files:
+
+```bash
+. ../buildfiles/docker/e2e/remote/config.sh
+e2e_prop_lookup e2e.docker.host "$PWD" "$PWD"; echo "$E2E_PROP_VALUE"
+```
+
+1. Make a temporary directory on the host with `mktemp -d`.
+2. Send it `git ls-files`, the git-ignored files under `languages/` and `media/`, `version.php` and `vendor/` (with dev
+   dependencies), using `tar -czhf -` over SSH. Don't send `.env*` or `config.php`.
+3. On the host, create `tmp/`, `log/`, `cache/` and an `.env.test` with throwaway values (`.env.test.example` lists the
+   keys; `PANOPTICON_DBHOST` is the database container's network alias).
+4. Create a Docker network and start a `mariadb:11.4` container on it; wait until `healthcheck.sh --connect` succeeds.
+   The test bootstrap creates the schema.
+5. Run `docker run --rm --network … -v "$DIR:/w" -w /w --entrypoint php akeeba-e2e/php:8.3 vendor/bin/phpunit`.
+6. Remove the container, the network and the directory.
+
+Don't pass `-u` to `docker run`: Docker there is rootless, so the container's root is the host user, and any other UID
+gets "Could not open input file".
+
+Use `PANOPTICON_DBDRIVER=mysqli`, as `.env.test.example` does. A run with `pdomysql` is a useful extra check after
+changing code which compares database values (see `coding-conventions.md`).

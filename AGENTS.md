@@ -44,7 +44,7 @@ Project memory lives in `.claude/memory/`. Read the matching file before startin
 |------|---------------|
 | [`architecture.md`](.claude/memory/architecture.md) | Before changing MVC structure, DI, the task system, plugins, frontend build, database or configuration |
 | [`outbound-http.md`](.claude/memory/outbound-http.md) | Before writing any code that makes an HTTP request or opens an outbound connection |
-| [`coding-conventions.md`](.claude/memory/coding-conventions.md) | Before writing or reformatting PHP, SCSS, JS or JSON |
+| [`coding-conventions.md`](.claude/memory/coding-conventions.md) | Before writing or reformatting PHP, SCSS, JS or JSON, or comparing values read from the database |
 | [`testing.md`](.claude/memory/testing.md) | Before writing or running tests, or when PHPUnit is missing from `vendor/` |
 | [`browser-tests.md`](.claude/memory/browser-tests.md) | Before writing or running the Playwright browser tests (`tests/browser/`), or when one fails |
 | [`release-and-docker.md`](.claude/memory/release-and-docker.md) | Before a release, or before building, testing or publishing the Docker image |
