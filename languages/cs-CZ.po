@@ -13462,3 +13462,113 @@ msgstr "Všechny weby – čtenáři"
 msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_MANAGERS"
 msgid "All sites – managers"
 msgstr "Všechny weby – správci"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_HEAD"
+msgid "Panopticon 2.6.0 changed how permissions work"
+msgstr "Panopticon 2.6.0 změnil způsob fungování oprávnění"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BODY"
+msgid "Panopticon 2.6.0 replaced its permissions with Superuser, Self-serve, and Viewer or Manager groups, and converted your users and groups automatically. The users and groups below ended up with different access than before. Read <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> to learn more."
+msgstr "Panopticon 2.6.0 nahradil svá oprávnění skupinami Superuživatel, Samoobsluha a Čtenář nebo Správce a vaše uživatele i skupiny automaticky převedl. Níže uvedení uživatelé a skupiny mají nyní jiný přístup než dříve. Další informace najdete v <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a>."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_REPORTS"
+msgid "Viewers now also see the Site Reports of their sites."
+msgstr "Čtenáři nyní vidí také Zprávy o webech svých webů."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_USERS_HEAD"
+msgid "Users whose access changed"
+msgstr "Uživatelé, jejichž přístup se změnil"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_GROUPS_HEAD"
+msgid "Groups whose meaning changed"
+msgstr "Skupiny, jejichž význam se změnil"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_USER"
+msgid "User"
+msgstr "Uživatel"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_GROUP"
+msgid "Group"
+msgstr "Skupina"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_BEFORE"
+msgid "Before"
+msgstr "Dříve"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_NOW"
+msgid "Now"
+msgstr "Nyní"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_TODO"
+msgid "What to do"
+msgstr "Co dělat"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADMIN"
+msgid "Administration"
+msgstr "Administrace"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_VIEW"
+msgid "View"
+msgstr "Zobrazení"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_RUN"
+msgid "Execute"
+msgstr "Spouštění"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADDOWN"
+msgid "Add Own"
+msgstr "Přidání vlastních"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_EDITOWN"
+msgid "Edit Own"
+msgstr "Úprava vlastních"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOTHING"
+msgid "Nothing"
+msgstr "Nic"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOW_GROUPS"
+msgid "Groups: %s"
+msgstr "Skupiny: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADDOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Nemá přístup k webům, které přidal. Nastavte mu Samoobsluhu, nebo ho zařaďte do skupiny pro tyto weby."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_EDITOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Nemá přístup k webům, které přidal. Nastavte mu Samoobsluhu, nebo ho zařaďte do skupiny pro tyto weby."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADMIN_NO_ADD"
+msgid "Manages all sites, but can no longer add sites or change sites' groups. Make them Self-serve if they should add sites."
+msgstr "Spravuje všechny weby, ale už nemůže přidávat weby ani měnit skupiny webů. Nastavte mu Samoobsluhu, pokud má weby přidávat."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_GROUP_WIDENED"
+msgid "Their group now gives Manager access to its sites."
+msgstr "Jeho skupina nyní poskytuje přístup Správce ke svým webům."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BTN_DISMISS"
+msgid "Dismiss"
+msgstr "Zavřít"

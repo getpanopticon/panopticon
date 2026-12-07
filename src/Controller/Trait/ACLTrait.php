@@ -112,7 +112,8 @@ trait ACLTrait
 			'*' => ['super'],
 		],
 		'main'          => [
-			'*' => ['*'],
+			'dismisspermissionsnotice' => ['super'],
+			'*'                        => ['*'],
 		],
 		'mfamethod'     => [
 			'*' => ['*'],

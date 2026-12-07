@@ -13437,3 +13437,113 @@ msgstr "Todos los sitios – lectores"
 msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_MANAGERS"
 msgid "All sites – managers"
 msgstr "Todos los sitios – gestores"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_HEAD"
+msgid "Panopticon 2.6.0 changed how permissions work"
+msgstr "Panopticon 2.6.0 ha cambiado el funcionamiento de los permisos"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BODY"
+msgid "Panopticon 2.6.0 replaced its permissions with Superuser, Self-serve, and Viewer or Manager groups, and converted your users and groups automatically. The users and groups below ended up with different access than before. Read <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> to learn more."
+msgstr "Panopticon 2.6.0 ha sustituido sus permisos por Superusuario, Autoservicio y grupos de Lector o Gestor, y ha convertido automáticamente sus usuarios y grupos. Los usuarios y grupos que aparecen a continuación tienen ahora un acceso distinto al anterior. Lea <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> para saber más."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_REPORTS"
+msgid "Viewers now also see the Site Reports of their sites."
+msgstr "Los Lectores ahora también ven los Informes de sitio de sus sitios."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_USERS_HEAD"
+msgid "Users whose access changed"
+msgstr "Usuarios cuyo acceso ha cambiado"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_GROUPS_HEAD"
+msgid "Groups whose meaning changed"
+msgstr "Grupos cuyo significado ha cambiado"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_USER"
+msgid "User"
+msgstr "Usuario"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_GROUP"
+msgid "Group"
+msgstr "Grupo"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_BEFORE"
+msgid "Before"
+msgstr "Antes"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_NOW"
+msgid "Now"
+msgstr "Ahora"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_TODO"
+msgid "What to do"
+msgstr "Qué hacer"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADMIN"
+msgid "Administration"
+msgstr "Administración"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_VIEW"
+msgid "View"
+msgstr "Ver"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_RUN"
+msgid "Execute"
+msgstr "Ejecutar"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADDOWN"
+msgid "Add Own"
+msgstr "Añadir propios"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_EDITOWN"
+msgid "Edit Own"
+msgstr "Editar propios"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOTHING"
+msgid "Nothing"
+msgstr "Nada"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOW_GROUPS"
+msgid "Groups: %s"
+msgstr "Grupos: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADDOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "No tiene acceso a los sitios que añadió. Conviértalo en Autoservicio o inclúyalo en un grupo para esos sitios."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_EDITOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "No tiene acceso a los sitios que añadió. Conviértalo en Autoservicio o inclúyalo en un grupo para esos sitios."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADMIN_NO_ADD"
+msgid "Manages all sites, but can no longer add sites or change sites' groups. Make them Self-serve if they should add sites."
+msgstr "Gestiona todos los sitios, pero ya no puede añadir sitios ni cambiar los grupos de los sitios. Conviértalo en Autoservicio si debe añadir sitios."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_GROUP_WIDENED"
+msgid "Their group now gives Manager access to its sites."
+msgstr "Su grupo ahora concede acceso de Gestor a sus sitios."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BTN_DISMISS"
+msgid "Dismiss"
+msgstr "Descartar"

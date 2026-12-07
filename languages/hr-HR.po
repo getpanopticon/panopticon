@@ -13437,3 +13437,113 @@ msgstr "Sva web-mjesta – gledatelji"
 msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_MANAGERS"
 msgid "All sites – managers"
 msgstr "Sva web-mjesta – upravitelji"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_HEAD"
+msgid "Panopticon 2.6.0 changed how permissions work"
+msgstr "Panopticon 2.6.0 promijenio je način rada dopuštenja"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BODY"
+msgid "Panopticon 2.6.0 replaced its permissions with Superuser, Self-serve, and Viewer or Manager groups, and converted your users and groups automatically. The users and groups below ended up with different access than before. Read <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> to learn more."
+msgstr "Panopticon 2.6.0 zamijenio je svoja dopuštenja skupinama Superkorisnik, Samoposluživanje te Gledatelj ili Upravitelj i automatski je pretvorio vaše korisnike i skupine. Korisnici i skupine u nastavku sada imaju drukčiji pristup nego prije. Više pročitajte u <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a>."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_REPORTS"
+msgid "Viewers now also see the Site Reports of their sites."
+msgstr "Gledatelji sada vide i Izvješća o web-mjestima svojih web-mjesta."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_USERS_HEAD"
+msgid "Users whose access changed"
+msgstr "Korisnici kojima se pristup promijenio"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_GROUPS_HEAD"
+msgid "Groups whose meaning changed"
+msgstr "Skupine kojima se značenje promijenilo"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_USER"
+msgid "User"
+msgstr "Korisnik"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_GROUP"
+msgid "Group"
+msgstr "Skupina"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_BEFORE"
+msgid "Before"
+msgstr "Prije"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_NOW"
+msgid "Now"
+msgstr "Sada"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_TODO"
+msgid "What to do"
+msgstr "Što učiniti"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADMIN"
+msgid "Administration"
+msgstr "Administracija"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_VIEW"
+msgid "View"
+msgstr "Pregled"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_RUN"
+msgid "Execute"
+msgstr "Izvršavanje"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADDOWN"
+msgid "Add Own"
+msgstr "Dodavanje vlastitih"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_EDITOWN"
+msgid "Edit Own"
+msgstr "Uređivanje vlastitih"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOTHING"
+msgid "Nothing"
+msgstr "Ništa"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOW_GROUPS"
+msgid "Groups: %s"
+msgstr "Skupine: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADDOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Nema pristup web-mjestima koja je dodao. Postavite mu Samoposluživanje ili ga dodajte u skupinu za ta web-mjesta."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_EDITOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Nema pristup web-mjestima koja je dodao. Postavite mu Samoposluživanje ili ga dodajte u skupinu za ta web-mjesta."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADMIN_NO_ADD"
+msgid "Manages all sites, but can no longer add sites or change sites' groups. Make them Self-serve if they should add sites."
+msgstr "Upravlja svim web-mjestima, ali više ne može dodavati web-mjesta niti mijenjati skupine web-mjesta. Postavite mu Samoposluživanje ako treba dodavati web-mjesta."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_GROUP_WIDENED"
+msgid "Their group now gives Manager access to its sites."
+msgstr "Njegova skupina sada daje pristup Upravitelja svojim web-mjestima."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BTN_DISMISS"
+msgid "Dismiss"
+msgstr "Odbaci"

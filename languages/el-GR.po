@@ -13663,3 +13663,113 @@ msgstr "Όλοι οι ιστότοποι – θεατές"
 msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_MANAGERS"
 msgid "All sites – managers"
 msgstr "Όλοι οι ιστότοποι – διαχειριστές"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_HEAD"
+msgid "Panopticon 2.6.0 changed how permissions work"
+msgstr "Το Panopticon 2.6.0 άλλαξε τον τρόπο λειτουργίας των δικαιωμάτων"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BODY"
+msgid "Panopticon 2.6.0 replaced its permissions with Superuser, Self-serve, and Viewer or Manager groups, and converted your users and groups automatically. The users and groups below ended up with different access than before. Read <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> to learn more."
+msgstr "Το Panopticon 2.6.0 αντικατέστησε τα δικαιώματά του με τις ομάδες Υπερχρήστης, Αυτοεξυπηρέτηση και Θεατής ή Διαχειριστής, και μετέτρεψε αυτόματα τους χρήστες και τις ομάδες σας. Οι χρήστες και οι ομάδες παρακάτω έχουν πλέον διαφορετική πρόσβαση από πριν. Διαβάστε το <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> για περισσότερα."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_REPORTS"
+msgid "Viewers now also see the Site Reports of their sites."
+msgstr "Οι Θεατές βλέπουν πλέον και τις Αναφορές ιστότοπου των ιστότοπών τους."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_USERS_HEAD"
+msgid "Users whose access changed"
+msgstr "Χρήστες των οποίων η πρόσβαση άλλαξε"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_GROUPS_HEAD"
+msgid "Groups whose meaning changed"
+msgstr "Ομάδες των οποίων η σημασία άλλαξε"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_USER"
+msgid "User"
+msgstr "Χρήστης"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_GROUP"
+msgid "Group"
+msgstr "Ομάδα"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_BEFORE"
+msgid "Before"
+msgstr "Πριν"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_NOW"
+msgid "Now"
+msgstr "Τώρα"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_TODO"
+msgid "What to do"
+msgstr "Τι να κάνετε"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADMIN"
+msgid "Administration"
+msgstr "Διαχείριση"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_VIEW"
+msgid "View"
+msgstr "Προβολή"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_RUN"
+msgid "Execute"
+msgstr "Εκτέλεση"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADDOWN"
+msgid "Add Own"
+msgstr "Προσθήκη δικών του"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_EDITOWN"
+msgid "Edit Own"
+msgstr "Επεξεργασία δικών του"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOTHING"
+msgid "Nothing"
+msgstr "Τίποτα"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOW_GROUPS"
+msgid "Groups: %s"
+msgstr "Ομάδες: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADDOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Δεν έχει πρόσβαση στους ιστότοπους που πρόσθεσε. Ορίστε τον ως Αυτοεξυπηρέτηση ή προσθέστε τον σε μια ομάδα για αυτούς τους ιστότοπους."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_EDITOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Δεν έχει πρόσβαση στους ιστότοπους που πρόσθεσε. Ορίστε τον ως Αυτοεξυπηρέτηση ή προσθέστε τον σε μια ομάδα για αυτούς τους ιστότοπους."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADMIN_NO_ADD"
+msgid "Manages all sites, but can no longer add sites or change sites' groups. Make them Self-serve if they should add sites."
+msgstr "Διαχειρίζεται όλους τους ιστότοπους, αλλά δεν μπορεί πλέον να προσθέτει ιστότοπους ή να αλλάζει τις ομάδες των ιστότοπων. Ορίστε τον ως Αυτοεξυπηρέτηση αν πρέπει να προσθέτει ιστότοπους."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_GROUP_WIDENED"
+msgid "Their group now gives Manager access to its sites."
+msgstr "Η ομάδα του δίνει πλέον πρόσβαση Διαχειριστή στους ιστότοπούς της."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BTN_DISMISS"
+msgid "Dismiss"
+msgstr "Απόρριψη"

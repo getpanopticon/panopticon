@@ -576,6 +576,94 @@ class LegacyPermissionsMigration
 	}
 
 	/**
+	 * Returns the migration record, or NULL when there is none (e.g. a clean installation).
+	 *
+	 * @return  array|null
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function getRecord(): ?array
+	{
+		$db    = $this->container->db;
+		$query = $db->getQuery(true)
+			->select($db->quoteName('value'))
+			->from($db->quoteName('#__akeeba_common'))
+			->where($db->quoteName('key') . ' = ' . $db->quote(self::RECORD_KEY));
+
+		$raw = $db->setQuery($query)->loadResult();
+
+		if ($raw === null || $raw === false || $raw === '')
+		{
+			return null;
+		}
+
+		$record = json_decode((string) $raw, true);
+
+		return is_array($record) ? $this->loadRecordFrom($record) : null;
+	}
+
+	/**
+	 * Returns the record only when the upgrade notice must be shown: it exists, it has not been dismissed, and it has
+	 * at least one user or group entry.
+	 *
+	 * @return  array|null
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function getPendingNotice(): ?array
+	{
+		$record = $this->getRecord();
+
+		if ($record === null || !empty($record['dismissed']))
+		{
+			return null;
+		}
+
+		if (empty($record['users']) && empty($record['groups']))
+		{
+			return null;
+		}
+
+		return $record;
+	}
+
+	/**
+	 * Marks the record as dismissed. The data is kept for the log's sake.
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function dismiss(): void
+	{
+		$record = $this->getRecord();
+
+		if ($record === null || !empty($record['dismissed']))
+		{
+			return;
+		}
+
+		$record['dismissed'] = true;
+
+		$this->saveRecord($record);
+	}
+
+	/**
+	 * @param   array  $record  A decoded record
+	 *
+	 * @return  array  The record with every key present.
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private function loadRecordFrom(array $record): array
+	{
+		return array_merge([
+			'viewers_group_id'  => null,
+			'managers_group_id' => null,
+			'users'             => [],
+			'groups'            => [],
+			'created_on'        => null,
+			'dismissed'         => false,
+		], $record);
+	}
+
+	/**
 	 * @return  array  The migration record, with every key present.
 	 * @since   __DEPLOY_VERSION__
 	 */
