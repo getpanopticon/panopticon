@@ -18,7 +18,7 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  * API handler for GET /v1/site/:id/extension/:extId/downloadkey — read an extension's download key info.
  *
  * Returns the data verbatim per the master plan's no-redaction decision (§8); the existing UI
- * `Sites::dlkey()` already exposes the same fields to anyone holding `panopticon.admin`.
+ * `Sites::dlkey()` already exposes the same fields to anyone who may edit the site.
  *
  * @since  1.4.0
  */
@@ -29,7 +29,7 @@ class ExtensionDownloadKeyGet extends AbstractApiHandler
 		$this->requireScope(ApiScope::SitesExtensions);
 		$id    = $this->input->getInt('id', 0);
 		$extId = $this->input->getInt('extId', 0);
-		$site  = $this->getSiteWithPermission($id, 'admin');
+		$site  = $this->getEditableSite($id);
 		$user  = $this->container->userManager->getUser();
 
 		if ($site->cmsType() !== CMSType::JOOMLA)

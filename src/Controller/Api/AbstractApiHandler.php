@@ -378,6 +378,26 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	}
 
 	/**
+	 * Load a site by ID which the user may edit: Administration on it, or Edit Own as its creator.
+	 *
+	 * @param   int  $id  The site ID.
+	 *
+	 * @return  Site  The loaded site model.
+	 * @since   __DEPLOY_VERSION__
+	 */
+	protected function getEditableSite(int $id): Site
+	{
+		$site = $this->loadSite($id);
+
+		if (!$site->canEdit($this->container->userManager->getUser()))
+		{
+			$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
+		}
+
+		return $site;
+	}
+
+	/**
 	 * Load a site by ID for reading its information. Requires the `view` privilege on it, or being its creator.
 	 *
 	 * Do NOT use this for anything which changes the site; use getSiteWithPermission() instead.

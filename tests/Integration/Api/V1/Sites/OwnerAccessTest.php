@@ -12,6 +12,8 @@ namespace Akeeba\Panopticon\Tests\Integration\Api\V1\Sites;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Api\V1\Site\Add;
+use Akeeba\Panopticon\Controller\Api\V1\Site\ExtensionDownloadKeyGet;
+use Akeeba\Panopticon\Controller\Api\V1\Site\ExtensionDownloadKeySet;
 use Akeeba\Panopticon\Controller\Api\V1\Site\Modify;
 use Akeeba\Panopticon\Tests\Integration\Api\AbstractApiIntegrationTestCase;
 
@@ -78,5 +80,23 @@ class OwnerAccessTest extends AbstractApiIntegrationTestCase
 		);
 
 		$this->assertSame(403, $this->invokeHandler(Add::class)['status']);
+	}
+
+	public function testOwnersReadAndSetDownloadKeys(): void
+	{
+		$input = ['id' => $this->siteId, 'extId' => 42];
+
+		$this->loginAs($this->owner);
+		$this->assertSame(200, $this->invokeHandler(ExtensionDownloadKeyGet::class, $input)['status']);
+
+		// An unknown extension: gets past the permission check without calling the site
+		$this->setJsonRequestBody(['key' => 'abc']);
+		$response = $this->invokeHandler(ExtensionDownloadKeySet::class, ['id' => $this->siteId, 'extId' => 99]);
+		$this->assertSame('extension.not_found', $response['body']['code']);
+
+		$this->loginAs($this->stranger);
+		$this->assertSame(403, $this->invokeHandler(ExtensionDownloadKeyGet::class, $input)['status']);
+		$this->setJsonRequestBody(['key' => 'abc']);
+		$this->assertSame(403, $this->invokeHandler(ExtensionDownloadKeySet::class, $input)['status']);
 	}
 }
