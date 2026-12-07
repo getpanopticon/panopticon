@@ -66,6 +66,8 @@ Akeeba Panopticon 2.6.0
 # [LOW] A failed refresh after an automatic core update did not show as an error
 # [LOW] Disabling or enabling a half-finished task put it off until its next scheduled date
 # [LOW] The execution time test ran all over again after the server had cut it short [gh-1134]
+# [LOW] Setup wizard: a missing benchmark task was not reported; the page kept waiting for it
+# [LOW] Setup wizard: PHP warning on each progress check until the benchmark had started
 
 Akeeba Panopticon 2.5.0
 ================================================================================

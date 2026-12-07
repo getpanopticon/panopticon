@@ -543,8 +543,6 @@ class Setup extends Model
 			return $ret;
 		}
 
-		$ret->hasTask = true;
-
 		try
 		{
 			$query      = $db->getQuery(true)
@@ -560,9 +558,11 @@ class Setup extends Model
 			return $ret;
 		}
 
+		// The task is deleted once it has run, but its markers remain. The wizard must not report it as missing then.
+		$ret->hasTask  = !empty($taskObject) || !empty($tempValues);
 		$ret->started  = ($tempValues['maxexec.lasttick'] ?? 0) !== 0;
 		$ret->finished = ($tempValues['maxexec.done'] ?? 0) == 1;
-		$ret->elapsed  = (int)$tempValues['maxexec.lasttick'] ?? 0;
+		$ret->elapsed  = (int) ($tempValues['maxexec.lasttick'] ?? 0);
 
 		return $ret;
 	}
