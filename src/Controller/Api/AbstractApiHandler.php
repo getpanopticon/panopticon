@@ -321,6 +321,33 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	}
 
 	/**
+	 * Refuse a task type which users other than Super Users may not add or change.
+	 *
+	 * Only types which act on nothing but the task's own site (or, for `extensioninstall`, on sites checked by
+	 * guardTaskParams()) are allowed. All others act on other sites, or on Panopticon itself, so their task's site says
+	 * nothing about who may manage them. A new type is therefore for Super Users until listed here.
+	 *
+	 * @param   string  $type  The task type
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	protected function guardTaskType(string $type): void
+	{
+		$siteTypes = [
+			'actionsummaryemail', 'akeebabackup', 'corechecksums', 'extensioninstall', 'extensionsupdate',
+			'filescanner', 'joomlaupdate', 'pluginsupdate', 'updatesummaryemail', 'wordpressupdate',
+		];
+
+		if ($this->container->userManager->getUser()->getPrivilege('panopticon.super') || in_array($type, $siteTypes, true))
+		{
+			return;
+		}
+
+		$this->sendJsonError(403, 'Only Super Users may manage this type of task.', 'auth.forbidden');
+	}
+
+	/**
 	 * Load a site by ID, checking per-site ACL privileges.
 	 *
 	 * @param   int     $id         The site ID.

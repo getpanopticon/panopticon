@@ -68,6 +68,14 @@ class Modify extends AbstractApiHandler
 		$body       = $this->getJsonBody();
 		$updateData = [];
 
+		// Both what the task is now, and what it is to become
+		$this->guardTaskType((string) $model->type);
+
+		if (array_key_exists('type', $body))
+		{
+			$this->guardTaskType((string) $body['type']);
+		}
+
 		if (array_key_exists('params', $body))
 		{
 			$updateData['params'] = $this->guardTaskParams($body['params']);

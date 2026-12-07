@@ -23,6 +23,10 @@ still protects you if some creation route skips the guard.
 non-super users, and the task only accepts files inside `APATH_CACHE/extension_install`. Never act on a path from task
 params without confining it to the folder your own code writes to.
 
+**Task types:** non-super users may only add or change the types listed in `guardTaskType()`, which act on the task's own
+site. Directors, refreshers and system tasks take their sites from `params.ids` (all sites when empty) or act on
+Panopticon itself. Add a new type to that list only if it cannot reach beyond `site_id`.
+
 ## Decided on purpose
 
 - `guardTaskParams()` forces `initiating_user` only when `sites` or `initiating_user` is present. Forcing it for every

@@ -13,11 +13,8 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Api\V1\Task\Add;
 use Akeeba\Panopticon\Controller\Api\V1\Task\Modify;
-use Akeeba\Panopticon\Library\Task\CallbackInterface;
-use Akeeba\Panopticon\Library\Task\Status;
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Tests\Integration\Api\AbstractApiIntegrationTestCase;
-use Awf\Registry\Registry;
 
 /**
  * A non-super user who administers one site must not be able to point a task's `params.sites` at other sites, nor
@@ -41,24 +38,6 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 
 		$db = $this->container->db;
 		$db->setQuery($db->getQuery(true)->delete($db->quoteName('#__tasks')))->execute();
-
-		$this->container->taskRegistry->add('test_authority', new class implements CallbackInterface
-		{
-			public function __invoke(object $task, Registry $storage): int
-			{
-				return Status::OK->value;
-			}
-
-			public function getTaskType(): string
-			{
-				return 'test_authority';
-			}
-
-			public function getDescription(): string
-			{
-				return 'Test params authority callback';
-			}
-		});
 
 		$db->setQuery(
 			$db->getQuery(true)
@@ -125,7 +104,7 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 		$this->setJsonRequestBody(
 			[
 				'site_id'         => $this->ownSiteId,
-				'type'            => 'test_authority',
+				'type'            => 'extensioninstall',
 				'cron_expression' => '@daily',
 				'params'          => $params,
 			]
@@ -143,6 +122,59 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 
 		$this->assertSame(403, $response['status']);
 		$this->assertSame('auth.forbidden', $response['body']['code']);
+	}
+
+	public static function serverWideTypeProvider(): array
+	{
+		return [
+			['joomlaupdatedirector'], ['wordpressupdatedirector'], ['extensionupdatesdirector'],
+			['pluginupdatesdirector'], ['refreshsiteinfo'], ['databasebackup'], ['sendmail'],
+		];
+	}
+
+	/**
+	 * These types ignore the task's site: they act on other sites, or on Panopticon itself.
+	 *
+	 * @dataProvider serverWideTypeProvider
+	 */
+	public function testOnlySuperUsersMayAddServerWideTasks(string $type): void
+	{
+		$body = ['site_id' => $this->ownSiteId, 'type' => $type, 'cron_expression' => '@daily'];
+
+		$this->loginAs($this->adminId);
+		$this->setJsonRequestBody($body);
+		$response = $this->invokeHandler(Add::class);
+
+		$this->assertSame(403, $response['status']);
+		$this->assertSame('auth.forbidden', $response['body']['code']);
+
+		$this->loginAs($this->otherUserId);
+		$this->setJsonRequestBody($body);
+
+		$this->assertSame(201, $this->invokeHandler(Add::class)['status']);
+	}
+
+	public function testATaskCannotBeTurnedIntoAServerWideOne(): void
+	{
+		$taskId = (int) $this->add([])['body']['data']['id'];
+
+		$this->setJsonRequestBody(['type' => 'joomlaupdatedirector']);
+
+		$this->assertSame(403, $this->invokeHandler(Modify::class, ['id' => $taskId])['status']);
+	}
+
+	public function testAServerWideTaskOnTheUsersSiteCannotBeChanged(): void
+	{
+		$this->loginAs($this->otherUserId);
+		$this->setJsonRequestBody(
+			['site_id' => $this->ownSiteId, 'type' => 'joomlaupdatedirector', 'cron_expression' => '@daily']
+		);
+		$taskId = (int) $this->invokeHandler(Add::class)['body']['data']['id'];
+
+		$this->loginAs($this->adminId);
+		$this->setJsonRequestBody(['params' => ['force' => true]]);
+
+		$this->assertSame(403, $this->invokeHandler(Modify::class, ['id' => $taskId])['status']);
 	}
 
 	public function testAddRejectsSitesTheUserDoesNotAdminister(): void
@@ -177,7 +209,7 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 		$this->setJsonRequestBody(
 			[
 				'site_id'         => $this->ownSiteId,
-				'type'            => 'test_authority',
+				'type'            => 'extensioninstall',
 				'cron_expression' => '@daily',
 				'params'          => ['sites' => [$this->otherSiteId], 'initiating_user' => $this->adminId],
 			]

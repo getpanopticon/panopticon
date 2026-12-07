@@ -79,6 +79,8 @@ class Add extends AbstractApiHandler
 			$this->sendJsonError(400, 'Missing required field: cron_expression', 'validation.bad_request');
 		}
 
+		$this->guardTaskType((string) $body['type']);
+
 		/** @var TaskModel $model */
 		$model = $this->container->mvcFactory->makeTempModel('Task');
 
