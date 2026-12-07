@@ -7,6 +7,7 @@
 
 namespace Akeeba\Panopticon\Task\Trait;
 
+use Awf\Registry\Registry;
 
 defined('AKEEBA') || die;
 
@@ -14,6 +15,12 @@ trait SiteNotificationEmailTrait
 {
 	protected function getSiteNotificationEmails(?object $siteConfig): array
 	{
+		// Site::getConfig() returns a Registry, which has no `config` property to read
+		if ($siteConfig instanceof Registry)
+		{
+			$siteConfig = $siteConfig->toObject();
+		}
+
 		$addresses = array_map(
 			function (string $item)
 			{

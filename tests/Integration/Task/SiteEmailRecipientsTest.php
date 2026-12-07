@@ -148,6 +148,32 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		$this->assertNotContains($viewer->getEmail(), $recipients, 'View-only member' . $this->dumpLog());
 	}
 
+	public function testUpdateSummaryReachesTheSitesCcAddresses(): void
+	{
+		$super = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
+		$site  = $this->createSite(
+			[
+				'config' => json_encode(
+					[
+						'config' => ['core_update' => ['email' => ['cc' => 'John Doe <john@example.test>']]],
+						'core'   => [
+							'canUpgrade' => true,
+							'current'    => ['version' => '5.0.0'],
+							'latest'     => ['version' => '5.0.1'],
+						],
+					]
+				),
+			]
+		);
+
+		$recipients = $this->runTaskAndSendMail(
+			UpdateSummaryEmail::class, (int) $site->getId(), new Registry()
+		);
+
+		$this->assertContains($super->getEmail(), $recipients, 'Super User' . $this->dumpLog());
+		$this->assertContains('john@example.test', $recipients, 'CC address' . $this->dumpLog());
+	}
+
 	public function testReportWithEmailGroupsReachesMembersWithStringGroupIds(): void
 	{
 		$groupId = $this->createGroup(['panopticon.view']);

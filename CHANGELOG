@@ -36,6 +36,7 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] A plugin or user_code registering its own task at startup made all built-in tasks disappear
 # [LOW] Site emails had an empty To address; emails with only CC addresses to go to were not sent
 # [LOW] CC addresses written as Name <address> lost their last character, so the email never arrived
+# [LOW] Scheduled Update Summary emails were not sent to the site's CC addresses
 # [LOW] Saving a Download Key to an unreachable site showed a PHP type error instead of the reason
 # [LOW] Russian, Swedish: some messages were missing a closing quotation mark
 # [LOW] Sites list: on MariaDB, the "no core updates" filter left out some up-to-date sites [gh-1119]

@@ -12,6 +12,7 @@ namespace Akeeba\Panopticon\Tests\Unit\Task;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Task\Trait\SiteNotificationEmailTrait;
+use Awf\Registry\Registry;
 use PHPUnit\Framework\TestCase;
 
 class SiteNotificationEmailTraitTest extends TestCase
@@ -49,9 +50,26 @@ class SiteNotificationEmailTraitTest extends TestCase
 		$this->assertSame([], $this->parse('John Doe <>'));
 	}
 
+	/**
+	 * Site::getConfig(), which the Update Summary passes along, returns a Registry.
+	 */
+	public function testCcIsReadFromARegistry(): void
+	{
+		$config = new Registry(['config' => ['core_update' => ['email' => ['cc' => 'a@example.test']]]]);
+
+		$this->assertSame([['a@example.test', '']], $this->parser()->parse($config));
+	}
+
 	private function parse(?string $cc): array
 	{
-		$parser = new class {
+		return $this->parser()->parse(
+			(object) ['config' => (object) ['core_update' => (object) ['email' => (object) ['cc' => $cc]]]]
+		);
+	}
+
+	private function parser(): object
+	{
+		return new class {
 			use SiteNotificationEmailTrait;
 
 			public function parse(?object $config): array
@@ -59,9 +77,5 @@ class SiteNotificationEmailTraitTest extends TestCase
 				return $this->getSiteNotificationEmails($config);
 			}
 		};
-
-		return $parser->parse(
-			(object) ['config' => (object) ['core_update' => (object) ['email' => (object) ['cc' => $cc]]]]
-		);
 	}
 }
