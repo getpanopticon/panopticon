@@ -2,6 +2,9 @@
 
 Do not change what a privilege means, or what an action needs, without asking the maintainer.
 
+This describes what the code does now. Version 2.6.0 replaces this model: see `permissions-2.6.0.md`, and read it before
+any work on permissions which is meant to last past 2.6.0.
+
 **Decided** below means the maintainer confirmed the rule (2026-12-07). **Current** means it is only what the code does
 today: follow it, but do not cite it as intended, and ask when it gets in the way.
 
@@ -25,7 +28,7 @@ Valid names: `super`, `admin`, `view`, `run`, `addown`, `editown` (prefixed `pan
 | `editown` | Self-Manage    | See below                                  | globally               |
 
 - Only `super` implies other privileges. **`admin` does not include `run`**, nor the other way around.
-- The UI name was "Edit Own" until 2.5.1. The identifier stays `panopticon.editown`: it is stored in user records and
+- The UI name was "Edit Own" up to 2.5.0. The identifier stays `panopticon.editown`: it is stored in user records and
   used by CLI scripts and API clients.
 - **Self-Manage** applies only to sites the user created (`created_by`), and only if they hold the privilege. On those sites
   it allows **editing the site** and includes **`view`** and **`run`**. It does not include `admin`, so no deleting, publishing or

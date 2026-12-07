@@ -54,6 +54,7 @@ Project memory lives in `.claude/memory/`. Read the matching file before startin
 | [`awf-blade-syntax.md`](.claude/memory/awf-blade-syntax.md) | Before writing or reviewing any `.blade.php` template |
 | [`task-callbacks.md`](.claude/memory/task-callbacks.md) | Before writing or changing a callback in `src/Task/` |
 | [`permissions.md`](.claude/memory/permissions.md) | Before writing or changing any privilege check, or any action, button or API route which needs one |
+| [`permissions-2.6.0.md`](.claude/memory/permissions-2.6.0.md) | Before planning, implementing, testing or documenting the 2.6.0 permissions model, or writing its migration or release notes |
 | [`task-params-authority.md`](.claude/memory/task-params-authority.md) | Before adding a task type that targets sites or users from its params, or changing the task API's `params` handling |
 | [`schema-migrations.md`](.claude/memory/schema-migrations.md) | Before editing `src/schema/mysql.xml` or writing any migration |
 | [`language-files.md`](.claude/memory/language-files.md) | Before adding, changing or translating any language string, or touching `LanguageTools` |
