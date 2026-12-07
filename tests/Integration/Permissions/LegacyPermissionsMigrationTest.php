@@ -83,7 +83,7 @@ class LegacyPermissionsMigrationTest extends AbstractIntegrationTestCase
 	/**
 	 * Create a legacy group: privileges as given, role NULL.
 	 */
-	private function legacyGroup(array $privileges, string $title = null): int
+	private function legacyGroup(array $privileges, ?string $title = null): int
 	{
 		$db     = $this->container->db;
 		$title ??= 'Legacy ' . bin2hex(random_bytes(4));
