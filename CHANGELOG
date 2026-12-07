@@ -13,6 +13,7 @@ Akeeba Panopticon 2.6.0
 + Option to send one email per recipient instead of one email to undisclosed recipients [gh-1132]
 ~ The Edit Own privilege is now called Self-Manage; on your own sites it also gives View and Execute
 ~ Upgraded web-token/jwt-library, used for Web Push notifications, to 4.3.1 (security fixes)
+# [CRITICAL] Any logged-in user could change another user's password, email and name, even a Superuser's
 # [CRITICAL] Extension installation accepted any file; on some web servers an uploaded PHP file could be run
 # [CRITICAL] Site administrators could read and delete any file on the server through the JSON API
 # [HIGH] JSON API, MCP server: only Super Users could read or refresh a site, despite View permission [gh-1122]
