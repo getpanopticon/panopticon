@@ -1896,30 +1896,10 @@ class Sites extends DataController
 
 			// Handle array config keys that may be absent from POST when empty (multi-select with no selection)
 			$rawEmailLogGroups = $data['config']['config.core_update.email_log_groups'] ?? null;
-			$emailLogGroups    = $rawEmailLogGroups === null
-				? []
-				: array_values(array_filter(\Awf\Utils\ArrayHelper::toInteger((array) $rawEmailLogGroups)));
+			$emailLogGroups    = SiteModel::filterEmailLogGroupsFor($user, $rawEmailLogGroups, $storedLogGroups, $groups);
 
-			if (!$canAssign)
-			{
-				// The form only offers the site's own groups to anyone but a Superuser. Accept nothing else, and keep
-				// the groups a Superuser chose which the form did not show.
-				$offered        = array_values(array_filter(array_map('intval', $groups)));
-				$emailLogGroups = array_values(array_unique(array_merge(
-					array_intersect($emailLogGroups, $offered),
-					array_diff($storedLogGroups, $offered)
-				)));
-			}
-
-			if ($rawEmailLogGroups !== null || !empty($emailLogGroups))
-			{
-				$config->set('config.core_update.email_log_groups', $emailLogGroups);
-			}
-			else
-			{
-				// Key absent from POST → user cleared the selection → fall back to global setting
-				$config->set('config.core_update.email_log_groups', null);
-			}
+			// NULL: the key is absent from POST and nothing is kept → user cleared the selection → global setting
+			$config->set('config.core_update.email_log_groups', $emailLogGroups);
 
 			// Apply the config parameters
 			$data['config'] = $config->toString('JSON');

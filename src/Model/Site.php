@@ -549,6 +549,43 @@ class Site extends DataModel
 	}
 
 	/**
+	 * The groups which receive the log files, as a user is allowed to store them.
+	 *
+	 * Superusers may store any group. Everyone else may choose only among the groups of the site (the only ones the form
+	 * offers them), and what a Superuser stored beyond those is kept.
+	 *
+	 * @param   User   $user              The user who saves the site
+	 * @param   mixed  $posted            The groups they sent; NULL when they sent nothing
+	 * @param   array  $storedLogGroups   The groups stored before their data was applied
+	 * @param   array  $siteGroups        The groups of the site, before their data was applied
+	 *
+	 * @return  array|null  The groups to store; NULL when there is nothing to store (fall back to the global setting)
+	 */
+	public static function filterEmailLogGroupsFor(
+		User $user, mixed $posted, array $storedLogGroups, array $siteGroups
+	): ?array
+	{
+		$clean = fn(mixed $list): array => array_values(
+			array_unique(array_filter(ArrayHelper::toInteger(is_array($list) ? $list : (array) $list)))
+		);
+
+		$sentNothing = $posted === null;
+		$posted      = $sentNothing ? [] : $clean($posted);
+
+		if (!$user->canChangeSiteGroupsOrOwner())
+		{
+			$offered = $clean($siteGroups);
+			$posted  = array_values(array_unique(array_merge(
+				array_intersect($posted, $offered),
+				array_diff($clean($storedLogGroups), $offered)
+			)));
+		}
+
+		// Nothing sent, and nothing a Superuser stored which must be kept: no list
+		return $posted === [] && $sentNothing ? null : $posted;
+	}
+
+	/**
 	 * Apply an API payload to this model and save it.
 	 *
 	 * This is the DRY-equivalent of `Controller\Sites::applySave()` minus all HTTP coupling
@@ -592,6 +629,9 @@ class Site extends DataModel
 		$config = $isAdd ? new Registry() : $this->getConfig();
 		$groups = (array) ($config->get('config.groups', []) ?: []);
 
+		// What the site had stored as groups which receive the log files, before the payload is applied
+		$storedLogGroups = (array) ($config->get('config.core_update.email_log_groups', []) ?: []);
+
 		if (isset($payload['config']) && is_array($payload['config']))
 		{
 			foreach ($payload['config'] as $key => $value)
@@ -625,6 +665,16 @@ class Site extends DataModel
 			{
 				throw new RuntimeException('Only Superusers may change the groups of a site.', 403);
 			}
+		}
+
+		// Same rule as the site form, however the payload names the key (flat, or inside a node it replaces)
+		$logGroups = self::filterEmailLogGroupsFor(
+			$apiUser, $config->get('config.core_update.email_log_groups'), $storedLogGroups, $groups
+		);
+
+		if ($logGroups !== null || $config->get('config.core_update.email_log_groups') !== null)
+		{
+			$config->set('config.core_update.email_log_groups', $logGroups);
 		}
 
 		$data = [];
