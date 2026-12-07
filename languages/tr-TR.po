@@ -7535,6 +7535,16 @@ msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
 msgid "Inline Images in Email"
 msgstr "E-postada Satır İçi Görüntüler"
 
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT"
+msgid "Emails with several recipients"
+msgstr "Birden fazla alıcılı e-postalar"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT_HELP"
+msgid "Recipients never see each other\'s address. Send individual emails if your mail server rejects messages to <code>undisclosed-recipients:;</code>, but be aware that it may limit how many emails you can send. Individual emails to dozens of recipients might cause a PHP timeout."
+msgstr "Alıcılar birbirlerinin adresini asla görmez. E-posta sunucunuz <code>undisclosed-recipients:;</code> adresine gönderilen iletileri reddediyorsa ayrı ayrı e-posta gönderin; ancak sunucunun gönderebileceğiniz e-posta sayısını sınırlayabileceğini unutmayın. Onlarca alıcıya ayrı ayrı e-posta göndermek PHP zaman aşımına neden olabilir."
+
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAILER"
 msgid "Mail Handler"
 msgstr "Posta İşleyicisi"
@@ -8102,6 +8112,16 @@ msgstr "Posta Gönderimi"
 msgctxt "PANOPTICON_SYSCONFIG_OPT_MAILER_SMTP"
 msgid "SMTP"
 msgstr "SMTP"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_INDIVIDUAL"
+msgid "One email per recipient"
+msgstr "Alıcı başına bir e-posta"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_UNDISCLOSED"
+msgid "One email to undisclosed recipients"
+msgstr "Gizli alıcılara tek e-posta"
 
 msgctxt "PANOPTICON_SYSCONFIG_OPT_SMTPSECURE_NONE"
 msgid "None"

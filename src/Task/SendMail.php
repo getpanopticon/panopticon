@@ -127,7 +127,7 @@ class SendMail extends AbstractCallback
 				);
 			}
 
-			// Whoever comes first in a batch is the recipient, the rest are BCC; empty addresses must not get either role
+			// An empty address must not count towards the number of recipients
 			$recipients = $this->removeEmptyAddresses($recipients);
 
 			if (empty($recipients) && empty($cc))
@@ -356,24 +356,48 @@ class SendMail extends AbstractCallback
 				$mailer->addAttachment($attachment, basename($attachment), 'base64', 'text/plain');
 			}
 
-			$firstRecipient = true;
+			$this->sendToRecipients($mailer, $recipients, $template, $siteId);
+		}
+	}
 
-			foreach ($recipients as $recipient)
+	/**
+	 * Send a prepared message without showing any recipient the address of another.
+	 *
+	 * A lone recipient is addressed directly. Several of them either all get blind copies of one message, which PHPMailer
+	 * then addresses to "undisclosed-recipients:;", or one message each, depending on the mail_multi_recipient option.
+	 *
+	 * @param   object    $mailer      The mailer, with its subject, body and attachments already set up
+	 * @param   array     $recipients  [[email, name], ...]
+	 * @param   string    $template    Mail template key, for log messages
+	 * @param   int|null  $siteId      Site ID for log messages (null for system-level emails)
+	 */
+	private function sendToRecipients(object $mailer, array $recipients, string $template, ?int $siteId): void
+	{
+		// PHPMailer ignores repeated addresses within a message, not across messages
+		$unique = [];
+
+		foreach ($recipients as $recipient)
+		{
+			$unique[strtolower(trim((string) $recipient[0]))] ??= $recipient;
+		}
+
+		$individually = $this->getContainer()->appConfig->get('mail_multi_recipient', 'undisclosed') === 'individual';
+		$messages     = $individually ? array_chunk($unique, 1) : [array_values($unique)];
+
+		// All messages of this batch go over the same SMTP connection
+		$mailer->SMTPKeepAlive = count($messages) > 1;
+
+		foreach ($messages as $message)
+		{
+			$mailer->clearAllRecipients();
+
+			$method = count($message) === 1 ? 'addRecipient' : 'addBCC';
+
+			foreach ($message as [$email, $name])
 			{
-				[$email, $name] = $recipient;
-
-				if ($firstRecipient)
-				{
-					$firstRecipient = false;
-					$mailer->addRecipient($email, $name);
-				}
-				else
-				{
-					$mailer->addBCC($email, $name);
-				}
+				$mailer->{$method}($email, $name);
 			}
 
-			// Send the email
 			try
 			{
 				$mailer->Send();
@@ -395,5 +419,7 @@ class SendMail extends AbstractCallback
 				);
 			}
 		}
+
+		$mailer->smtpClose();
 	}
 }

@@ -334,3 +334,6 @@ upload (verb) | prenijeti |
 download URL | URL za preuzimanje |
 host / hosting provider | davatelj usluge hostinga |
 PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
+recipient | primatelj |
+undisclosed recipients | skriveni primatelji | The To line undisclosed-recipients:; is kept verbatim
+mail server | poslužitelj e-pošte |

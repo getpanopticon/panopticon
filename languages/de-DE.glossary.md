@@ -297,3 +297,6 @@ upload (verb) | hochladen |
 download URL | Download-URL |
 host / hosting provider | Hoster |
 PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
+recipient | Empfänger |
+undisclosed recipients | verborgene Empfänger | The To line undisclosed-recipients:; is kept verbatim
+mail server | Mailserver |

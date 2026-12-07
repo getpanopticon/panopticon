@@ -89,6 +89,7 @@ trait DefaultConfigurationTrait
 			'mail_online'              => false,
 			'immediate_email'          => true,
 			'mail_inline_images'       => false,
+			'mail_multi_recipient'     => 'undisclosed',
 			'mailer'                   => 'mail',
 			'mailfrom'                 => '',
 			'fromname'                 => 'Panopticon',
@@ -158,6 +159,7 @@ trait DefaultConfigurationTrait
 			'dbhost' => array_filter(['localhost', '127.0.0.1', $this->get('dbhost')]),
 			'user_registration' => ['disabled', 'admin', 'self'],
 			'captcha_provider' => ['altcha', 'none', 'recaptcha_invisible', 'hcaptcha'],
+			'mail_multi_recipient' => ['undisclosed', 'individual'],
 			'user_registration_activation_days' => [1, 3, 5, 7, 14, 30],
 			'user_registration_activation_tries' => [1, 3, 5, 10],
 			'default' => [],
@@ -241,6 +243,9 @@ trait DefaultConfigurationTrait
 			'log_rotate_files' => fn($x) => $this->validateInteger($x, 3, 0, 100),
 			'dbcharset' => fn($x) => $this->validatePresetValues($x, 'utf8mb4', ['utf8mb4',]),
 			'mailer' => fn($x) => $this->validatePresetValues($x, 'mail', ['mail', 'sendmail', 'smtp']),
+			'mail_multi_recipient' => fn($x) => $this->validatePresetValues(
+				$x, 'undisclosed', ['undisclosed', 'individual']
+			),
 			'smtpport' => fn($x) => $this->validateInteger($x, 25, 1, 65535),
 			'dbbackup_maxfiles' => fn($x) => $this->validateInteger($x, 15, 1, 730),
 			'user_registration' => fn($x) => $this->validatePresetValues(

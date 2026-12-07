@@ -7370,6 +7370,16 @@ msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
 msgid "Inline Images in Email"
 msgstr "Inline obrázky v emailu"
 
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT"
+msgid "Emails with several recipients"
+msgstr "E-maily s více příjemci"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT_HELP"
+msgid "Recipients never see each other\'s address. Send individual emails if your mail server rejects messages to <code>undisclosed-recipients:;</code>, but be aware that it may limit how many emails you can send. Individual emails to dozens of recipients might cause a PHP timeout."
+msgstr "Příjemci nikdy nevidí adresy ostatních. Pokud váš poštovní server odmítá zprávy pro <code>undisclosed-recipients:;</code>, posílejte jednotlivé e-maily. Počítejte ale s tím, že server může omezovat počet e-mailů, které můžete odeslat. Jednotlivé e-maily desítkám příjemců mohou způsobit vypršení časového limitu PHP."
+
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAILER"
 msgid "Mail Handler"
 msgstr "Handler emailu"
@@ -7777,6 +7787,16 @@ msgstr "Sendmail"
 msgctxt "PANOPTICON_SYSCONFIG_OPT_MAILER_SMTP"
 msgid "SMTP"
 msgstr "SMTP"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_INDIVIDUAL"
+msgid "One email per recipient"
+msgstr "Jeden e-mail každému příjemci"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_UNDISCLOSED"
+msgid "One email to undisclosed recipients"
+msgstr "Jeden e-mail skrytým příjemcům"
 
 msgctxt "PANOPTICON_SYSCONFIG_OPT_SMTPSECURE_NONE"
 msgid "None"

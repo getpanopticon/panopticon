@@ -6938,6 +6938,16 @@ msgid "Inline Images in Email"
 msgstr "Immagini inline nell\'email"
 
 #, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT"
+msgid "Emails with several recipients"
+msgstr "Email con più destinatari"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT_HELP"
+msgid "Recipients never see each other\'s address. Send individual emails if your mail server rejects messages to <code>undisclosed-recipients:;</code>, but be aware that it may limit how many emails you can send. Individual emails to dozens of recipients might cause a PHP timeout."
+msgstr "I destinatari non vedono mai gli indirizzi degli altri. Invia email singole se il tuo server di posta rifiuta i messaggi indirizzati a <code>undisclosed-recipients:;</code>, ma tieni presente che potrebbe limitare il numero di email che puoi inviare. Le email singole a decine di destinatari potrebbero causare un timeout di PHP."
+
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAILER"
 msgid "Mail Handler"
 msgstr "Gestore email"
@@ -7291,6 +7301,16 @@ msgstr "Sendmail"
 msgctxt "PANOPTICON_SYSCONFIG_OPT_MAILER_SMTP"
 msgid "SMTP"
 msgstr "SMTP"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_INDIVIDUAL"
+msgid "One email per recipient"
+msgstr "Un'email per destinatario"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_UNDISCLOSED"
+msgid "One email to undisclosed recipients"
+msgstr "Un'unica email a destinatari nascosti"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_OPT_SMTPSECURE_NONE"

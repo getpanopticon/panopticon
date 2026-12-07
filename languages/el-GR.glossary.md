@@ -331,3 +331,6 @@ package file | αρχείο πακέτου |
 upload (verb) | μεταφόρτωση |
 download URL | URL λήψης |
 PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
+recipient | παραλήπτης |
+undisclosed recipients | μη εμφανιζόμενοι παραλήπτες | The To line undisclosed-recipients:; is kept verbatim
+mail server | διακομιστής αλληλογραφίας |

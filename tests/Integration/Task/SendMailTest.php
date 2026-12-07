@@ -43,7 +43,11 @@ class SendMailTest extends AbstractIntegrationTestCase
 
 	private mixed $originalQueueFactory = null;
 
+	private mixed $originalMultiRecipient = null;
+
 	private ArrayObject $mailLog;
+
+	private ArrayObject $closedConnections;
 
 	protected function setUp(): void
 	{
@@ -56,10 +60,15 @@ class SendMailTest extends AbstractIntegrationTestCase
 		$this->originalMailer = $this->container->mailer;
 		unset($this->container['mailer']);
 		$this->container['mailer'] = $this->makeSpyMailer($this->mailLog);
+
+		$this->originalMultiRecipient = $this->container->appConfig->get('mail_multi_recipient', 'undisclosed');
+		$this->container->appConfig->set('mail_multi_recipient', 'undisclosed');
 	}
 
 	protected function tearDown(): void
 	{
+		$this->container->appConfig->set('mail_multi_recipient', $this->originalMultiRecipient);
+
 		// Restore the real services on the shared container singleton.
 		if ($this->originalMailer !== null)
 		{
@@ -91,7 +100,7 @@ class SendMailTest extends AbstractIntegrationTestCase
 		$task->__invoke((object) [], new Registry());
 
 		$this->assertCount(1, $this->mailLog, 'The system-level (null siteId) email must be sent.');
-		$this->assertSame($user->getEmail(), $this->mailLog[0]['to']);
+		$this->assertSame([$user->getEmail()], $this->mailLog[0]['to']);
 	}
 
 	public function testInvokeSendsSiteScopedEmailWithIntegerSiteId(): void
@@ -105,7 +114,7 @@ class SendMailTest extends AbstractIntegrationTestCase
 		$task->__invoke((object) [], new Registry());
 
 		$this->assertCount(1, $this->mailLog, 'The site-scoped (integer siteId) email must be sent.');
-		$this->assertSame($user->getEmail(), $this->mailLog[0]['to']);
+		$this->assertSame([$user->getEmail()], $this->mailLog[0]['to']);
 	}
 
 	/**
@@ -144,7 +153,7 @@ class SendMailTest extends AbstractIntegrationTestCase
 	}
 
 	/**
-	 * Empty addresses are dropped, so the first real address is the recipient and the rest are BCC.
+	 * Empty addresses are dropped. A lone address is the recipient; several of them are all BCC.
 	 *
 	 * @dataProvider addressProvider
 	 */
@@ -159,8 +168,72 @@ class SendMailTest extends AbstractIntegrationTestCase
 		(new SendMail($this->container))((object) [], new Registry());
 
 		$this->assertCount(1, $this->mailLog);
-		$this->assertSame($expected[0], $this->mailLog[0]['to']);
-		$this->assertSame($expected, $this->mailLog[0]['all']);
+		$this->assertSame(count($expected) === 1 ? $expected : [], $this->mailLog[0]['to']);
+		$this->assertSame(count($expected) === 1 ? [] : $expected, $this->mailLog[0]['bcc']);
+	}
+
+	/**
+	 * gh-1132: nobody's address may be visible to the other recipients.
+	 */
+	public function testSeveralRecipientsAreAllBlindCopies(): void
+	{
+		$this->invokeSendLanguageBatches(new SendMail($this->container), $this->threeRecipients(), null);
+
+		$this->assertCount(1, $this->mailLog);
+		$this->assertSame([], $this->mailLog[0]['to']);
+		$this->assertSame(['a@example.test', 'b@example.test', 'c@example.test'], $this->mailLog[0]['bcc']);
+	}
+
+	public function testIndividualModeSendsOneEmailPerRecipientOverOneConnection(): void
+	{
+		$this->container->appConfig->set('mail_multi_recipient', 'individual');
+
+		$this->invokeSendLanguageBatches(new SendMail($this->container), $this->threeRecipients(), null);
+
+		$this->assertSame(
+			[['a@example.test'], ['b@example.test'], ['c@example.test']],
+			array_column($this->mailLog->getArrayCopy(), 'to')
+		);
+		$this->assertSame([[], [], []], array_column($this->mailLog->getArrayCopy(), 'bcc'));
+		$this->assertSame([true, true, true], array_column($this->mailLog->getArrayCopy(), 'keepAlive'));
+		$this->assertSame(1, $this->closedConnections->count());
+	}
+
+	public function testIndividualModeCarriesOnAfterAFailedRecipient(): void
+	{
+		$this->container->appConfig->set('mail_multi_recipient', 'individual');
+
+		$recipients = ['en-GB' => [['a@example.test', ''], ['fail@example.test', ''], ['c@example.test', '']]];
+
+		$this->invokeSendLanguageBatches(new SendMail($this->container), $recipients, null);
+
+		$this->assertSame(
+			[['a@example.test'], ['c@example.test']], array_column($this->mailLog->getArrayCopy(), 'to')
+		);
+		$this->assertSame(1, $this->closedConnections->count());
+	}
+
+	public static function modeProvider(): array
+	{
+		return ['undisclosed' => ['undisclosed'], 'individual' => ['individual']];
+	}
+
+	/**
+	 * The same address given twice is one recipient, who must get one email addressed to them.
+	 *
+	 * @dataProvider modeProvider
+	 */
+	public function testRepeatedAddressGetsOneEmail(string $mode): void
+	{
+		$this->container->appConfig->set('mail_multi_recipient', $mode);
+
+		$recipients = ['en-GB' => [['a@example.test', ''], ['A@Example.test', 'Again']]];
+
+		$this->invokeSendLanguageBatches(new SendMail($this->container), $recipients, null);
+
+		$this->assertCount(1, $this->mailLog);
+		$this->assertSame(['a@example.test'], $this->mailLog[0]['to']);
+		$this->assertSame([], $this->mailLog[0]['bcc']);
 	}
 
 	public function testNoEmailIsSentWithoutAnyAddress(): void
@@ -175,6 +248,11 @@ class SendMailTest extends AbstractIntegrationTestCase
 	}
 
 	// ── Helpers ──────────────────────────────────────────────────────────────
+
+	private function threeRecipients(): array
+	{
+		return ['en-GB' => [['a@example.test', 'A'], ['b@example.test', 'B'], ['c@example.test', 'C']]];
+	}
 
 	/**
 	 * Build the JSON data for a mail-queue item addressed to a specific user (recipient_id path),
@@ -230,32 +308,44 @@ class SendMailTest extends AbstractIntegrationTestCase
 	/**
 	 * A spy mailer: duck-typed against the methods SendMail uses. It records each Send() into the
 	 * shared log instead of dispatching, and stays clone-safe (SendMail clones the mailer per
-	 * language batch) because the log is a shared ArrayObject.
+	 * language batch) because the logs are shared ArrayObjects. Sending to fail@example.test throws.
 	 */
 	private function makeSpyMailer(ArrayObject $log): object
 	{
-		return new class($log) {
+		$this->closedConnections = new ArrayObject();
+
+		return new class($log, $this->closedConnections) {
 			public string $Body = '';
 
-			private array $recipients = [];
+			public bool $SMTPKeepAlive = false;
 
-			public function __construct(public ArrayObject $log) {}
+			private array $to = [];
+
+			private array $bcc = [];
+
+			public function __construct(public ArrayObject $log, public ArrayObject $closed) {}
 
 			public function initialiseWithTemplate(string $type, string $language = 'en-GB', array $replacements = []): void
 			{
 				// Pretend the template exists so a send actually happens.
-				$this->Body       = 'Rendered body for ' . $type . ' (' . $language . ')';
-				$this->recipients = [];
+				$this->Body = 'Rendered body for ' . $type . ' (' . $language . ')';
+				$this->clearAllRecipients();
+			}
+
+			public function clearAllRecipients(): void
+			{
+				$this->to  = [];
+				$this->bcc = [];
 			}
 
 			public function addRecipient($recipient, $name = ''): void
 			{
-				$this->recipients[] = $recipient;
+				$this->to[] = $recipient;
 			}
 
 			public function addBCC($bcc, $name = ''): void
 			{
-				$this->recipients[] = $bcc;
+				$this->bcc[] = $bcc;
 			}
 
 			public function addAttachment(
@@ -267,13 +357,24 @@ class SendMailTest extends AbstractIntegrationTestCase
 
 			public function Send(): bool
 			{
+				if (in_array('fail@example.test', $this->to))
+				{
+					throw new \RuntimeException('Recipient refused');
+				}
+
 				$this->log[] = [
-					'to'   => $this->recipients[0] ?? null,
-					'all'  => $this->recipients,
-					'body' => $this->Body,
+					'to'        => $this->to,
+					'bcc'       => $this->bcc,
+					'keepAlive' => $this->SMTPKeepAlive,
+					'body'      => $this->Body,
 				];
 
 				return true;
+			}
+
+			public function smtpClose(): void
+			{
+				$this->closed[] = true;
 			}
 		};
 	}

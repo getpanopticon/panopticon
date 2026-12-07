@@ -346,6 +346,8 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		return new class($log) {
 			public string $Body = '';
 
+			public bool $SMTPKeepAlive = false;
+
 			private array $recipients = [];
 
 			public function __construct(public ArrayObject $log) {}
@@ -354,6 +356,15 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 			{
 				$this->Body       = 'Rendered body for ' . $type;
 				$this->recipients = [];
+			}
+
+			public function clearAllRecipients(): void
+			{
+				$this->recipients = [];
+			}
+
+			public function smtpClose(): void
+			{
 			}
 
 			public function addRecipient($recipient, $name = ''): void

@@ -315,3 +315,6 @@ upload (verb) | téléverser |
 download URL | URL de téléchargement |
 host / hosting provider | hébergeur |
 PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
+recipient | destinataire |
+undisclosed recipients | destinataires masqués | The To line undisclosed-recipients:; is kept verbatim
+mail server | serveur de messagerie |

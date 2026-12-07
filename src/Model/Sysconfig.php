@@ -114,6 +114,7 @@ class Sysconfig extends Model
 			// Email
 			'mail_online'           => filter_var($value, FILTER_VALIDATE_BOOL),
 			'mailer'                => in_array($value, ['mail', 'sendmail', 'smtp']),
+			'mail_multi_recipient'  => in_array($value, ['undisclosed', 'individual']),
 			'mailfrom'              => empty($value) || filter_var($value, FILTER_VALIDATE_EMAIL),
 			'fromname'              => true,
 			'smtphost'              => true,
@@ -545,7 +546,7 @@ class Sysconfig extends Model
 			'dbbackup_auto', 'dbbackup_compress',
 			// Email
 			'mail_online', 'mailer', 'mailfrom', 'fromname', 'smtphost', 'smtpport',
-			'smtpsecure', 'smtpauth', 'smtpuser', 'smtppass', 'mail_inline_images',
+			'smtpsecure', 'smtpauth', 'smtpuser', 'smtppass', 'mail_inline_images', 'mail_multi_recipient',
 			'log_attachment_groups',
 			// Proxy
 			'proxy_enabled',

@@ -10,6 +10,7 @@ Akeeba Panopticon 2.6.0
 + "Security Update Found" email and push notification for Joomla! extension security releases [gh-1120]
 + Extension Updates and Extensions pages: filter by security level [gh-1120]
 + Security level of extension updates in Site Reports, Scheduled Update Summary emails and the MCP server [gh-1120]
++ Option to send one email per recipient instead of one email to undisclosed recipients [gh-1132]
 ~ The Edit Own privilege is now called Self-Manage; on your own sites it also gives View and Execute
 ~ Upgraded web-token/jwt-library, used for Web Push notifications, to 4.3.1 (security fixes)
 # [CRITICAL] Extension installation accepted any file; on some web servers an uploaded PHP file could be run
@@ -45,6 +46,7 @@ Akeeba Panopticon 2.6.0
 # [MEDIUM] Uptime monitor: a site which stayed down showed as down since the last check, not since it went down
 # [MEDIUM] Site Reports: the uptime monitor never recorded a site going down or coming back up
 # [MEDIUM] A plugin or user_code registering its own task at startup made all built-in tasks disappear
+# [MEDIUM] Emails to several people showed the first recipient's address to everyone else [gh-1132]
 # [LOW] Scheduled report emails could be sent to user groups which have nothing to do with the site
 # [LOW] Self-Manage users without View could not reload the information of their own sites
 # [LOW] JSON API, MCP server: users with Execute could not read the scheduled tasks of their sites

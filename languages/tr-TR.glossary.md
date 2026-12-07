@@ -390,3 +390,6 @@ upload (verb) | yüklemek |
 download URL | indirme bağlantısı |
 host / hosting provider | barındırma sağlayıcısı |
 PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
+recipient | alıcı |
+undisclosed recipients | gizli alıcılar | The To line undisclosed-recipients:; is kept verbatim
+mail server | e-posta sunucusu |

@@ -7519,6 +7519,16 @@ msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
 msgid "Inline Images in Email"
 msgstr "Εικόνες στο Σώμα Του Ηλεκτρονικού Ταχυδρομείου"
 
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT"
+msgid "Emails with several recipients"
+msgstr "Email με πολλούς παραλήπτες"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT_HELP"
+msgid "Recipients never see each other\'s address. Send individual emails if your mail server rejects messages to <code>undisclosed-recipients:;</code>, but be aware that it may limit how many emails you can send. Individual emails to dozens of recipients might cause a PHP timeout."
+msgstr "Οι παραλήπτες δεν βλέπουν ποτέ ο ένας τη διεύθυνση του άλλου. Στείλτε ξεχωριστά email αν ο διακομιστής αλληλογραφίας σας απορρίπτει μηνύματα προς <code>undisclosed-recipients:;</code>, έχοντας υπόψη ότι μπορεί να περιορίζει πόσα email μπορείτε να στείλετε. Τα ξεχωριστά email σε δεκάδες παραλήπτες μπορεί να προκαλέσουν υπέρβαση του χρονικού ορίου της PHP."
+
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAILER"
 msgid "Mail Handler"
 msgstr "Μέθοδος Αποστολής Ηλεκτρονικού Ταχυδρομείου"
@@ -7935,6 +7945,16 @@ msgstr "Sendmail"
 msgctxt "PANOPTICON_SYSCONFIG_OPT_MAILER_SMTP"
 msgid "SMTP"
 msgstr "SMTP"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_INDIVIDUAL"
+msgid "One email per recipient"
+msgstr "Ένα email ανά παραλήπτη"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_UNDISCLOSED"
+msgid "One email to undisclosed recipients"
+msgstr "Ένα email σε μη εμφανιζόμενους παραλήπτες"
 
 msgctxt "PANOPTICON_SYSCONFIG_OPT_SMTPSECURE_NONE"
 msgid "None"

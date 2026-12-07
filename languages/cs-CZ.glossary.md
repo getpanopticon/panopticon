@@ -290,3 +290,6 @@ upload (verb) | nahrát |
 download URL | URL ke stažení |
 host / hosting provider | poskytovatel hostingu |
 PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
+recipient | příjemce |
+undisclosed recipients | skrytí příjemci | The To line undisclosed-recipients:; is kept verbatim
+mail server | poštovní server |

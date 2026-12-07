@@ -59,6 +59,31 @@ $user   = $this->container->userManager->getUser();
             </div>
         </div>
 
+        {{--mail_multi_recipient--}}
+        <div class="row mb-3" data-showon='[{"field":"options[mail_online]","values":["1"],"sign":"=","op":""}]'>
+            <label for="mail_multi_recipient" class="col-sm-3 col-form-label">
+                @lang('PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT')
+            </label>
+            <div class="col-sm-9">
+                {{ $this->container->html->select->genericList(
+                    data: [
+                        'undisclosed' => 'PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_UNDISCLOSED',
+                        'individual' => 'PANOPTICON_SYSCONFIG_OPT_MAIL_MULTI_RECIPIENT_INDIVIDUAL',
+                    ],
+                    name: 'options[mail_multi_recipient]',
+                    attribs: [
+                        'class' => 'form-select',
+                    ],
+                    selected: $config->get('mail_multi_recipient', 'undisclosed'),
+                    idTag: 'mail_multi_recipient',
+                    translate: true
+                ) }}
+                <div class="form-text">
+                    @lang('PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_MULTI_RECIPIENT_HELP')
+                </div>
+            </div>
+        </div>
+
         {{--log_attachment_groups--}}
         <div class="row mb-3">
             <label for="log_attachment_groups" class="col-sm-3 col-form-label">

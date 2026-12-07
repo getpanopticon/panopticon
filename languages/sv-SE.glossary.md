@@ -320,3 +320,6 @@ upload (verb) | ladda upp |
 download URL | nedladdnings-URL |
 host / hosting provider | webbhotellsleverantör |
 PHP setting names (upload_max_filesize, post_max_size) | kept verbatim, wrapped in <code>…</code> |
+recipient | mottagare |
+undisclosed recipients | dolda mottagare | The To line undisclosed-recipients:; is kept verbatim
+mail server | e-postserver |
