@@ -430,7 +430,8 @@ class UptimeMonitor extends AbstractCallback
 		?int $downSince = null,
 		array $permissions = [
 			'panopticon.super',
-			'panopticon.manage',
+			'panopticon.admin',
+			'panopticon.editown',
 		]
 	): void
 	{

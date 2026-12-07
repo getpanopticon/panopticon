@@ -1965,7 +1965,7 @@ class JoomlaUpdate extends AbstractCallback
 			&& $storage->get('email_after', true)
 		)
 		{
-			$this->sendEmail('joomlaupdate_installed', $storage, ['panopticon.super', 'panopticon.manage']);
+			$this->sendEmail('joomlaupdate_installed', $storage, ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
 		}
 
 		$this->advanceState();
@@ -2051,7 +2051,7 @@ class JoomlaUpdate extends AbstractCallback
 		$storage->set('email_attachment', $logFilePath);
 		$storage->set('email_attachment_groups', $this->getLogAttachmentGroups($site));
 
-		$this->sendEmail('joomlaupdate_failed', $storage, ['panopticon.super', 'panopticon.manage'], [
+		$this->sendEmail('joomlaupdate_failed', $storage, ['panopticon.super', 'panopticon.admin', 'panopticon.editown'], [
 				'MESSAGE' => $e->getMessage(),
 				'LOG_URL' => $logUrl,
 			]

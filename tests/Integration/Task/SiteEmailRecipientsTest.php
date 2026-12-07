@@ -13,21 +13,25 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Queue\QueueInterface;
 use Akeeba\Panopticon\Library\Queue\QueueItem;
+use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Task\ActionSummaryEmail;
+use Akeeba\Panopticon\Task\JoomlaUpdateDirector;
 use Akeeba\Panopticon\Task\SendMail;
 use Akeeba\Panopticon\Task\UpdateSummaryEmail;
+use Akeeba\Panopticon\Task\UptimeMonitor;
+use Akeeba\Panopticon\Task\WordPressUpdateDirector;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use ArrayObject;
 use Awf\Registry\Registry;
 use Psr\Log\AbstractLogger;
 
 /**
- * Who receives a scheduled Site Report or Update Summary, with and without email groups in the task (gh-1130).
+ * Who receives the emails about a site: scheduled reports (gh-1130), uptime and core update notifications.
  *
- * Runs the real actionsummaryemail / updatesummaryemail and sendmail tasks as a guest, the way CRON does. The queue and the mailer are
- * replaced with in-memory spies: nothing is committed and no email leaves the machine.
+ * Runs the real senders and the sendmail task as a guest, the way CRON does. The queue and the mailer are replaced with
+ * in-memory spies: nothing is committed and no email leaves the machine.
  */
-class SummaryEmailRecipientsTest extends AbstractControllerIntegrationTestCase
+class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 {
 	private mixed $originalMailer = null;
 
@@ -52,10 +56,7 @@ class SummaryEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		$this->container['mailer']       = $this->makeSpyMailer($this->mailLog);
 		$this->container['queueFactory'] = $this->makeInMemoryQueueFactory();
 
-		/**
-		 * Immediate sending gets sendmail from the task registry, which earlier tests may leave without it. The test
-		 * runs the task itself.
-		 */
+		// The test runs the sendmail task itself, so it must not also run on enqueueing.
 		$this->originalImmediateEmail = $this->container->appConfig->get('immediate_email', 1);
 		$this->container->appConfig->set('immediate_email', 0);
 	}
@@ -161,6 +162,55 @@ class SummaryEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		$this->assertNotContains($super->getEmail(), $recipients, 'Super User outside the group' . $this->dumpLog());
 	}
 
+	public static function notificationProvider(): array
+	{
+		return [
+			'site down'               => [UptimeMonitor::class, 'site_down'],
+			'Joomla! update found'    => [JoomlaUpdateDirector::class, 'joomlaupdate_found'],
+			'WordPress update found'  => [WordPressUpdateDirector::class, 'wordpressupdate_found'],
+		];
+	}
+
+	/**
+	 * @dataProvider notificationProvider
+	 */
+	public function testNotificationReachesEveryoneWhoManagesTheSite(string $senderClass, string $template): void
+	{
+		$adminGroup = $this->createGroup(['panopticon.view', 'panopticon.admin']);
+
+		$super      = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
+		$admin      = $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]]);
+		$groupAdmin = $this->createUser(['parameters' => ['usergroups' => [$adminGroup]]]);
+		$owner      = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
+		$bystander  = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
+		$siteId     = (int) $this->createSite(
+			[
+				'created_by' => (int) $owner->getId(),
+				'config'     => json_encode(['config' => ['groups' => [$adminGroup]]]),
+			]
+		)->getId();
+
+		$this->loginAs(0);
+
+		/** @var Site $site */
+		$site = $this->container->mvcFactory->makeTempModel('Site');
+		$site->findOrFail($siteId);
+
+		$method = new \ReflectionMethod($senderClass, 'sendEmail');
+		$method->setAccessible(true);
+		$method->invoke(new $senderClass($this->container), $template, $site);
+
+		(new SendMail($this->container))((object) [], new Registry());
+
+		$recipients = $this->sentAddresses();
+
+		$this->assertContains($super->getEmail(), $recipients, 'Super User');
+		$this->assertContains($admin->getEmail(), $recipients, 'Administrator');
+		$this->assertContains($groupAdmin->getEmail(), $recipients, 'Group administrator');
+		$this->assertContains($owner->getEmail(), $recipients, 'Owner with Edit Own');
+		$this->assertNotContains($bystander->getEmail(), $recipients, 'Edit Own on a site of someone else');
+	}
+
 	/**
 	 * Run the report task and then the mail sender; return every address which was sent an email.
 	 */
@@ -197,14 +247,12 @@ class SummaryEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		$sender->setLogger($logger);
 		$sender((object) [], new Registry());
 
-		$addresses = [];
+		return $this->sentAddresses();
+	}
 
-		foreach ($this->mailLog as $mail)
-		{
-			$addresses = array_merge($addresses, $mail);
-		}
-
-		return $addresses;
+	private function sentAddresses(): array
+	{
+		return array_merge([], ...$this->mailLog->getArrayCopy());
 	}
 
 	private function createGroup(array $privileges): int

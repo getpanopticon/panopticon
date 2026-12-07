@@ -156,7 +156,7 @@ class WordPressUpdate extends AbstractCallback
 				$storage->set('email_attachment_groups', $this->getLogAttachmentGroups($site));
 
 				$this->sendEmail(
-					'wordpressupdate_failed', $storage, ['panopticon.super', 'panopticon.manage'], [
+					'wordpressupdate_failed', $storage, ['panopticon.super', 'panopticon.admin', 'panopticon.editown'], [
 						'MESSAGE' => $e->getMessage(),
 						'LOG_URL' => $this->getLogFileUrl($logFileName),
 					]
@@ -784,7 +784,7 @@ class WordPressUpdate extends AbstractCallback
 			&& $storage->get('email_after', true)
 		)
 		{
-			$this->sendEmail('wordpressupdate_installed', $storage, ['panopticon.super', 'panopticon.manage']);
+			$this->sendEmail('wordpressupdate_installed', $storage, ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
 		}
 
 		$this->advanceState();

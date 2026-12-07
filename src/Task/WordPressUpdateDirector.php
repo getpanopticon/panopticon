@@ -352,7 +352,8 @@ class WordPressUpdateDirector extends AbstractCallback
 	private function sendEmail(
 		string $mailtemplate, Site $site, array $permissions = [
 		'panopticon.super',
-		'panopticon.manage',
+		'panopticon.admin',
+		'panopticon.editown',
 	]
 	): void
 	{
