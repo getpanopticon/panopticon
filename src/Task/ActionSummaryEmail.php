@@ -219,7 +219,7 @@ class ActionSummaryEmail extends AbstractCallback
 
 		$mailGroups                   = $params->get('email_groups', null) ?? null;
 		$mailGroups                   = is_array($mailGroups) ? array_filter(ArrayHelper::toInteger($mailGroups)) : [];
-		$this->emailGroups            = $mailGroups;
+		$this->emailGroups            = $this->limitToSiteGroups($mailGroups, $this->site);
 	}
 
 	/**

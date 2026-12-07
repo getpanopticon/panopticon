@@ -10419,8 +10419,8 @@ msgstr "Pošalji e-poruku ovim grupama"
 
 #, phpformat
 msgctxt "PANOPTICON_UPDATESUMMARYTASKS_LBL_EMAIL_GROUPS_HELP"
-msgid "If no groups are selected: emails are sent to all users who can make changes to the site. When any groups are selected: emails are sent to all users who are assigned to the selected group, <em>even if they can\'t even view the site in the Sites Overview page</em>."
-msgstr "Ako nisu odabrane grupe: e-poruke se šalju svim korisnicima koji mogu vršiti promjene na web-mjestu. Kada su odabrane grupe: e-poruke se šalju svim korisnicima koji su dodijeljeni odabranoj grupi, <em>čak i ako ne mogu ni pregledati web-mjesto na stranici Pregled web-mjesta</em>."
+msgid "If no groups are selected: emails are sent to all users who can make changes to the site. When any groups are selected: emails are sent to all users who are assigned to the selected group, <em>even if they can\'t even view the site in the Sites Overview page</em>. Only the groups of this site can be selected."
+msgstr "Ako nisu odabrane grupe: e-poruke se šalju svim korisnicima koji mogu vršiti promjene na web-mjestu. Kada su odabrane grupe: e-poruke se šalju svim korisnicima koji su dodijeljeni odabranoj grupi, <em>čak i ako ne mogu ni pregledati web-mjesto na stranici Pregled web-mjesta</em>. Mogu se odabrati samo grupe ove stranice."
 
 #, phpformat
 msgctxt "PANOPTICON_ACTIONSUMMARYTASKS_TITLE"

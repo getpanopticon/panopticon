@@ -129,7 +129,10 @@ JS;
         </label>
         <div class="col-sm-9">
             {{ $this->container->html->select->genericList(
-                data: $this->getModel()->getGroupsForSelect(),
+                data: array_intersect_key(
+                    $this->getModel()->getGroupsForSelect(),
+                    array_flip((array) ($this->site->getConfig()->get('config.groups', []) ?: []))
+                ),
                 name: 'params[email_groups][]',
                 attribs: [
                     'class' => 'form-select js-choice',

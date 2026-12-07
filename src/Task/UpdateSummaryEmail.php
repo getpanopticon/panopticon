@@ -182,7 +182,7 @@ class UpdateSummaryEmail extends AbstractCallback
 		$this->preventDuplicates      = $params->get('prevent_duplicates', true);
 		$this->lastIdentifier         = $params->get('updates_identifier', null);
 		$this->site                   = $this->getSite($task);
-		$this->emailGroups            = $mailGroups;
+		$this->emailGroups            = $this->limitToSiteGroups($mailGroups, $this->site);
 	}
 
 	/**

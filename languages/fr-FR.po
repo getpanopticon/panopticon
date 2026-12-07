@@ -10479,8 +10479,8 @@ msgstr "Envoyer un courriel à ces groupes"
 
 #, phpformat
 msgctxt "PANOPTICON_UPDATESUMMARYTASKS_LBL_EMAIL_GROUPS_HELP"
-msgid "If no groups are selected: emails are sent to all users who can make changes to the site. When any groups are selected: emails are sent to all users who are assigned to the selected group, <em>even if they can\'t even view the site in the Sites Overview page</em>."
-msgstr "Si aucun groupe n’est sélectionné, les courriels sont envoyés à tous les utilisateurs qui peuvent apporter des modifications au site. Lorsqu’un groupe est sélectionné : les courriels sont envoyés à tous les utilisateurs affectés au groupe sélectionné, <em>même s’ils ne peuvent même pas afficher la page de présentation du site</em>."
+msgid "If no groups are selected: emails are sent to all users who can make changes to the site. When any groups are selected: emails are sent to all users who are assigned to the selected group, <em>even if they can\'t even view the site in the Sites Overview page</em>. Only the groups of this site can be selected."
+msgstr "Si aucun groupe n’est sélectionné, les courriels sont envoyés à tous les utilisateurs qui peuvent apporter des modifications au site. Lorsqu’un groupe est sélectionné : les courriels sont envoyés à tous les utilisateurs affectés au groupe sélectionné, <em>même s’ils ne peuvent même pas afficher la page de présentation du site</em>. Seuls les groupes de ce site peuvent être sélectionnés."
 
 #, phpformat
 msgctxt "PANOPTICON_ACTIONSUMMARYTASKS_TITLE"

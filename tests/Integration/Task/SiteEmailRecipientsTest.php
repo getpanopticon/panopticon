@@ -180,12 +180,52 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 
 		$super  = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
 		$member = $this->createUser(['parameters' => ['usergroups' => [(string) $groupId]]]);
-		$site   = $this->createSite(['config' => json_encode(['config' => ['groups' => []]])]);
+		$site   = $this->createSite(['config' => json_encode(['config' => ['groups' => [$groupId]]])]);
 
 		$recipients = $this->sendSiteReport((int) $site->getId(), ['email_groups' => [$groupId]]);
 
 		$this->assertContains($member->getEmail(), $recipients, 'Group member' . $this->dumpLog());
 		$this->assertNotContains($super->getEmail(), $recipients, 'Super User outside the group' . $this->dumpLog());
+	}
+
+	public static function summaryTaskProvider(): array
+	{
+		return ['actions' => [ActionSummaryEmail::class], 'updates' => [UpdateSummaryEmail::class]];
+	}
+
+	/**
+	 * Otherwise anyone managing a site's reports could have Panopticon email any group of users. A report whose groups
+	 * are all foreign goes to the usual recipients.
+	 *
+	 * @dataProvider summaryTaskProvider
+	 */
+	public function testReportsOnlyGoToGroupsOfTheSite(string $taskClass): void
+	{
+		$foreign = $this->createGroup(['panopticon.view']);
+
+		$super    = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
+		$outsider = $this->createUser(['parameters' => ['usergroups' => [$foreign]]]);
+		$site     = $this->createSite(
+			[
+				'config' => json_encode(
+					[
+						'config' => ['groups' => []],
+						'core'   => [
+							'canUpgrade' => true,
+							'current'    => ['version' => '5.0.0'],
+							'latest'     => ['version' => '5.0.1'],
+						],
+					]
+				),
+			]
+		);
+
+		$recipients = $this->runTaskAndSendMail(
+			$taskClass, (int) $site->getId(), new Registry(['period' => 'daily', 'email_groups' => [$foreign]])
+		);
+
+		$this->assertNotContains($outsider->getEmail(), $recipients, 'Foreign group' . $this->dumpLog());
+		$this->assertContains($super->getEmail(), $recipients, 'Usual recipients' . $this->dumpLog());
 	}
 
 	public static function notificationProvider(): array
