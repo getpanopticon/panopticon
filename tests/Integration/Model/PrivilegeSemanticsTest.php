@@ -34,6 +34,19 @@ class PrivilegeSemanticsTest extends AbstractControllerIntegrationTestCase
 	}
 
 	/**
+	 * Otherwise whoever adds a site would have to ask for View on it before being able to see it.
+	 */
+	public function testTheCreatorSeesTheSiteWithoutAnyPrivilege(): void
+	{
+		$creator  = $this->createUser();
+		$stranger = $this->createUser();
+		$site     = $this->createSite(['created_by' => (int) $creator->getId()]);
+
+		$this->assertTrue($creator->canReadSite($site));
+		$this->assertFalse($stranger->canReadSite($site));
+	}
+
+	/**
 	 * @dataProvider privilegeProvider
 	 */
 	public function testWhatAPrivilegeGrantsOnASite(string $held, bool $isCreator, array $granted): void

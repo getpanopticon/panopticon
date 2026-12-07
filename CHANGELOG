@@ -25,7 +25,7 @@ Akeeba Panopticon 2.5.1
 # [HIGH] Administrators of one site could delete, publish or unpublish other sites
 # [HIGH] Access to one site allowed scheduling updates and other actions on any site
 # [HIGH] JSON API: site administrators could create tasks which act on other sites or on Panopticon itself
-# [HIGH] Users could give themselves privileges on a site by attaching a group they belong to
+# [MEDIUM] Users could give themselves privileges on a site by attaching a group they belong to
 # [MEDIUM] Users with the Edit Own privilege were emailed about every site, not only the sites they created
 # [MEDIUM] Execute privilege could not unschedule updates, schedule WordPress updates or start backups and scans
 # [MEDIUM] JSON API: fixing a Joomla core update site needed Administration instead of Execute
