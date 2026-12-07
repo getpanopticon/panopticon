@@ -28,7 +28,7 @@ trait SiteNotificationEmailTrait
 				$name  = trim($name);
 				$email = trim(
 					str_contains($email, '>')
-						? substr($email, 0, strrpos($email, '>') - 1)
+						? substr($email, 0, strrpos($email, '>'))
 						: $email
 				);
 

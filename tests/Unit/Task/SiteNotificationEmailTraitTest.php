@@ -31,6 +31,24 @@ class SiteNotificationEmailTraitTest extends TestCase
 		);
 	}
 
+	public function testNameAndAddressFormatKeepsTheWholeAddress(): void
+	{
+		$this->assertSame(
+			[['john@example.com', 'John Doe'], ['foo@example.com', 'Mr. Foo Bar'], ['b@example.test', '']],
+			$this->parse('John Doe <john@example.com>, Mr. Foo Bar <foo@example.com> ,<b@example.test>')
+		);
+	}
+
+	public function testMissingClosingBracketKeepsTheWholeAddress(): void
+	{
+		$this->assertSame([['john@example.com', 'John Doe']], $this->parse('John Doe <john@example.com'));
+	}
+
+	public function testNameWithoutAnAddressIsRemoved(): void
+	{
+		$this->assertSame([], $this->parse('John Doe <>'));
+	}
+
 	private function parse(?string $cc): array
 	{
 		$parser = new class {
