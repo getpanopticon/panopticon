@@ -18,6 +18,8 @@ defined('AKEEBA') || die;
 
 class Registry
 {
+	private bool $isPopulated = false;
+
 	public function __construct(
 		private readonly Container $container,
 		private array $registry = [],
@@ -31,15 +33,15 @@ class Registry
 			throw new DomainException('Adding task types to the Task Registry requires a non-empty task type', 500);
 		}
 
+		// Load the built-in tasks first, so that this one is added to them (or replaces one of them)
+		$this->populateOnce();
+
 		$this->registry[strtolower($type)] = $callback;
 	}
 
 	public function remove(string $type): void
 	{
-		if ($this->autoPopulate && empty($this->registry))
-		{
-			$this->populate();
-		}
+		$this->populateOnce();
 
 		if (empty($type) || !isset($this->registry[strtolower($type)]))
 		{
@@ -51,20 +53,14 @@ class Registry
 
 	public function has(string $type): bool
 	{
-		if ($this->autoPopulate && empty($this->registry))
-		{
-			$this->populate();
-		}
+		$this->populateOnce();
 
 		return !empty($type) && isset($this->registry[strtolower($type)]);
 	}
 
 	public function get(string $type): CallbackInterface
 	{
-		if ($this->autoPopulate && empty($this->registry))
-		{
-			$this->populate();
-		}
+		$this->populateOnce();
 
 		if (empty($type) || !isset($this->registry[strtolower($type)]))
 		{
@@ -117,15 +113,33 @@ class Registry
 
 	public function getIterator(): \Iterator
 	{
-		if (empty($this->registry))
-		{
-			$this->populate();
-		}
+		$this->populateOnce();
 
 		foreach ($this->registry as $k => $v)
 		{
 			yield $k => $v;
 		}
+	}
+
+	/**
+	 * Load the built-in tasks, unless that has already happened or was not asked for.
+	 */
+	private function populateOnce(): void
+	{
+		if (!$this->autoPopulate || $this->isPopulated)
+		{
+			return;
+		}
+
+		// Set before populating: populate() calls add(), which calls this method
+		$this->isPopulated = true;
+
+		// Tasks passed to the constructor win over the built-in ones
+		$preset = $this->registry;
+
+		$this->populate();
+
+		$this->registry = array_merge($this->registry, $preset);
 	}
 
 	private function populate(): void
