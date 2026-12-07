@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Task;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Factory;
+use Akeeba\Panopticon\Library\Notification\RecipientResolver;
 use Akeeba\Panopticon\Library\Queue\QueueTypeEnum;
 use Akeeba\Panopticon\Library\Task\AbstractCallback;
 use Akeeba\Panopticon\Library\Task\Attribute\AsTask;
@@ -112,10 +113,15 @@ class SendMail extends AbstractCallback
 			}
 			else
 			{
-				$recipients =
-					$onlyMailGroups
-						? $this->getRecipientsByPermissions([], null, $mailGroups)
-						: $this->getRecipientsByPermissions($permissions, $site, $mailGroups);
+				$recipients = array_map(
+					fn(object $o) => [$o->email, $o->name, $o->parameters],
+					(new RecipientResolver($this->container))->findUsers(
+						$onlyMailGroups ? [] : $permissions,
+						$onlyMailGroups ? null : $site,
+						$mailGroups,
+						['name', 'email', 'parameters']
+					)
+				);
 
 				if (empty($recipients))
 				{
@@ -371,81 +377,4 @@ class SendMail extends AbstractCallback
 			}
 		}
 	}
-
-	private function getRecipientsByPermissions(array $permissions, ?Site $site = null, ?array $mailGroups = null
-	): array
-	{
-		$db = $this->container->db;
-
-		// If we have a site we need to find which groups it belongs to
-		$groupIDs = [];
-
-		if (!empty($site))
-		{
-			$groupIDs = $site->getConfig()->get('config.groups', []);
-			$groupIDs = is_array($groupIDs) ? $groupIDs : [];
-			$groupIDs = array_filter(ArrayHelper::toInteger($groupIDs));
-		}
-
-		// If we have groups, we need to find which of these groups fulfill the permissions requested
-		if ($groupIDs)
-		{
-			$query = $db->getQuery(true)
-				->select($db->quoteName('id'))
-				->from($db->quoteName('#__groups'))
-				->where($db->quoteName('id') . ' IN(' . implode(',', $groupIDs) . ')');
-
-			$query->andWhere(
-				array_map(
-					fn($permission) => 'JSON_SEARCH(' . $db->quoteName('privileges') . ', ' . $db->quote('one') . ',' . $db->quote($permission) . ')',
-					$permissions
-				)
-			);
-
-			$groupIDs = $db->setQuery($query)->loadColumn();
-		}
-
-		// Combine all groups
-		$groupIDs = array_unique(array_merge($groupIDs, $mailGroups ?? []));
-
-		// Get the query
-		$query = $db->getQuery(true)
-			->select(
-				[
-					$db->quoteName('name'),
-					$db->quoteName('email'),
-					$db->quoteName('parameters'),
-				]
-			)
-			->from($db->quoteName('#__users'));
-
-		// Look for permissions...
-		foreach ($permissions as $permission)
-		{
-			$query
-				->where(
-					$query->jsonExtract($db->quoteName('parameters'), '$.acl.' . $permission) . ' = TRUE',
-					'OR'
-				);
-		}
-
-		// ...or any of the group IDs
-		foreach ($groupIDs as $groupID)
-		{
-			$query
-				->where(
-					$query->jsonContains(
-						$db->quoteName('parameters'),
-						$db->quote((string) $groupID),
-						$db->quote('$.usergroups')
-					), 'OR'
-				);
-		}
-
-		return array_map(
-			fn(object $o) => [$o->email, $o->name, $o->parameters],
-			$db->setQuery($query)->loadObjectList() ?: []
-		);
-	}
-
 }

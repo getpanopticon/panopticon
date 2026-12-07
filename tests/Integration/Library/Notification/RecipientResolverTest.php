@@ -12,7 +12,7 @@ namespace Akeeba\Panopticon\Tests\Integration\Library\Notification;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Notification\RecipientResolver;
-use Akeeba\Panopticon\Tests\AbstractIntegrationTestCase;
+use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use Awf\Registry\Registry;
 
 /**
@@ -21,7 +21,7 @@ use Awf\Registry\Registry;
  *
  * @since 2.3.0
  */
-class RecipientResolverTest extends AbstractIntegrationTestCase
+class RecipientResolverTest extends AbstractControllerIntegrationTestCase
 {
 	public function testRecipientIdOverrideTakesPrecedence(): void
 	{
@@ -64,6 +64,55 @@ class RecipientResolverTest extends AbstractIntegrationTestCase
 		$this->assertContains((int) $user->getId(), $userIds);
 	}
 
+	public static function groupIdStorageProvider(): array
+	{
+		return [
+			'IDs stored as integers' => [false],
+			'IDs stored as strings'  => [true],
+		];
+	}
+
+	/**
+	 * @dataProvider groupIdStorageProvider
+	 */
+	public function testGroupedSiteResolvesSuperUsersAndGroupAdministrators(bool $asString): void
+	{
+		$adminGroup = $this->createGroup(['panopticon.view', 'panopticon.admin']);
+		$viewGroup  = $this->createGroup(['panopticon.view']);
+		$cast       = fn(int $id) => $asString ? (string) $id : $id;
+
+		$super  = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
+		$admin  = $this->createUser(['parameters' => ['usergroups' => [$cast($adminGroup)]]]);
+		$viewer = $this->createUser(['parameters' => ['usergroups' => [$cast($viewGroup)]]]);
+		$site   = $this->createSite(
+			['config' => json_encode(['config' => ['groups' => [$cast($adminGroup), $cast($viewGroup)]]])]
+		);
+
+		$data = new Registry();
+		$data->set('permissions', ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
+
+		$userIds = (new RecipientResolver())->resolveUserIds($data, (int) $site->getId());
+
+		$this->assertContains((int) $super->getId(), $userIds, 'Super User');
+		$this->assertContains((int) $admin->getId(), $userIds, 'Group administrator');
+		$this->assertNotContains((int) $viewer->getId(), $userIds, 'View-only member');
+	}
+
+	/**
+	 * A user query without any condition would return every user.
+	 */
+	public function testNothingToMatchYieldsNoRecipients(): void
+	{
+		$group = $this->createGroup(['panopticon.admin']);
+		$this->createUser(['parameters' => ['usergroups' => [$group]]]);
+		$site = $this->createSite(['config' => json_encode(['config' => ['groups' => [$group]]])]);
+
+		$resolver = new RecipientResolver();
+
+		$this->assertSame([], $resolver->resolveUserIds(new Registry(), (int) $site->getId()), 'Grouped site');
+		$this->assertSame([], $resolver->resolveUserIds(new Registry(), null), 'No site');
+	}
+
 	public function testNoMatchYieldsEmptyArray(): void
 	{
 		$data = new Registry();
@@ -72,5 +121,20 @@ class RecipientResolverTest extends AbstractIntegrationTestCase
 		$userIds = (new RecipientResolver())->resolveUserIds($data, null);
 
 		$this->assertSame([], $userIds);
+	}
+
+	private function createGroup(array $privileges): int
+	{
+		$db = $this->container->db;
+		$db->setQuery(
+			$db->getQuery(true)
+				->insert($db->quoteName('#__groups'))
+				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
+				->values(
+					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
+				)
+		)->execute();
+
+		return (int) $db->insertid();
 	}
 }
