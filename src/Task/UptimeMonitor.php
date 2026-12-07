@@ -384,7 +384,7 @@ class UptimeMonitor extends AbstractCallback
 	 * @param   string  $text  The text to normalise
 	 *
 	 * @return  string
-	 * @since   2.5.1
+	 * @since   2.6.0
 	 */
 	private function collapseWhitespace(string $text): string
 	{
@@ -405,7 +405,7 @@ class UptimeMonitor extends AbstractCallback
 	 * @param   Throwable|null  $e          Why the site is down
 	 *
 	 * @return  void
-	 * @since   2.5.1
+	 * @since   2.6.0
 	 */
 	private function saveUptimeReport(Site $site, bool $up, ?int $downSince = null, ?Throwable $e = null): void
 	{

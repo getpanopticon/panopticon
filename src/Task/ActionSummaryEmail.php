@@ -260,7 +260,7 @@ class ActionSummaryEmail extends AbstractCallback
 	 * @param   DateTime            $now     The moment the report is generated. Not modified.
 	 *
 	 * @return  array{DateTime, DateTime}  The start and end of the period, in the time zone of $now.
-	 * @since   2.5.1
+	 * @since   2.6.0
 	 */
 	public static function computeDateTimeRange(ActionReportPeriod $period, DateTime $now): array
 	{

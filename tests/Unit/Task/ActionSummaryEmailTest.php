@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  *
  * gh-1117: the Monthly period was computed in year 0026 instead of 2026, so the email never listed any entries.
  *
- * @since  2.5.1
+ * @since  2.6.0
  */
 class ActionSummaryEmailTest extends AbstractUnitTestCase
 {

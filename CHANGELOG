@@ -1,5 +1,5 @@
 <?php die(); ?>
-Akeeba Panopticon 2.5.1
+Akeeba Panopticon 2.6.0
 ================================================================================
 ! Upgraded to Guzzle 8: user_code making HTTP requests may need changes; HTTPS now needs TLS 1.2+
 ! Upgraded to PHPMailer 7 (security fixes): user_code or plugins which extend or inspect the mailer may need changes
