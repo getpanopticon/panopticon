@@ -110,6 +110,9 @@ Database backup | Database back-up |
 User | Gebruiker |
 Users | Gebruikers |
 Superuser | Superbeheerder |
+Viewer | Kijker | Group role / user flag (2.6.0 permissions)
+Manager | Manager | Group role / user flag (2.6.0 permissions)
+Self-serve | Zelfbediening | Group role / user flag (2.6.0 permissions)
 Username | Gebruikersnaam |
 Password | Wachtwoord |
 Login | Aanmelden |

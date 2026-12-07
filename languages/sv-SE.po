@@ -13397,3 +13397,13 @@ msgstr "Gäller endast Joomla!-tillägg. Installerar automatiskt en tilläggsupp
 msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
 msgid "Security Override"
 msgstr "Säkerhetsåsidosättning"
+
+#, phpformat
+msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_VIEWERS"
+msgid "All sites – viewers"
+msgstr "Alla webbplatser – läsare"
+
+#, phpformat
+msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_MANAGERS"
+msgid "All sites – managers"
+msgstr "Alla webbplatser – hanterare"

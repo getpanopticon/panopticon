@@ -121,6 +121,9 @@ Send email on failure | Invia email in caso di errore |
 User | Utente |
 Users | Utenti |
 Superuser | Super Utente |
+Viewer | Visualizzatore | Group role / user flag (2.6.0 permissions)
+Manager | Gestore | Group role / user flag (2.6.0 permissions)
+Self-serve | Self-service | Group role / user flag (2.6.0 permissions)
 Username | Nome utente |
 Password | Password | Not translated
 Login | Accesso |

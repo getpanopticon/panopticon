@@ -110,6 +110,9 @@ Database backup | Резервная копия базы данных |
 User | Пользователь |
 Users | Пользователи |
 Superuser | Суперпользователь |
+Viewer | Наблюдатель | Group role / user flag (2.6.0 permissions)
+Manager | Менеджер | Group role / user flag (2.6.0 permissions)
+Self-serve | Самообслуживание | Group role / user flag (2.6.0 permissions)
 Username | Имя пользователя |
 Password | Пароль |
 Login | Вход |

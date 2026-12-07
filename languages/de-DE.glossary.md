@@ -110,6 +110,9 @@ Database backup | Datenbanksicherung |
 User | Benutzer |
 Users | Benutzer | Plural (same in German)
 Superuser | Superbenutzer |
+Viewer | Betrachter | Group role / user flag (2.6.0 permissions)
+Manager | Manager | Group role / user flag (2.6.0 permissions)
+Self-serve | Self-Service | Group role / user flag (2.6.0 permissions)
 Username | Benutzername |
 Password | Passwort |
 Login | Anmelden | Verb

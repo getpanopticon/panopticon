@@ -220,6 +220,9 @@ try
 	$installer = new \Awf\Database\Installer($container);
 	$installer->setXmlDirectory(APATH_ROOT . '/src/schema');
 	$installer->updateSchema();
+
+	// The same post-schema data migrations every upgrade route runs
+	\Akeeba\Panopticon\Model\Setup::runPostSchemaMigrations($container);
 }
 catch (\Throwable $e)
 {

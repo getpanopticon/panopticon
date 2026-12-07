@@ -111,6 +111,9 @@ Database backup | Αντίγραφο ασφαλείας βάσης δεδομέ�
 User | Χρήστης |
 Users | Χρήστες |
 Superuser | Υπερχρήστης |
+Viewer | Θεατής | Group role / user flag (2.6.0 permissions)
+Manager | Διαχειριστής | Group role / user flag (2.6.0 permissions)
+Self-serve | Αυτοεξυπηρέτηση | Group role / user flag (2.6.0 permissions)
 Username | Όνομα χρήστη |
 Password | Κωδικός Πρόσβασης |
 Login | Σύνδεση |

@@ -119,6 +119,9 @@ Send email on failure | Skicka e-post vid fel |
 User | Användare |
 Users | Användare |
 Superuser | Superanvändare |
+Viewer | Läsare | Group role / user flag (2.6.0 permissions)
+Manager | Hanterare | Group role / user flag (2.6.0 permissions)
+Self-serve | Självbetjäning | Group role / user flag (2.6.0 permissions)
 Username | Användarnamn |
 Password | Lösenord |
 Login | Inloggning |
