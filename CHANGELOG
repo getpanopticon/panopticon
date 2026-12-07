@@ -23,6 +23,7 @@ Akeeba Panopticon 2.5.1
 # [HIGH] Managing one site's schedules allowed deleting or changing any scheduled task, even system ones
 # [HIGH] Administrators of one site could delete, publish or unpublish other sites
 # [HIGH] Access to one site allowed scheduling updates and other actions on any site
+# [HIGH] Users could give themselves privileges on a site by attaching a group they belong to
 # [MEDIUM] Users with the Edit Own privilege were emailed about every site, not only the sites they created
 # [MEDIUM] Execute privilege could not unschedule updates, schedule WordPress updates or start backups and scans
 # [MEDIUM] Extensions, Extension Updates: auto-update icons used the first site's preferences for all sites [gh-1120]

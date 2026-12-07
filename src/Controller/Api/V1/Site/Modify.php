@@ -59,6 +59,11 @@ class Modify extends AbstractApiHandler
 		}
 		catch (RuntimeException $e)
 		{
+			if ($e->getCode() === 403)
+			{
+				$this->sendJsonError(403, $e->getMessage(), 'auth.forbidden');
+			}
+
 			if ($e->getCode() === 400)
 			{
 				$this->sendJsonError(400, $e->getMessage(), 'validation.bad_request');

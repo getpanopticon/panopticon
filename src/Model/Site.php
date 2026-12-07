@@ -526,6 +526,29 @@ class Site extends DataModel
 	}
 
 	/**
+	 * Put back a site's groups after applying the data of a user who may not change them.
+	 *
+	 * A site's groups grant privileges on it, so only global administrators may choose them. Data written to the
+	 * configuration can reach them through many paths, which is why they are restored instead of filtered out.
+	 *
+	 * @param   Registry  $config  The site configuration, after applying the user's data.
+	 * @param   array     $groups  The groups the site had before.
+	 *
+	 * @return  void
+	 */
+	public static function restoreGroups(Registry $config, array $groups): void
+	{
+		$config->set('config.groups', $groups);
+
+		// The data may have replaced the whole `config` node with something which cannot hold the list
+		if ((array) $config->get('config.groups', []) !== $groups)
+		{
+			$config->set('config', new \stdClass());
+			$config->set('config.groups', $groups);
+		}
+	}
+
+	/**
 	 * Apply an API payload to this model and save it.
 	 *
 	 * This is the DRY-equivalent of `Controller\Sites::applySave()` minus all HTTP coupling
@@ -534,8 +557,8 @@ class Site extends DataModel
 	 *
 	 *   name, url, enabled, notes, config (object), groups (array of int).
 	 *
-	 * The caller is responsible for permission checks. This method throws on validation or save
-	 * errors so API handlers can translate them to JSON envelopes.
+	 * The caller is responsible for permission checks, except for changing the groups: only global administrators may
+	 * do that. This method throws on validation or save errors so API handlers can translate them to JSON envelopes.
 	 *
 	 * @param   array  $payload  The decoded JSON body.
 	 * @param   bool   $isAdd    TRUE when creating, FALSE when modifying.
@@ -554,6 +577,7 @@ class Site extends DataModel
 
 		// Merge incoming config into the existing one (or an empty Registry on add).
 		$config = $isAdd ? new Registry() : $this->getConfig();
+		$groups = (array) ($config->get('config.groups', []) ?: []);
 
 		if (isset($payload['config']) && is_array($payload['config']))
 		{
@@ -566,6 +590,28 @@ class Site extends DataModel
 		if (isset($payload['groups']) && is_array($payload['groups']))
 		{
 			$config->set('config.groups', array_map('intval', $payload['groups']));
+		}
+
+		if (!$this->getContainer()->userManager->getUser()->getPrivilege('panopticon.admin'))
+		{
+			// Sending back the groups as they are is fine; changing them is not
+			$normalise = function (mixed $list): array {
+				$list = array_map(
+					fn(mixed $id) => is_scalar($id) ? (string) $id : json_encode($id), array_values((array) $list)
+				);
+				sort($list, SORT_STRING);
+
+				return $list;
+			};
+
+			$changed = $normalise($config->get('config.groups', []) ?: []) !== $normalise($groups);
+
+			self::restoreGroups($config, $groups);
+
+			if ($changed)
+			{
+				throw new RuntimeException('Only administrators may change the groups of a site.', 403);
+			}
 		}
 
 		$data = [];

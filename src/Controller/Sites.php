@@ -97,19 +97,15 @@ class Sites extends DataController
 
 	    $data['groups_remove'] = $removeGroups;
 
-	    // Only allow batch operations on sites the current user may administer. The `sites => batch` ACL only
-	    // checks that the user is logged in; group assignment can grant site privileges, so it must be gated
-	    // per-site on the admin privilege here (super users pass authorise() automatically).
+	    // The `sites => batch` ACL only checks that the user is logged in. A site's groups grant privileges on it, so
+	    // only global administrators may change them (super users have this privilege too).
 	    $user = $this->container->userManager->getUser();
 
 	    try
 	    {
 		    $ids = $this->getIDsFromRequest($model, false);
-		    $ids = array_values(
-			    array_filter($ids, fn($id) => $user->authorise('panopticon.admin', (int) $id))
-		    );
 
-		    if (empty($ids))
+		    if (empty($ids) || !$user->getPrivilege('panopticon.admin'))
 		    {
 			    throw new RuntimeException(
 				    $this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403
@@ -1882,6 +1878,7 @@ class Sites extends DataController
 			}
 
 			$config = $model->getConfig() ?? new Registry();
+			$groups = (array) ($config->get('config.groups', []) ?: []);
 			$config->set('config.apiKey', $token);
 
 			// Get the connection-relevant information BEFORE making any changes to the site
@@ -1921,9 +1918,14 @@ class Sites extends DataController
 			// Handle the group assignments, ONLY if I am a superuser or global admin
 			if ($user->getPrivilege('panopticon.admin'))
 			{
-				$groups = $this->input->get('groups', [], 'array');
-				$groups = is_array($groups) ? $groups : [$groups];
-				$config->set('config.groups', $groups);
+				$newGroups = $this->input->get('groups', [], 'array');
+				$newGroups = is_array($newGroups) ? $newGroups : [$newGroups];
+				$config->set('config.groups', $newGroups);
+			}
+			else
+			{
+				// The configuration keys applied above must not be a way around this
+				SiteModel::restoreGroups($config, $groups);
 			}
 
 			// Handle array config keys that may be absent from POST when empty (multi-select with no selection)

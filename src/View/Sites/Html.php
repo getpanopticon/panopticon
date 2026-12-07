@@ -312,7 +312,8 @@ class Html extends DataViewHtml
 		$buttons[] = $canAdd ? 'add' : null;
 		$buttons[] = $canEdit ? 'edit' : null;
 		$buttons[] = $canDelete ? 'delete' : null;
-        $buttons[] = $canEdit ? 'batch' : null;
+        // Batch changes the sites' groups, which only global administrators may do
+        $buttons[] = $user->getPrivilege('panopticon.admin') ? 'batch' : null;
 
 		$this->container->application->getDocument()->getToolbar()->clearButtons();
 		$this->addButtons($buttons);
