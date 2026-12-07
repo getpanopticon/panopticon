@@ -13,7 +13,9 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Model\Site;
 use Akeeba\Panopticon\Task\ExtensionInstall;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Tests\AbstractIntegrationTestCase;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Awf\Registry\Registry;
 
 /**
@@ -22,6 +24,8 @@ use Awf\Registry\Registry;
  */
 class ExtensionInstallAuthorityTest extends AbstractIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private const DENIED = 'The initiating user is not allowed to install extensions on this site.';
 
 	private int $groupId;
@@ -38,14 +42,7 @@ class ExtensionInstallAuthorityTest extends AbstractIntegrationTestCase
 	{
 		parent::setUp();
 
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values($db->quote('Site admins') . ', ' . $db->quote('["panopticon.view","panopticon.admin"]'))
-		)->execute();
-		$this->groupId = (int) $db->insertid();
+		$this->groupId = $this->makeGroup(SiteRole::MANAGER);
 
 		$super         = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
 		$this->superId = (int) $super->getId();

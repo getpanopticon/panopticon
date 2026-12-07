@@ -97,15 +97,15 @@ class Sites extends DataController
 
 	    $data['groups_remove'] = $removeGroups;
 
-	    // The `sites => batch` ACL only checks that the user is logged in. A site's groups grant privileges on it, so
-	    // only global administrators may change them (super users have this privilege too).
+	    // The `sites => batch` ACL only checks that the user is logged in. A site's groups grant access to it, so only
+	    // Superusers may change them.
 	    $user = $this->container->userManager->getUser();
 
 	    try
 	    {
 		    $ids = $this->getIDsFromRequest($model, false);
 
-		    if (empty($ids) || !$user->getPrivilege('panopticon.admin'))
+		    if (empty($ids) || !$user->canChangeSiteGroupsOrOwner())
 		    {
 			    throw new RuntimeException(
 				    $this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403
@@ -1467,8 +1467,8 @@ class Sites extends DataController
 			return false;
 		}
 
-		// To add a site I need one of the super (implied), admin, or addown privileges
-		if (!$user->getPrivilege('panopticon.admin') && !$user->getPrivilege('panopticon.addown'))
+		// To add a site I need to be a Superuser or Self-serve
+		if (!$user->canAddSites())
 		{
 			return false;
 		}
@@ -1739,12 +1739,7 @@ class Sites extends DataController
 			return false;
 		}
 
-		if ($user->getPrivilege('panopticon.super'))
-		{
-			return true;
-		}
-
-		return $user->authorise('panopticon.run', $site);
+		return $user->canManageSite($site);
 	}
 
 	/**
@@ -1771,76 +1766,14 @@ class Sites extends DataController
 			return false;
 		}
 
-		// If I am a superuser I can edit/save any site without any restrictions.
-		if ($user->getPrivilege('panopticon.super'))
+		// A new site: I need to be allowed to add sites
+		if (empty($site->getId()))
 		{
-			return true;
+			return $user->canAddSites();
 		}
 
-		/**
-		 * EXISTING SITE
-		 *
-		 * If I am here, I have an existing site and I want to know if I can view it for editing, or save changes to it.
-		 */
-
-		/**
-		 * To edit/save a site I must either have the admin privilege, or it must be my site and I have the editown
-		 * privilege. Either way, I also need the view privilege to actually be able to see the site to begin with!
-		 */
-		$myOwnSite  = $user->getId() === $site->created_by;
-		$newSite    = $site->created_by === null;
-		$canAdmin   = $user->authorise('panopticon.admin', $site);
-		$canSee     = $user->authorise('panopticon.view', $site);
-		$canAddOwn  = $user->authorise('panopticon.addown', $site);
-		// A new site has no owner yet; it will be mine, so only holding the privilege matters
-		$canEditOwn = $newSite
-			? $user->getPrivilege('panopticon.editown')
-			: $user->authorise('panopticon.editown', $site);
-
-		// If I can admin and see the site with global privileges that's enough for any add or edit.
-		if ($canAdmin && $canSee)
-		{
-			return true;
-		}
-
-		// If it's a new site, or my site, and I can both global admin and edit own (therefore see own) that's enough.
-		if (($newSite || $myOwnSite) && $canAdmin && $canEditOwn)
-		{
-			return true;
-		}
-
-		// If it's a new site (and I don't fall into the cases above) I need add own and edit own
-		if ($newSite && $canAddOwn && $canEditOwn)
-		{
-			return true;
-		}
-
-		// If it's a new site and we haven't caught it above, no good.
-		if ($newSite)
-		{
-			return false;
-		}
-
-		// Editing my own site without global admin or edit own? No good.
-		if ($myOwnSite && !($canAdmin || $canEditOwn))
-		{
-			return false;
-		}
-
-		// Editing someone else's site without global admin? No good.
-		if (!$myOwnSite && !$canAdmin)
-		{
-			return false;
-		}
-
-		// Editing my own existing site, and I already have admin or edit own. I need to be able to see the site.
-		if ($myOwnSite)
-		{
-			return $canSee || $canEditOwn;
-		}
-
-		// Editing someone else's site, and I already have global admin. I need to be able to see the site.
-		return $canSee;
+		// An existing site: I need to manage it
+		return $user->canManageSite($site);
 	}
 
 	protected function applySave()
@@ -1854,8 +1787,8 @@ class Sites extends DataController
 		}
 
 		$user      = $this->container->userManager->getUser();
-		$canAdmin  = $user->authorise('panopticon.admin', $model);
-		$canAddOwn = $user->authorise('panopticon.addown', $model);
+		$canPublish = $user->canPublishSite($model);
+		$canAssign  = $user->canChangeSiteGroupsOrOwner();
 
 		$id     = $model->getId() ?: 0;
 		$status = true;
@@ -1888,9 +1821,9 @@ class Sites extends DataController
 			// Handle the "enabled" field
 			$data['enabled'] = in_array(strtolower($data['enabled'] ?? ''), ['on', 'checked', 1, true]);
 
-			// Publishing needs Administration. Everyone else keeps what the site has, and adds published sites. Their
-			// checkbox is disabled, therefore not submitted, so the input says nothing.
-			if (!$canAdmin)
+			// Publishing needs to be a Superuser or Manager of the site. Everyone else keeps what the site has, and adds
+			// published sites. Their checkbox is disabled, therefore not submitted, so the input says nothing.
+			if (!$canPublish)
 			{
 				$data['enabled'] = $id ? (int) $model->enabled : 1;
 			}
@@ -1915,8 +1848,8 @@ class Sites extends DataController
 				}
 			}
 
-			// Handle the group assignments, ONLY if I am a superuser or global admin
-			if ($user->getPrivilege('panopticon.admin'))
+			// Handle the group assignments, ONLY if I am a Superuser
+			if ($canAssign)
 			{
 				$newGroups = $this->input->get('groups', [], 'array');
 				$newGroups = is_array($newGroups) ? $newGroups : [$newGroups];
@@ -1947,8 +1880,8 @@ class Sites extends DataController
 			// Apply the config parameters
 			$data['config'] = $config->toString('JSON');
 
-			// If I do not have global admin permissions I must not save incoming ownership information
-			if (!$user->getPrivilege('panopticon.admin'))
+			// If I am not a Superuser I must not save incoming ownership information
+			if (!$canAssign)
 			{
 				unset($data['created_by']);
 				unset($data['created_on']);
@@ -1982,10 +1915,10 @@ class Sites extends DataController
 			$model->check();
 
 			/**
-			 * If the user does not have the admin privilege but is saving the site because of the addown privilege we
-			 * must make sure that the site is in owned by the current user.
+			 * Only a Superuser may hand a site to someone else. A new site added by anyone else is owned by them (the
+			 * model sets the owner to the current user when none is given, and none was).
 			 */
-			if (!$canAdmin && $canAddOwn && ($user->getId() !== $model->created_by))
+			if (!$canAssign && empty($id) && ($user->getId() !== (int) $model->created_by))
 			{
 				throw new RuntimeException($this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
 			}

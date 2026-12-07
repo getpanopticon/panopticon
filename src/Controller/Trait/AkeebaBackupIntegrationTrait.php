@@ -74,9 +74,7 @@ trait AkeebaBackupIntegrationTrait
 
 		$model->findOrFail($id);
 
-		$canEditMine = $user->getId() == $model->created_by && $user->getPrivilege('panopticon.editown');
-
-		if (!$user->authorise('panopticon.admin', $model) && !$canEditMine)
+		if (!$user->canManageSite($model))
 		{
 			return false;
 		}
@@ -140,9 +138,7 @@ trait AkeebaBackupIntegrationTrait
 
 		$model->findOrFail($id);
 
-		$canEditMine = $user->getId() == $model->created_by && $user->getPrivilege('panopticon.editown');
-
-		if (!$user->authorise('panopticon.admin', $model) && !$canEditMine)
+		if (!$user->canManageSite($model))
 		{
 			return false;
 		}
@@ -202,9 +198,7 @@ trait AkeebaBackupIntegrationTrait
 
 		$model->findOrFail($id);
 
-		$canEditMine = $user->getId() == $model->created_by && $user->getPrivilege('panopticon.editown');
-
-		if (!$user->authorise('panopticon.admin', $model) && !$canEditMine)
+		if (!$user->canManageSite($model))
 		{
 			return false;
 		}
@@ -256,9 +250,7 @@ trait AkeebaBackupIntegrationTrait
 
 		$model->findOrFail($id);
 
-		$canEditMine = $user->getId() == $model->created_by && $user->getPrivilege('panopticon.editown');
-
-		if (!$user->authorise('panopticon.admin', $model) && !$canEditMine)
+		if (!$user->canManageSite($model))
 		{
 			return false;
 		}
@@ -299,7 +291,7 @@ trait AkeebaBackupIntegrationTrait
 
 		$model->findOrFail($id);
 
-		if (!$user->authorise('panopticon.run', $model))
+		if (!$user->canManageSite($model))
 		{
 			return false;
 		}
@@ -335,9 +327,7 @@ trait AkeebaBackupIntegrationTrait
 			$db->lockTable('#__sites');
 			$model->findOrFail($id);
 
-			$canEditMine = $user->getId() == $model->created_by && $user->getPrivilege('panopticon.editown');
-
-			if (!$user->authorise('panopticon.admin', $model) && !$canEditMine)
+			if (!$user->canManageSite($model))
 			{
 				$db->unlockTables();
 

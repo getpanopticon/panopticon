@@ -161,20 +161,20 @@ class AjaxActionResponseTest extends AbstractControllerIntegrationTestCase
 		$this->assertFalse($this->isAjax($c));
 	}
 
-	public function testSectionsAreEmptyWithoutViewPrivilegeOnTheSite(): void
+	public function testSectionsAreEmptyWithoutViewAccessToTheSite(): void
 	{
 		$site = $this->createSite();
 
-		// `run` is enough to execute the task through its global ACL, but not to see the site.
-		$runner = $this->createUser(['parameters' => ['acl.panopticon.run' => 1]]);
-		$this->loginAs((int) $runner->getId());
-
+		// A Superuser runs the action. Their answer shows the site...
+		$this->loginAs($this->superUserId());
 		$controller = $this->runTask('clearUpdateScheduleError', self::AJAX + ['id' => $site->getId()]);
+		$this->assertNotEmpty($this->payload($controller)['sections']);
 
+		// ...but the same answer, built for someone who cannot view the site, must not.
+		$this->loginAs((int) $this->createUser()->getId());
 		$data = $this->payload($controller);
 
 		$this->assertSame([], $data['sections']);
-		$this->assertNotSame('', $data['message']);
 	}
 
 	public function testSiteIdTakesPrecedenceOverId(): void

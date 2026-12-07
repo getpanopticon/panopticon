@@ -3585,8 +3585,8 @@ msgstr "Владелец сайта"
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_SITE_OWNERSHIP_NON_SUPER"
-msgid "If you need the site ownership information modified please contact a user with administration or superuser privileges."
-msgstr "Для изменения информации о владельце сайта обратитесь к пользователю с правами администратора или суперпользователя."
+msgid "If you need the site ownership information modified please contact a Superuser."
+msgstr "Для изменения информации о владельце сайта обратитесь к Суперпользователю."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_GROUPS_INFO"

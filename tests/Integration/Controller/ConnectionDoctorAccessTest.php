@@ -175,7 +175,8 @@ class ConnectionDoctorAccessTest extends AbstractIntegrationTestCase
 	public function testControllerTaskEnforcesTheCheck(): void
 	{
 		$this->setMode('own');
-		$this->loginWithPrivileges(['addown', 'editown']);
+		// Self-serve users add sites and manage their own (step 06 moves the access modes to the new model)
+		$this->loginWithPrivileges(['selfserve']);
 
 		$site = $this->container->mvcFactory->makeTempModel('Site');
 		$site->save([

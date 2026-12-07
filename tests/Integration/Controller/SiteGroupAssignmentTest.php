@@ -12,13 +12,17 @@ namespace Akeeba\Panopticon\Tests\Integration\Controller;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Sites;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 
 /**
- * A site's groups grant privileges on it, so only global administrators may change them. Otherwise anyone able to edit
- * a site could give themselves any privilege carried by a group they belong to.
+ * A site's groups grant access to it, so only Superusers may change them. Otherwise anyone able to manage a site
+ * could give themselves any access carried by a group they belong to.
  */
 class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private int $power;
 
 	private int $existing;
@@ -27,8 +31,8 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 	{
 		parent::setUp();
 
-		$this->power    = $this->createGroup(['panopticon.view', 'panopticon.admin', 'panopticon.run']);
-		$this->existing = $this->createGroup(['panopticon.view', 'panopticon.admin']);
+		$this->power    = $this->makeGroup(SiteRole::MANAGER);
+		$this->existing = $this->makeGroup(SiteRole::MANAGER);
 	}
 
 	public static function formInputProvider(): array
@@ -45,7 +49,7 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 	/**
 	 * @dataProvider formInputProvider
 	 */
-	public function testEditOwnOwnerCannotAddAGroupThroughTheForm(\Closure $input): void
+	public function testSelfServeOwnerCannotAddAGroupThroughTheForm(\Closure $input): void
 	{
 		$owner  = $this->owner();
 		$siteId = $this->site($owner, [$this->existing]);
@@ -54,13 +58,13 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 		$this->saveForm($siteId, $input($this->power));
 
 		$this->assertSame([$this->existing], $this->groupsOf($siteId));
-		$this->assertFalse($this->container->userManager->getUser($owner)->authorise('panopticon.admin', $siteId));
+		// The group they tried to add would have made them a Manager of the site, which can publish it
+		$this->assertFalse($this->container->userManager->getUser($owner)->canPublishSite($siteId));
 	}
 
-	public function testGlobalAdministratorChoosesGroupsInTheForm(): void
+	public function testSuperuserChoosesGroupsInTheForm(): void
 	{
-		$admin  = (int) $this->createUser(['parameters' => ['acl.panopticon.admin' => 1, 'acl.panopticon.view' => 1]])
-			->getId();
+		$admin  = (int) $this->makeAccessUser('super')->getId();
 		$siteId = $this->site($admin, [$this->existing]);
 
 		$this->loginAs($admin);
@@ -69,10 +73,9 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 		$this->assertSame([$this->power], $this->groupsOf($siteId));
 	}
 
-	public function testSiteAdministratorCannotBatchAssignGroups(): void
+	public function testSiteManagerCannotBatchAssignGroups(): void
 	{
-		$user   = (int) $this->createUser(['parameters' => ['usergroups' => [$this->existing, $this->power]]])
-			->getId();
+		$user   = (int) $this->makeAccessUser('plain', [$this->existing, $this->power])->getId();
 		$siteId = $this->site($this->owner(), [$this->existing]);
 
 		$this->loginAs($user);
@@ -81,9 +84,9 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 		$this->assertSame([$this->existing], $this->groupsOf($siteId));
 	}
 
-	public function testGlobalAdministratorCanBatchAssignGroups(): void
+	public function testSuperuserCanBatchAssignGroups(): void
 	{
-		$admin  = (int) $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]])->getId();
+		$admin  = (int) $this->makeAccessUser('super')->getId();
 		$siteId = $this->site($this->owner(), []);
 
 		$this->loginAs($admin);
@@ -93,24 +96,16 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 	}
 
 	/**
-	 * An Edit Own user who also belongs to the powerful group, which their site is not in.
+	 * A Self-serve user who also belongs to the powerful group, which their site is not in.
 	 */
 	private function owner(): int
 	{
-		return (int) $this->createUser(
-			['parameters' => ['acl.panopticon.editown' => 1, 'usergroups' => [$this->power]]]
-		)->getId();
+		return (int) $this->makeAccessUser('selfserve', [$this->power])->getId();
 	}
 
 	private function site(int $ownerId, array $groups): int
 	{
-		return (int) $this->createSite(
-			[
-				'created_by' => $ownerId,
-				'url'        => 'https://site-' . bin2hex(random_bytes(3)) . '.example/api',
-				'config'     => json_encode(['config' => ['apiKey' => 'abc123', 'groups' => $groups]]),
-			]
-		)->getId();
+		return (int) $this->makeAccessSite($ownerId, $groups, ['config' => ['apiKey' => 'abc123']])->getId();
 	}
 
 	/**
@@ -146,20 +141,5 @@ class SiteGroupAssignmentTest extends AbstractControllerIntegrationTestCase
 	private function groupsOf(int $siteId): array
 	{
 		return array_map('intval', array_values((array) $this->site_($siteId)->getConfig()->get('config.groups', [])));
-	}
-
-	private function createGroup(array $privileges): int
-	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
-
-		return (int) $db->insertid();
 	}
 }

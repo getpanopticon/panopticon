@@ -42,34 +42,28 @@ class Application extends AWFApplication
 	private const MAIN_MENU = [
 		[
 			'url'         => null,
-			'permissions' => [],
 			'name'        => 'overview',
 			'title'       => 'PANOPTICON_APP_MENU_TITLE_OVERVIEW',
 			'icon'        => 'fa fa-fw fa-eye',
 			'submenu'     => [
 				[
 					'view'        => 'main',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-globe',
 				],
 				[
 					'view'        => 'extupdates',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-cubes',
 				],
 				[
 					'view'        => 'extensions',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-boxes-stacked',
 				],
 				[
 					'view'        => 'coreupdates',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-atom',
 				],
 				[
 					'view'        => 'extensioninstall',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-download',
 				],
 				[
@@ -79,99 +73,97 @@ class Application extends AWFApplication
 				],
 				[
 					'view'        => 'reports',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-table',
 				],
 			],
 		],
 		[
 			'url'         => null,
-			'permissions' => ['panopticon.super', 'panopticon.addown', 'panopticon.editown'],
+			'access'      => 'manageany',
 			'name'        => 'administrator',
 			'title'       => 'PANOPTICON_APP_MENU_TITLE_ADMINISTRATION',
 			'icon'        => 'fa fa-fw fa-screwdriver-wrench',
 			'submenu'     => [
 				[
 					'view'        => 'sysconfig',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-gears',
 				],
 				[
 					'url'         => null,
 					'name'        => 'separator01',
 					'title'       => '---',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 				],
 				[
 					'view'        => 'sites',
-					'permissions' => ['panopticon.admin', 'panopticon.addown', 'panopticon.editown'],
+					'access'      => 'manageany',
 					'icon'        => 'fa fa-fw fa-globe',
 				],
 				[
 					'view'        => 'mailtemplates',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-envelope',
 				],
 				[
 					'view'        => 'policies',
 					'task'        => 'edit',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-file-contract',
 				],
 				[
 					'url'         => null,
 					'name'        => 'separator02',
 					'title'       => '---',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 				],
 				[
 					'view'        => 'users',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-users',
 				],
 				[
 					'view'        => 'groups',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-users-between-lines',
 				],
 				[
 					'url'         => null,
 					'name'        => 'separator03',
 					'title'       => '---',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 				],
 				[
 					'view'        => 'tasks',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-list-check',
 				],
 				[
 					'view'        => 'log',
 					'title'       => 'PANOPTICON_LOGS_TITLE',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-file-lines',
 				],
 				[
 					'url'         => null,
 					'name'        => 'separator04',
 					'title'       => '---',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 				],
 				[
 					'view'        => 'selfupdate',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-cloud',
 				],
 				[
 					'view'        => 'dbtools',
-					'permissions' => ['panopticon.super'],
+					'access' => 'super',
 					'icon'        => 'fa fa-fw fa-database',
 				],
 			],
 		],
 		[
 			'url'            => '#!hiddenTitle!',
-			'permissions'    => [],
 			'name'           => 'language_menu',
 			'icon'           => 'fa fa-fw fa-language',
 			'iconHandler'    => [self::class, 'getCurrentLanguageIcon'],
@@ -180,7 +172,6 @@ class Application extends AWFApplication
 		],
 		[
 			'url'          => null,
-			'permissions'  => [],
 			'name'         => 'user_submenu',
 			//'icon'         => 'fa fa-fw fa-user',
 			'title'        => '',
@@ -190,33 +181,28 @@ class Application extends AWFApplication
 					'url'          => '#!disabled!',
 					'name'         => 'user_username',
 					'title'        => '',
-					'permissions'  => [],
 					'titleHandler' => [self::class, 'getUserNameTitle'],
 				],
 				[
 					'url'         => null,
 					'name'        => 'user_separator01',
 					'title'       => '---',
-					'permissions' => [],
 				],
 				[
 					'view'        => 'user',
 					'task'        => 'read',
 					'title'       => 'PANOPTICON_USERS_TITLE_EDIT_MENU',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-user-gear',
 				],
 				[
 					'view'        => 'apitokens',
 					'title'       => 'PANOPTICON_APITOKENS_TITLE',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-key',
 				],
 				[
 					'view'        => 'login',
 					'task'        => 'logout',
 					'title'       => 'PANOPTICON_APP_LBL_LOGOUT',
-					'permissions' => [],
 					'icon'        => 'fa fa-fw fa-right-from-bracket',
 				],
 			],
@@ -302,7 +288,6 @@ class Application extends AWFApplication
 		// Add an icon for the default language
 		$items[] = [
 			'url'         => $langUrl(''),
-			'permissions' => [],
 			'name'        => 'set_lang_default',
 			'icon'        => 'fa fa-fw fa-language',
 			'title'       => 'PANOPTICON_USERS_LBL_FIELD_FIELD_LANGUAGE_AUTO',
@@ -316,7 +301,6 @@ class Application extends AWFApplication
 
 			$items[] = [
 				'url'         => $langUrl($currentLanguage) . '#!disabled!',
-				'permissions' => [],
 				'name'        => 'set_lang_' . $currentLanguage,
 				'title'       => $langName,
 			];
@@ -327,7 +311,6 @@ class Application extends AWFApplication
 			'url'         => null,
 			'name'        => 'lang_separator01',
 			'title'       => '---',
-			'permissions' => [],
 		];
 
 		// Sort the other languages
@@ -345,7 +328,6 @@ class Application extends AWFApplication
 		{
 			$items[] = [
 				'url'         => $langUrl($code),
-				'permissions' => [],
 				'name'        => 'set_lang_' . $code,
 				'title'       => '<span lang="' . $code . '">' . $langName . '</span>',
 			];
@@ -478,10 +460,15 @@ class Application extends AWFApplication
 
 		foreach ($items as $params)
 		{
-			$allowed = array_reduce(
-				$params['permissions'] ?? [],
-				fn(bool $carry, string $permission) => $carry && $user->getPrivilege($permission), true
-			);
+			// What a user needs to see the entry: nothing (everyone logged in), `super`, or `manageany`
+			$allowed = match ($params['access'] ?? null)
+			{
+				null => true,
+				'super' => $user->isSuperUser(),
+				'manageany' => $user->canManageAnySite(),
+				// Fail closed on a typo
+				default => false,
+			};
 
 			// Do not show the System Configuration or its separator if we're using .env files
 			if (
@@ -506,10 +493,7 @@ class Application extends AWFApplication
 				continue;
 			}
 
-			if (isset($params['permissions']))
-			{
-				unset($params['permissions']);
-			}
+			unset($params['access']);
 
 			$order += 10;
 

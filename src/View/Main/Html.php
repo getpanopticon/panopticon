@@ -187,8 +187,7 @@ class Html extends \Awf\Mvc\DataView\Html
 
 		// Assign other information to the view
 		$this->user           = $this->getContainer()->userManager->getUser();
-		$this->canCreate      = $this->user->getPrivilege('panopticon.admin')
-		                        || $this->user->getPrivilege('panopticon.addown');
+		$this->canCreate      = $this->user->canAddSites();
 		$this->isFiltered     = array_reduce(
 			['search', 'coreUpdates', 'extUpdates', 'phpFamily', 'cmsFamily'],
 			fn(bool $carry, string $filterKey) => $carry || $model->getState($filterKey) !== null,

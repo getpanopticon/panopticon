@@ -13,21 +13,25 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Overrides;
 use Akeeba\Panopticon\Exception\AccessDenied;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 
 /**
  * Regression tests for the template-overrides view authority. Viewing a site's template overrides
- * must require the admin privilege on that specific site — previously a per-site view or editown
- * user could reach it, and the intended `read` privilege did not exist so the ACL gate was broken.
+ * must require managing that specific site: viewing it is not enough.
  *
  * @since  2.2.0
  */
 class AuthorityTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	public function testViewOnlyUserIsDenied(): void
 	{
-		$site   = $this->createSite();
-		$viewer = $this->createUser(['parameters' => ['acl.panopticon.view' => 1]]);
+		$group  = $this->makeGroup(SiteRole::VIEWER);
+		$site   = $this->makeAccessSite(null, [$group]);
+		$viewer = $this->makeAccessUser('plain', [$group]);
 		$this->loginAs((int) $viewer->getId());
 
 		$this->expectException(AccessDenied::class);
@@ -36,7 +40,7 @@ class AuthorityTest extends AbstractControllerIntegrationTestCase
 
 	public function testPrivilegelessUserIsDenied(): void
 	{
-		$site   = $this->createSite();
+		$site   = $this->makeAccessSite(null);
 		$nobody = $this->createUser();
 		$this->loginAs((int) $nobody->getId());
 
@@ -44,10 +48,11 @@ class AuthorityTest extends AbstractControllerIntegrationTestCase
 		$this->dispatch(Overrides::class, 'browse', ['site_id' => (int) $site->getId()]);
 	}
 
-	public function testAdminUserPassesTheAuthorityGate(): void
+	public function testManagerPassesTheAuthorityGate(): void
 	{
-		$site  = $this->createSite();
-		$admin = $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]]);
+		$group = $this->makeGroup(SiteRole::MANAGER);
+		$site  = $this->makeAccessSite(null, [$group]);
+		$admin = $this->makeAccessUser('plain', [$group]);
 		$this->loginAs((int) $admin->getId());
 
 		try
@@ -56,7 +61,7 @@ class AuthorityTest extends AbstractControllerIntegrationTestCase
 		}
 		catch (AccessDenied $e)
 		{
-			$this->fail('A per-site admin must pass the overrides authority gate.');
+			$this->fail('A Manager of the site must pass the overrides authority gate.');
 		}
 		catch (\Throwable $e)
 		{

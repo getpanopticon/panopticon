@@ -198,8 +198,7 @@ JS;
             <?php
             /** @var \Akeeba\Panopticon\Model\Site $site */
             $user = $this->container->userManager->getUser();
-            $canInstall = $user->authorise('panopticon.admin', $site)
-                || $user->authorise('panopticon.run', $site);
+            $canInstall = $user->canManageSite($site);
             if (!$canInstall) continue;
             $config = $site->getConfig();
             ?>

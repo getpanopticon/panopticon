@@ -3585,8 +3585,8 @@ msgstr "Webbplatsägande"
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_SITE_OWNERSHIP_NON_SUPER"
-msgid "If you need the site ownership information modified please contact a user with administration or superuser privileges."
-msgstr "Om du behöver ändra information om webbplatsägande, kontakta en användare med administrativa eller superanvändarprivilegier."
+msgid "If you need the site ownership information modified please contact a Superuser."
+msgstr "Om du behöver ändra information om webbplatsägande, kontakta en Superanvändare."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_GROUPS_INFO"

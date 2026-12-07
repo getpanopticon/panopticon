@@ -848,10 +848,10 @@ class Site extends DataModel
 		$user        ??= $this->container->userManager->getUser();
 		$groupFilter = [];
 
-		// If it's not a Super User I need to filter which user groups I am going to present.
-		if (!$user->getPrivilege('panopticon.super'))
+		// Only Superusers change a site's groups. Everyone else sees (in a disabled field) the groups the site has.
+		if (!$user->isSuperUser())
 		{
-			$groupFilter = array_keys($user->getGroupPrivileges());
+			$groupFilter = array_values(array_filter(array_map('intval', $this->getGroups())));
 
 			if (empty($groupFilter))
 			{
@@ -1497,7 +1497,7 @@ class Site extends DataModel
 	}
 
 	/**
-	 * Is the user allowed to edit this site?
+	 * Is the user allowed to edit this site, i.e. to manage it?
 	 *
 	 * @param   User|null  $user  The user to check if they're authorised to edit. NULL for current user.
 	 *
@@ -1509,8 +1509,7 @@ class Site extends DataModel
 		/** @var \Akeeba\Panopticon\Library\User\User $user */
 		$user ??= $this->container->userManager->getUser();
 
-		return $user->authorise('panopticon.admin', $this)
-		       || $user->authorise('panopticon.editown', $this);
+		return $user->canManageSite($this);
 	}
 
 	/**

@@ -428,7 +428,7 @@ JS;
                                 @lang('PANOPTICON_SITE_LBL_EXTENSIONS_DOWNLOADKEY_MISSING')
                             </span>
                         </div>
-                        @if ($this->container->userManager->getUser()->authorise('panopticon.admin', $site->id))
+                        @if ($this->container->userManager->getUser()->canManageSite($site->id))
                             <a href="@route(sprintf('index.php?view=site&task=dlkey&id=%d&extension=%d&%s=1', $site->id, $extIdForUpdate, $this->container->session->getCsrfToken()->getValue()))"
                                class="ms-2 btn btn-outline-primary btn-sm" role="button">
                                 <span class="fa fa-pencil-square" aria-hidden="true"></span>

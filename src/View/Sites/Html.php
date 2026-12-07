@@ -123,7 +123,7 @@ class Html extends DataViewHtml
 	 */
 	protected bool $canEdit = false;
 
-	/** @var bool Can the user schedule updates, take backups, run scans etc. on this site? */
+	/** @var bool Can the user manage this site: schedule updates, take backups, run scans etc.? */
 	protected bool $canRun = false;
 
 	/**
@@ -269,7 +269,7 @@ class Html extends DataViewHtml
 		/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 		$this->item    = $this->getModel();
 		$this->canEdit = $this->item->canEdit();
-		$this->canRun  = $this->container->userManager->getUser()->authorise('panopticon.run', $this->item);
+		$this->canRun  = $this->container->userManager->getUser()->canManageSite($this->item);
 
 		$this->addWikiHelpButton();
 
@@ -305,15 +305,16 @@ class Html extends DataViewHtml
 		$this->groupColours = $this->getModel('groups')->getGroupColours(false);
 
 		$user      = $this->container->userManager->getUser();
-		$canAdd    = $user->getPrivilege('panopticon.admin') || $user->getPrivilege('panopticon.addown');
-		$canEdit   = $user->getPrivilege('panopticon.admin') || $user->getPrivilege('panopticon.editown');
-		$canDelete = $user->getPrivilege('panopticon.admin') || $user->getPrivilege('panopticon.editown');
+		$canAdd    = $user->canAddSites();
+		// Whether they may edit or delete a particular site is checked when they do; here, whether they can at all
+		$canEdit   = $user->canManageAnySite();
+		$canDelete = $user->canManageAnySite();
 		$buttons   = [];
 		$buttons[] = $canAdd ? 'add' : null;
 		$buttons[] = $canEdit ? 'edit' : null;
 		$buttons[] = $canDelete ? 'delete' : null;
-        // Batch changes the sites' groups, which only global administrators may do
-        $buttons[] = $user->getPrivilege('panopticon.admin') ? 'batch' : null;
+        // Batch changes the sites' groups, which only Superusers may do
+        $buttons[] = $user->canChangeSiteGroupsOrOwner() ? 'batch' : null;
 
 		$this->container->application->getDocument()->getToolbar()->clearButtons();
 		$this->addButtons($buttons);
@@ -462,7 +463,7 @@ class Html extends DataViewHtml
 		/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 		$this->item             = $this->getModel();
 		$this->canEdit          = $this->item->canEdit();
-		$this->canRun           = $this->container->userManager->getUser()->authorise('panopticon.run', $this->item);
+		$this->canRun           = $this->container->userManager->getUser()->canManageSite($this->item);
 		$this->siteConfig       = $this->item->getConfig();
 		$this->connectorVersion = $this->siteConfig->get('core.panopticon.version');
 		$this->connectorAPI     = $this->siteConfig->get('core.panopticon.api');
@@ -748,7 +749,7 @@ class Html extends DataViewHtml
 				);
 			}
 
-			if ($this->getContainer()->userManager->getUser()->getPrivilege('panopticon.super', false))
+			if ($this->getContainer()->userManager->getUser()->isSuperUser())
 			{
 				$troubleshootDropdown->addButton(
 					new Button(

@@ -34,7 +34,7 @@ class OwnerAccessTest extends AbstractApiIntegrationTestCase
 
 		$creator        = (int) $this->createUser(['parameters' => ['acl.panopticon.super' => 1]])->getId();
 		$this->owner    = (int) $this->createUser(
-			['parameters' => ['acl.panopticon.editown' => 1, 'acl.panopticon.addown' => 1]]
+			['parameters' => ['acl.panopticon.editown' => 1, 'acl.panopticon.addown' => 1, 'acl.panopticon.selfserve' => 1]]
 		)->getId();
 		$this->stranger = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
 

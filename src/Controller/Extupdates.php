@@ -120,8 +120,8 @@ class Extupdates extends Controller
 				continue;
 			}
 
-			// You can only schedule updates if you have the Execute privilege on the site
-			if (!$user->authorise('panopticon.run', $site))
+			// You can only schedule updates if you can manage the site
+			if (!$user->canManageSite($site))
 			{
 				continue;
 			}

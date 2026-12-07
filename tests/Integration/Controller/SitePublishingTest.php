@@ -12,13 +12,18 @@ namespace Akeeba\Panopticon\Tests\Integration\Controller;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Sites;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\View\Sites\Html;
 
 /**
- * Publishing and unpublishing a site needs Administration on it, also through the edit form.
+ * Publishing and unpublishing a site is for Superusers and Managers of the site, also through the edit form. Its
+ * Self-serve owner can't.
  */
 class SitePublishingTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	public static function enabledProvider(): array
 	{
 		return ['published' => [1], 'unpublished' => [0]];
@@ -31,7 +36,7 @@ class SitePublishingTest extends AbstractControllerIntegrationTestCase
 	 */
 	public function testOwnersCannotChangeItInTheForm(int $enabled): void
 	{
-		$owner  = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
+		$owner  = (int) $this->makeAccessUser('selfserve')->getId();
 		$siteId = $this->site($owner, $enabled);
 
 		$this->loginAs($owner);
@@ -44,26 +49,32 @@ class SitePublishingTest extends AbstractControllerIntegrationTestCase
 		}
 	}
 
-	public function testAdministratorsCanUnpublishInTheForm(): void
+	public function testManagersAndSuperusersCanUnpublishInTheForm(): void
 	{
-		$admin  = (int) $this->createUser(
-			['parameters' => ['acl.panopticon.admin' => 1, 'acl.panopticon.view' => 1]]
-		)->getId();
-		$siteId = $this->site($admin, 1);
+		$group   = $this->makeGroup(SiteRole::MANAGER);
+		$manager = (int) $this->makeAccessUser('plain', [$group])->getId();
+		$super   = (int) $this->makeAccessUser('super')->getId();
 
-		$this->loginAs($admin);
-		$this->saveForm($siteId, []);
+		foreach ([$manager, $super] as $userId)
+		{
+			$siteId = $this->site($manager, 1, [$group]);
 
-		$this->assertSame(0, (int) $this->load($siteId)->enabled);
+			$this->loginAs($userId);
+			$this->saveForm($siteId, []);
+
+			$this->assertSame(0, (int) $this->load($siteId)->enabled);
+		}
 	}
 
-	public function testTheSwitchIsDisabledWithoutAdministration(): void
+	public function testTheSwitchIsDisabledWithoutPublishing(): void
 	{
-		$owner  = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
-		$admin  = (int) $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]])->getId();
-		$siteId = $this->site($owner, 1);
+		$group   = $this->makeGroup(SiteRole::MANAGER);
+		$owner   = (int) $this->makeAccessUser('selfserve')->getId();
+		$manager = (int) $this->makeAccessUser('plain', [$group])->getId();
+		$super   = (int) $this->makeAccessUser('super')->getId();
+		$siteId  = $this->site($owner, 1, [$group]);
 
-		foreach ([[$owner, true], [$admin, false]] as [$userId, $disabled])
+		foreach ([[$owner, true], [$manager, false], [$super, false]] as [$userId, $disabled])
 		{
 			$this->loginAs($userId);
 
@@ -86,16 +97,19 @@ class SitePublishingTest extends AbstractControllerIntegrationTestCase
 		}
 	}
 
-	private function site(int $ownerId, int $enabled): int
+	private function site(int $ownerId, int $enabled, array $groups = []): int
 	{
-		return (int) $this->createSite(
-			[
-				'created_by' => $ownerId,
-				'enabled'    => $enabled,
-				'url'        => 'https://pub-' . bin2hex(random_bytes(3)) . '.example/api',
-				'config'     => json_encode(['config' => ['apiKey' => 'abc123']]),
-			]
-		)->getId();
+		$siteId = (int) $this->makeAccessSite($ownerId, $groups, ['config' => ['apiKey' => 'abc123']])->getId();
+
+		$db = $this->container->db;
+		$db->setQuery(
+			$db->getQuery(true)
+				->update($db->quoteName('#__sites'))
+				->set($db->quoteName('enabled') . ' = ' . $enabled)
+				->where($db->quoteName('id') . ' = ' . $siteId)
+		)->execute();
+
+		return $siteId;
 	}
 
 	/**
