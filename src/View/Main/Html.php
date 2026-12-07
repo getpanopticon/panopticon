@@ -208,8 +208,10 @@ class Html extends \Awf\Mvc\DataView\Html
 		// Groups map
 		/** @var Groups $groupsModel */
 		$groupsModel        = $this->getModel('groups');
-		$this->groupMap     = $groupsModel->getGroupMap();
-		$this->groupColours = $groupsModel->getGroupColours();
+		// Only the groups of the sites this user can see; a group title must not leak from a site they cannot view
+		$currentUser        = $this->container->userManager->getUser();
+		$this->groupMap     = $groupsModel->getGroupMap(true, $currentUser);
+		$this->groupColours = $groupsModel->getGroupColours(true, $currentUser);
 
 		// Create the lists object
 		$this->lists = new \stdClass();

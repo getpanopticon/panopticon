@@ -67,6 +67,7 @@ Akeeba Panopticon 2.6.0
 # [LOW] Update summary email: version numbers and extension IDs reported by the site were not escaped
 # [LOW] Site editing: users who could edit a site saw the names of every user group
 # [LOW] Extensions, Extension Updates, Core Updates: the site filter listed every site's name to every user
+# [LOW] Sites, Extensions, update and dashboard pages showed the names of groups of sites the user could not see
 # [LOW] Scheduled report emails could be sent to user groups which have nothing to do with the site
 # [LOW] Edit Own users without View could not reload the information of their own sites
 # [LOW] JSON API, MCP server: users with Execute could not read the scheduled tasks of their sites

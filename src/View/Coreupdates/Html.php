@@ -45,8 +45,10 @@ class Html extends BaseHtmlView
 		$this->setTitle($this->getLanguage()->text('PANOPTICON_' . Inflector::pluralize($this->getName()) . '_TITLE'));
 
 		// Groups map
-		$this->groupMap     = $this->getModel('groups')->getGroupMap();
-		$this->groupColours = $this->getModel('groups')->getGroupColours();
+		// Only the groups of the sites this user can see; a group title must not leak from a site they cannot view
+		$currentUser        = $this->container->userManager->getUser();
+		$this->groupMap     = $this->getModel('groups')->getGroupMap(true, $currentUser);
+		$this->groupColours = $this->getModel('groups')->getGroupColours(true, $currentUser);
 
 		// If no list limit is set, use the Panopticon default (50) instead of All (AWF's default).
 		$limit = $this->getModel()->getState('limit', 50, 'int');
