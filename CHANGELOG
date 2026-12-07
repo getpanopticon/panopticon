@@ -21,6 +21,7 @@ Akeeba Panopticon 2.5.1
 # [HIGH] Edit Own let users manage scheduled reports, backups and scans of sites they did not create
 # [HIGH] Managing one site's schedules allowed deleting or changing any scheduled task, even system ones
 # [HIGH] Administrators of one site could delete, publish or unpublish other sites
+# [HIGH] Access to one site allowed scheduling updates and other actions on any site
 # [MEDIUM] Users with the Edit Own privilege were emailed about every site, not only the sites they created
 # [MEDIUM] Extensions, Extension Updates: auto-update icons used the first site's preferences for all sites [gh-1120]
 # [MEDIUM] Core Updates: on MariaDB, sites already on the latest version were listed (6.2.2 -> 6.2.2) [gh-1119]

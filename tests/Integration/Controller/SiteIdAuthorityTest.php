@@ -84,6 +84,77 @@ class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 		$this->assertRowCount('#__sites', $this->theirs, 1);
 	}
 
+	public static function urlReadingTaskProvider(): array
+	{
+		return [
+			'clear core update error'      => ['clearUpdateScheduleError', 'joomlaupdate'],
+			'clear extension update error' => ['clearExtensionUpdatesScheduleError', 'extensionsupdate'],
+		];
+	}
+
+	/**
+	 * Several tasks read the site ID from the URL, whereas form data overrides it in the request as a whole.
+	 *
+	 * @dataProvider urlReadingTaskProvider
+	 */
+	public function testSiteInTheUrlIsAuthorisedToo(string $task, string $type): void
+	{
+		$theirTask = $this->createTask($this->theirs, $type);
+
+		try
+		{
+			$this->runWithUrlId($task, $this->theirs, $this->mine);
+			$this->fail('Access must be denied');
+		}
+		catch (AccessDenied)
+		{
+			$this->assertRowCount('#__tasks', $theirTask, 1);
+		}
+	}
+
+	/**
+	 * @dataProvider urlReadingTaskProvider
+	 */
+	public function testUrlTasksStillWorkOnMyOwnSite(string $task, string $type): void
+	{
+		$myTask = $this->createTask($this->mine, $type);
+
+		$this->runWithUrlId($task, $this->mine, $this->mine);
+
+		$this->assertRowCount('#__tasks', $myTask, 0);
+	}
+
+	private function runWithUrlId(string $task, int $urlId, int $requestId): void
+	{
+		$get  = $_GET;
+		$_GET = ['id' => (string) $urlId];
+
+		try
+		{
+			$this->runSites($task, ['id' => $requestId]);
+		}
+		finally
+		{
+			$_GET = $get;
+		}
+	}
+
+	private function createTask(int $siteId, string $type): int
+	{
+		$db   = $this->container->db;
+		$task = (object) [
+			'site_id'         => $siteId,
+			'type'            => $type,
+			'params'          => '{}',
+			'cron_expression' => '@daily',
+			'enabled'         => 0,
+			'last_exit_code'  => 0,
+		];
+		$db->insertObject('#__tasks', $task);
+
+		return (int) $db->insertid();
+	}
+
 	private function runSites(string $task, array $input): void
 	{
 		$this->dispatch(Sites::class, $task, $input + ['view' => 'sites']);

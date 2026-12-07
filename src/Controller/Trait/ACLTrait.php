@@ -365,10 +365,11 @@ trait ACLTrait
 	/**
 	 * Does the current user have all the privileges on every site the request names?
 	 *
-	 * DataController acts on `cid` in preference to `id`, so checking just one of them is not enough.
+	 * DataController acts on `cid` in preference to `id`, and several tasks read `id` from the URL, which form data
+	 * overrides in the request as a whole. Checking just one of these is not enough.
 	 *
 	 * @param   array  $requiredPrivileges  Privileges, without the `panopticon.` prefix.
-	 * @param   int    $id                  The site ID the request names.
+	 * @param   int    $id                  The `id` of the request as a whole.
 	 *
 	 * @return  bool
 	 */
@@ -376,6 +377,11 @@ trait ACLTrait
 	{
 		$user    = $this->container->userManager->getUser();
 		$siteIds = [$id];
+
+		if ($urlId = $this->input->get->getInt('id', 0))
+		{
+			$siteIds[] = $urlId;
+		}
 
 		foreach ($this->input->get('cid', [], 'array') as $value)
 		{
