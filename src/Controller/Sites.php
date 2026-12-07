@@ -1895,6 +1895,13 @@ class Sites extends DataController
 			// Handle the "enabled" field
 			$data['enabled'] = in_array(strtolower($data['enabled'] ?? ''), ['on', 'checked', 1, true]);
 
+			// Publishing needs Administration. Everyone else keeps what the site has, and adds published sites. Their
+			// checkbox is disabled, therefore not submitted, so the input says nothing.
+			if (!$canAdmin)
+			{
+				$data['enabled'] = $id ? (int) $model->enabled : 1;
+			}
+
 			// Handle all the config keys
 			if (isset($data['config']) && is_array($data['config']) && !empty($data['config']))
 			{

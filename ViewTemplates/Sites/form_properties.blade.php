@@ -12,6 +12,8 @@ defined('AKEEBA') || die;
  */
 $config  = $this->item?->getConfig() ?? new Awf\Registry\Registry();
 $isSuper = $this->container->userManager->getUser()->getPrivilege('panopticon.admin');
+// Publishing needs Administration on this site, which a global administrator has on all of them
+$canPublish = $this->container->userManager->getUser()->authorise('panopticon.admin', $this->item);
 
 // This is an unwanted effect of how AWF parses the default value on timestamp columns.
 if ($this->item->created_on === 'CURRENT_TIMESTAMP')
@@ -27,7 +29,8 @@ if ($this->item->created_on === 'CURRENT_TIMESTAMP')
         <div class="form-check form-switch">
             <input class="form-check-input" type="checkbox" value="1"
                    name="enabled" id="enabled"
-                    {{ $this->item->enabled ? 'checked' : '' }}
+                    {{ $this->item->enabled || (!$canPublish && !$this->item->getId()) ? 'checked' : '' }}
+                    {{ $canPublish ? '' : 'disabled' }}
             >
             <label class="form-check-label" for="enabled">
                 @lang('PANOPTICON_LBL_TABLE_HEAD_ENABLED')

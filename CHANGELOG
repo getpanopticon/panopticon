@@ -40,6 +40,7 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] Uptime monitor: a site which stayed down showed as down since the last check, not since it went down
 # [MEDIUM] Site Reports: the uptime monitor never recorded a site going down or coming back up
 # [MEDIUM] A plugin or user_code registering its own task at startup made all built-in tasks disappear
+# [LOW] Users with Edit Own could publish and unpublish their sites by editing them
 # [LOW] Site emails had an empty To address; emails with only CC addresses to go to were not sent
 # [LOW] CC addresses written as Name <address> lost their last character, so the email never arrived
 # [LOW] Scheduled Update Summary emails were not sent to the site's CC addresses

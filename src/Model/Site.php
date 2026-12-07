@@ -575,6 +575,16 @@ class Site extends DataModel
 			throw new RuntimeException(implode('; ', $errors), 400);
 		}
 
+		// Publishing and unpublishing needs Administration; new sites are published.
+		if (
+			array_key_exists('enabled', $payload)
+			&& (bool) $payload['enabled'] !== ($isAdd || (bool) $this->enabled)
+			&& !$this->getContainer()->userManager->getUser()->authorise('panopticon.admin', $this)
+		)
+		{
+			throw new RuntimeException('Only administrators may publish or unpublish a site.', 403);
+		}
+
 		// Merge incoming config into the existing one (or an empty Registry on add).
 		$config = $isAdd ? new Registry() : $this->getConfig();
 		$groups = (array) ($config->get('config.groups', []) ?: []);
