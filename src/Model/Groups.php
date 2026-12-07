@@ -137,19 +137,33 @@ class Groups extends DataModel
 	 */
 	public function receivesSiteEmails(): bool
 	{
-		$role = $this->getRole();
+		return self::siteEmailsFor($this->getRole(), $this->site_emails);
+	}
 
+	/**
+	 * The one rule which decides whether the members of a group receive site notification emails.
+	 *
+	 * Never for a role of `none`. Otherwise the stored value, or the role's default when it is NULL or empty.
+	 *
+	 * @param   SiteRole  $role    The group's role
+	 * @param   mixed     $stored  The raw `site_emails` column value
+	 *
+	 * @return  bool
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public static function siteEmailsFor(SiteRole $role, mixed $stored): bool
+	{
 		if ($role === SiteRole::NONE)
 		{
 			return false;
 		}
 
-		if ($this->site_emails === null || $this->site_emails === '')
+		if ($stored === null || $stored === '')
 		{
 			return $role->defaultSiteEmails();
 		}
 
-		return !empty($this->site_emails);
+		return !empty($stored);
 	}
 
 	/**

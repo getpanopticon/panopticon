@@ -16,6 +16,7 @@ use Akeeba\Panopticon\Library\Cache\CacheFactory;
 use Akeeba\Panopticon\Library\Http\HttpFactory;
 use Akeeba\Panopticon\Library\Logger\LoggerFactoryService;
 use Akeeba\Panopticon\Library\Mailer\Mailer;
+use Akeeba\Panopticon\Library\Permissions\AccessPolicy;
 use Akeeba\Panopticon\Library\Queue\QueueFactory;
 use Akeeba\Panopticon\Library\Task\Registry as TaskRegistry;
 use Akeeba\Panopticon\Library\WebPush\VapidHelper;
@@ -24,6 +25,7 @@ use Psr\Log\LoggerInterface;
 
 /**
  * @property-read Configuration        $appConfig     The application configuration registry
+ * @property-read AccessPolicy         $accessPolicy  The 2.6.0 access policy (who may view or manage which site)
  * @property-read CacheFactory         $cacheFactory  The cache pool factory
  * @property-read HttpFactory          $httpFactory   A factory for Guzzle HTTP client instances
  * @property-read LoggerFactoryService $loggerFactory A factory for LoggerInterface instances
@@ -56,6 +58,8 @@ class Container extends AWFContainer
 		);
 		$values['session']              = new SessionProvider();
 		$values['segment']              = new SegmentProvider();
+
+		$values['accessPolicy'] ??= (fn(Container $c) => new AccessPolicy($c));
 
 		$values['appConfig'] ??= (fn(Container $c) => new Configuration($c));
 
