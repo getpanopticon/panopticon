@@ -177,6 +177,49 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 		$this->assertSame(403, $this->invokeHandler(Modify::class, ['id' => $taskId])['status']);
 	}
 
+	/**
+	 * Changing only the schedule must not set running what the user could not have asked for.
+	 */
+	public function testStoredParamsAreCheckedWhenATaskIsChanged(): void
+	{
+		$taskId = $this->superTask(['sites' => [$this->ownSiteId, $this->otherSiteId], 'url' => 'https://x.test/a.zip']);
+
+		$this->loginAs($this->adminId);
+		$this->setJsonRequestBody(['enabled' => true, 'cron_expression' => '* * * * *']);
+		$response = $this->invokeHandler(Modify::class, ['id' => $taskId]);
+
+		$this->assertSame(403, $response['status']);
+		$this->assertSame([$this->ownSiteId, $this->otherSiteId], $this->storedParams($taskId)['sites']);
+	}
+
+	public function testATaskChangedByAUserInstallsUnderTheirName(): void
+	{
+		$taskId = $this->superTask(['sites' => [$this->ownSiteId], 'url' => 'https://x.test/a.zip']);
+
+		$this->loginAs($this->adminId);
+		$this->setJsonRequestBody(['enabled' => true]);
+
+		$this->assertSame(200, $this->invokeHandler(Modify::class, ['id' => $taskId])['status']);
+		$this->assertSame($this->adminId, $this->storedParams($taskId)['initiating_user']);
+		$this->assertSame('https://x.test/a.zip', $this->storedParams($taskId)['url']);
+	}
+
+	private function superTask(array $params): int
+	{
+		$this->loginAs($this->otherUserId);
+		$this->setJsonRequestBody(
+			[
+				'site_id'         => $this->ownSiteId,
+				'type'            => 'extensioninstall',
+				'cron_expression' => '@daily',
+				'enabled'         => false,
+				'params'          => $params,
+			]
+		);
+
+		return (int) $this->invokeHandler(Add::class)['body']['data']['id'];
+	}
+
 	public function testAddRejectsSitesTheUserDoesNotAdminister(): void
 	{
 		$response = $this->add(['sites' => [$this->ownSiteId, $this->otherSiteId]]);

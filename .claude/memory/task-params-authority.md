@@ -29,11 +29,13 @@ Panopticon itself. Add a new type to that list only if it cannot reach beyond `s
 
 ## Decided on purpose
 
+- `Task\Modify` guards the **stored** params too when the request sends none: re-enabling or rescheduling a task runs
+  them just the same.
 - `guardTaskParams()` forces `initiating_user` only when `sites` or `initiating_user` is present. Forcing it for every
   non-super payload adds nothing: without `sites`, `extensioninstall` does nothing, and a future parameter with another
   name would bypass it anyway.
-- "`initiating_user` 0 means system task" is a fail-open default, reachable only by super users, who can already install
-  anywhere. A server-side system-task marker (a new DB column) was judged disproportionate.
+- "`initiating_user` 0 means system task" is a fail-open default. Only super users can create such a task, and anyone else
+  changing it replaces the 0 with their own ID. A server-side system-task marker (a new DB column) was judged disproportionate.
 
 ## Tests
 

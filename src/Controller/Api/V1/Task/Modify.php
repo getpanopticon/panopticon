@@ -105,6 +105,19 @@ class Modify extends AbstractApiHandler
 			);
 		}
 
+		// Whatever is not replaced still runs after this change, e.g. when only re-enabling a task. It must pass the same
+		// checks, which also puts the caller's name on it.
+		if (!array_key_exists('params', $updateData) && !$isSuper)
+		{
+			$stored  = $model->getParams()->toArray();
+			$guarded = $this->guardTaskParams($stored);
+
+			if ($guarded !== $stored)
+			{
+				$updateData['params'] = $guarded;
+			}
+		}
+
 		try
 		{
 			$model->validateAndSave($updateData);
