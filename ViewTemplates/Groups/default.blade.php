@@ -46,6 +46,9 @@ $token = $this->container->session->getCsrfToken()->getValue();
             <th>
                 {{ $this->getContainer()->html->grid->sort('PANOPTICON_GROUPS_TABLE_HEAD_TITLE', 'title', $this->lists->order_Dir, $this->lists->order, 'browse') }}
             </th>
+            <th>
+                @lang('PANOPTICON_GROUPS_TABLE_HEAD_ACCESS')
+            </th>
             <th class="pnp-w-5">
                 {{ $this->getContainer()->html->grid->sort('PANOPTICON_LBL_TABLE_HEAD_NUM', 'id', $this->lists->order_Dir, $this->lists->order, 'browse', attribs: [
                     'aria-label' => $this->getLanguage()->text('PANOPTICON_LBL_TABLE_HEAD_NUM_SR')
@@ -64,6 +67,31 @@ $token = $this->container->session->getCsrfToken()->getValue();
                 <a href="@route(sprintf('index.php?view=group&task=edit&id=%d', $group->id))">
                     @include('Common/groupbadge', ['title' => $group->title, 'colour' => $group->colour ?? null])
                 </a>
+            </td>
+            <td data-label="@lang('PANOPTICON_GROUPS_TABLE_HEAD_ACCESS')">
+                <?php
+                $groupRole = \Akeeba\Panopticon\Library\Permissions\SiteRole::fromStored($group->role ?? null);
+                $roleClass = match ($groupRole)
+                {
+                    \Akeeba\Panopticon\Library\Permissions\SiteRole::MANAGER => 'text-bg-warning',
+                    \Akeeba\Panopticon\Library\Permissions\SiteRole::VIEWER => 'text-bg-info',
+                    default => 'text-bg-secondary',
+                };
+                $groupEmails = \Akeeba\Panopticon\Model\Groups::siteEmailsFor($groupRole, $group->site_emails ?? null);
+                ?>
+                <div class="d-flex flex-row flex-wrap gap-2 align-items-center">
+                    <span class="badge {{{ $roleClass }}}">
+                        @lang('PANOPTICON_GROUPS_ROLE_' . strtoupper($groupRole->value))
+                    </span>
+                    @if (!empty($group->all_sites))
+                    <span class="badge text-bg-primary">@lang('PANOPTICON_GROUPS_LBL_ALL_SITES')</span>
+                    @endif
+                    @if ($groupEmails)
+                    <span class="fa fa-envelope fa-fw text-muted" aria-hidden="true"
+                          title="@lang('PANOPTICON_GROUPS_FIELD_SITE_EMAILS')"></span>
+                    <span class="visually-hidden">@lang('PANOPTICON_GROUPS_FIELD_SITE_EMAILS')</span>
+                    @endif
+                </div>
             </td>
             <td data-label="@lang('PANOPTICON_LBL_TABLE_HEAD_NUM')">
                 {{{ $group->id }}}

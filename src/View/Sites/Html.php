@@ -138,13 +138,9 @@ class Html extends DataViewHtml
 	protected function canUseConnectionDoctor(): bool
 	{
 		$user = $this->getContainer()->userManager->getUser();
+		$site = ($this->item ?? null) instanceof \Akeeba\Panopticon\Model\Site && $this->item->getId() ? $this->item : null;
 
-		return match ($this->getContainer()->appConfig->get('connection_doctor_access', 'own'))
-		{
-			'super' => (bool) $user->getPrivilege('panopticon.super'),
-			'admin' => $user->getPrivilege('panopticon.super') || $user->getPrivilege('panopticon.admin'),
-			default => true,
-		};
+		return $this->getContainer()->accessPolicy->canUseConnectionDoctor($user, $site);
 	}
 
 	protected ?DateTime $cronStuckTime = null;

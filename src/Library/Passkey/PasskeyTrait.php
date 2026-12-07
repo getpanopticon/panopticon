@@ -33,9 +33,9 @@ trait PasskeyTrait
 			return true;
 		}
 
-		// Is the user an Administrator and passkey_login_force_admin enabled?
+		// Is the user a Manager (member of a group whose role is Manager) and passkey_login_force_admin enabled?
 		if ($appConfig->get('passkey_login_force_admin', false)
-		    && $user->getPrivilege('panopticon.admin'))
+		    && $user->isInManagerGroup())
 		{
 			return true;
 		}

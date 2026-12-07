@@ -211,8 +211,8 @@ class Users extends DataModel
 			return false;
 		}
 
-		// Check administrator restriction
-		if (!$appConfig->get('pwreset_admin', false) && $user->getPrivilege('panopticon.admin', false))
+		// Check Manager restriction (members of any Manager group, all-sites groups included)
+		if (!$appConfig->get('pwreset_admin', false) && $user->isInManagerGroup())
 		{
 			return false;
 		}

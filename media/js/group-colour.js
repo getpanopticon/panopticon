@@ -242,12 +242,58 @@
         refreshPreview();
     };
 
+    // The role of the group: "No access" disables the emails switch; a new group's switch follows the role until touched
+    const onRoleReady = () =>
+    {
+        const role      = document.getElementById("role");
+        const emails    = document.getElementById("site_emails");
+        const emailsOff = document.getElementById("site_emails_off");
+
+        if (!role || !emails)
+        {
+            return;
+        }
+
+        let touched = role.dataset.newGroup !== "1";
+
+        emails.addEventListener("change", () =>
+        {
+            touched = true;
+        });
+
+        const onRoleChange = () =>
+        {
+            const noAccess = role.value === "none";
+
+            emails.disabled = noAccess;
+
+            if (emailsOff)
+            {
+                emailsOff.disabled = noAccess;
+            }
+
+            if (!touched && !noAccess)
+            {
+                emails.checked = role.options[role.selectedIndex].dataset.siteEmails === "1";
+            }
+        };
+
+        role.addEventListener("change", onRoleChange);
+        onRoleChange();
+    };
+
+    const onReady = () =>
+    {
+        onDOMContentLoaded();
+        onRoleReady();
+    };
+
     if (document.readyState === "loading")
     {
-        document.addEventListener("DOMContentLoaded", onDOMContentLoaded);
+        document.addEventListener("DOMContentLoaded", onReady);
     }
     else
     {
-        onDOMContentLoaded();
+        onReady();
     }
 })();

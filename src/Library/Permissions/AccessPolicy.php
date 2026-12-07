@@ -117,6 +117,64 @@ class AccessPolicy
 		return false;
 	}
 
+	/**
+	 * The three values of the `connection_doctor_access` option, in the order they widen access.
+	 *
+	 * @since __DEPLOY_VERSION__
+	 */
+	public const CONNECTION_DOCTOR_MODES = ['super', 'manager', 'selfserve'];
+
+	/**
+	 * Normalise the stored `connection_doctor_access` value. The pre-2.6.0 values keep working: `admin` is `manager`,
+	 * `own` is `selfserve`. Anything unknown or empty is the default, `manager`.
+	 *
+	 * @param   mixed  $stored  The value from the configuration
+	 *
+	 * @return  string  One of CONNECTION_DOCTOR_MODES
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public static function normaliseConnectionDoctorMode(mixed $stored): string
+	{
+		$stored = is_string($stored) ? strtolower(trim($stored)) : '';
+
+		return match ($stored)
+		{
+			'super' => 'super',
+			'selfserve', 'own' => 'selfserve',
+			default => 'manager',
+		};
+	}
+
+	/**
+	 * May the user run the Connection Doctor? Decided by the `connection_doctor_access` option:
+	 *
+	 * - `super`: Superusers only;
+	 * - `manager` (the default): Superusers, and Managers of the site through a group (all-sites groups included);
+	 * - `selfserve`: also whoever manages the site because they own it as a Self-serve user; and, for a site which is
+	 *   being added (no site yet), whoever may add sites.
+	 *
+	 * This is a second gate on top of the right to edit the site, which callers check first.
+	 *
+	 * @param   User       $user  The user
+	 * @param   Site|null  $site  The site; NULL for a site which is being added
+	 *
+	 * @since  __DEPLOY_VERSION__
+	 */
+	public function canUseConnectionDoctor(User $user, ?Site $site): bool
+	{
+		if ($this->isSuper($user))
+		{
+			return true;
+		}
+
+		return match (self::normaliseConnectionDoctorMode($this->container->appConfig->get('connection_doctor_access', 'manager')))
+		{
+			'super' => false,
+			'manager' => $site !== null && $this->managesViaGroup($user, $site),
+			'selfserve' => $site !== null ? $this->canManage($user, $site) : $this->canAddSites($user),
+		};
+	}
+
 	// ------------------------------------------------------------------------------------------------------------
 	// Questions about one site
 	// ------------------------------------------------------------------------------------------------------------

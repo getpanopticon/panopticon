@@ -113,6 +113,9 @@ Superuser | Superbeheerder |
 Viewer | Kijker | Group role / user flag (2.6.0 permissions)
 Manager | Manager | Group role / user flag (2.6.0 permissions)
 Self-serve | Zelfbediening | Group role / user flag (2.6.0 permissions)
+Role | Rol | Group role (2.6.0 permissions)
+No access | Geen toegang | Group role / user without access
+Access | Toegang | Column of the groups list
 Username | Gebruikersnaam |
 Password | Wachtwoord |
 Login | Aanmelden |

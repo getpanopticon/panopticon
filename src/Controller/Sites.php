@@ -149,7 +149,7 @@ class Sites extends DataController
 			throw new RuntimeException($this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
 		}
 
-		$this->assertConnectionDoctorAccess();
+		$this->assertConnectionDoctorAccess($site);
 
 		try
 		{
@@ -244,23 +244,16 @@ class Sites extends DataController
 	 * unreachable for a host which is not a working Joomla site. It leaks the same weak error string as everything
 	 * else, not a response body, and gating ordinary Joomla API diagnostics would hurt legitimate use for no gain.
 	 *
+	 * @param   SiteModel|null  $site  The site the Doctor is run on; NULL for a site which is being added
+	 *
 	 * @return  void
 	 * @throws  RuntimeException  If the current user may not use the Connection Doctor.
 	 * @since   1.4.0
 	 */
-	private function assertConnectionDoctorAccess(): void
+	private function assertConnectionDoctorAccess(?SiteModel $site): void
 	{
-		$mode = $this->container->appConfig->get('connection_doctor_access', 'own');
-		$user = $this->container->userManager->getUser();
-
-		// Note: the panopticon.super privilege implies every other privilege; the checks below are explicit anyway.
-		$allowed = match ($mode)
-		{
-			'super' => (bool) $user->getPrivilege('panopticon.super'),
-			'admin' => $user->getPrivilege('panopticon.super') || $user->getPrivilege('panopticon.admin'),
-			// 'own', the default: the canAddEditOrSave() check made by the caller is the entire gate, as before.
-			default => true,
-		};
+		$user    = $this->container->userManager->getUser();
+		$allowed = $this->container->accessPolicy->canUseConnectionDoctor($user, $site);
 
 		if ($allowed)
 		{

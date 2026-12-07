@@ -113,6 +113,9 @@ Superuser | Superbenutzer |
 Viewer | Betrachter | Group role / user flag (2.6.0 permissions)
 Manager | Manager | Group role / user flag (2.6.0 permissions)
 Self-serve | Self-Service | Group role / user flag (2.6.0 permissions)
+Role | Rolle | Group role (2.6.0 permissions)
+No access | Kein Zugriff | Group role / user without access
+Access | Zugriff | Column of the groups list
 Username | Benutzername |
 Password | Passwort |
 Login | Anmelden | Verb

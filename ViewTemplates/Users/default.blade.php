@@ -73,20 +73,13 @@ $langInfo   = $this->getContainer()->helper->setup->getLanguagesAsFlagInfo(
 				<?php
 				$params        = new Awf\Registry\Registry($user->parameters);
 				$permissions   = $params->get('acl.panopticon');
-				$noPermissions = !array_reduce((array) $permissions, fn($carry, $x) => $carry || $x);
+				$isSuper       = !empty($permissions?->super);
+				$isSelfServe   = !empty($permissions?->selfserve);
+				$noPermissions = !$isSuper && !$isSelfServe;
 				$userGroups    = $params->get('usergroups') ?: [];
 				$userGroups    = is_array($userGroups) ? $userGroups : [$userGroups];
 				$userGroups    = array_filter($userGroups, fn($x) => array_key_exists($x, $allUserGroups));
 				$noUserGroups  = empty($userGroups);
-				$standardPerms = array_keys(
-					array_filter(
-						array_filter(
-							(array) $permissions,
-							fn($x) => !in_array($x, ['super', 'admin']),
-							ARRAY_FILTER_USE_KEY
-						)
-					)
-                );
 				?>
             <tr>
                 <td>
@@ -143,40 +136,23 @@ $langInfo   = $this->getContainer()->helper->setup->getLanguagesAsFlagInfo(
                                 @lang('PANOPTICON_USERS_LBL_NOACCESS')
                             </span>
                         </div>
-                        @elseif ($permissions->super)
+                        @elseif ($isSuper)
                         <div class="d-flex flex-row gap-2 align-items-center">
                             <span class="fa fa-id-card-clip fa-fw text-success" aria-hidden="true"></span>
                             <span class="fw-bold text-muted">
                                 @lang('PANOPTICON_PRIVILEGE_SUPER')
                             </span>
                         </div>
-                        @elseif ($permissions->admin)
+                        @elseif ($isSelfServe)
                         <div class="d-flex flex-row gap-2 align-items-center">
-                            <span class="fa fa-gear fa-fw text-warning" aria-hidden="true"></span>
+                            <span class="fa fa-user-pen fa-fw text-info" aria-hidden="true"></span>
                             <span class="fw-semibold text-muted">
-                                @lang('PANOPTICON_PRIVILEGE_ADMIN')
+                                @lang('PANOPTICON_PRIVILEGE_SELFSERVE')
                             </span>
                         </div>
-                        @else
-                            @foreach($standardPerms as $perm)
-                            <?php
-                            $icon = match ($perm)
-                            {
-                                'view' => 'fa-eye',
-                                'run' => 'fa-person-walking',
-                                'addown' => 'fa-user-plus text-body-tertiary',
-                                'editown' => 'fa-user-pen text-body-tertiary',
-                            } ?>
-                            <div class="d-flex flex-row gap-2 align-items-center">
-                                <span class="fa {{{ $icon }}} fa-fw" aria-hidden="true"></span>
-                                <span class="text-muted">
-                                    @lang(sprintf('PANOPTICON_PRIVILEGE_%s', $perm))
-                                </span>
-                            </div>
-                            @endforeach
                         @endif
                     </div>
-                    @unless ($noUserGroups || $permissions->super || $permissions->admin)
+                    @unless ($noUserGroups || $isSuper)
                         <div class="small text-muted {{ $noPermissions ? 'mt-0' : 'mt-1' }}">
                         @if(count($userGroups) > 2)
                             <details>

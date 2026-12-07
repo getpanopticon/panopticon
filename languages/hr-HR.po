@@ -365,58 +365,18 @@ msgstr "Superuser"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_SUPER_HELP"
-msgid "Gives access to application-level configuration and automatically grants all other permissions on all sites."
-msgstr "Omogućuje pristup konfiguraciji na razini aplikacije i automatski dodjeljuje sva ostala dopuštenja na svim stranicama."
+msgid "Can do everything: change Panopticon\'s configuration, manage users and groups, and see and manage every site."
+msgstr "Može sve: mijenjati konfiguraciju Panopticona, upravljati korisnicima i grupama te vidjeti i upravljati svakim web-mjestom."
 
 #, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_VIEW"
-msgid "View"
-msgstr "Pogled"
+msgctxt "PANOPTICON_PRIVILEGE_SELFSERVE"
+msgid "Self-serve"
+msgstr "Samoposluživanje"
 
 #, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_VIEW_HELP"
-msgid "Allows viewing site overview pages."
-msgstr "Omogućuje pregledavanje stranica s pregledom web mjesta."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADMIN"
-msgid "Administration"
-msgstr "Administracija"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADMIN_HELP"
-msgid "Allows (re)configuring any sites."
-msgstr "Omogućuje (ponovno) konfiguriranje bilo koju stranicu."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_RUN"
-msgid "Execute"
-msgstr "Izvrši"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_RUN_HELP"
-msgid "Allows scheduling updates, taking backups, etc."
-msgstr "Omogući planiranje ažuriranja, kreiranje sigurnosnih kopija itd."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADDOWN"
-msgid "Add Own"
-msgstr "Dodaj vlastito"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADDOWN_HELP"
-msgid "Allows adding new sites, owned by the user. The user can always view them. To edit them they additionally need either the Administration or the Self-Manage privilege."
-msgstr "Omogućuje dodavanje novih stranica u vlasništvu korisnika. Korisnik ih uvijek može pregledati. Za njihovo uređivanje dodatno mu je potrebna privilegija Administracija ili Samoupravljanje."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_EDITOWN"
-msgid "Self-Manage"
-msgstr "Samoupravljanje"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_EDITOWN_HELP"
-msgid "Applies only to the sites the user created. Allows viewing and editing them, and executing actions on them such as updates, backups and scans. It does not allow deleting, publishing or unpublishing them."
-msgstr "Odnosi se samo na stranice koje je korisnik stvorio. Omogućuje njihov pregled i uređivanje te izvršavanje radnji na njima, kao što su ažuriranja, sigurnosne kopije i skeniranja. Ne omogućuje njihovo brisanje, objavljivanje ni poništavanje objave."
+msgctxt "PANOPTICON_PRIVILEGE_SELFSERVE_HELP"
+msgid "Can add sites, and manages the sites they added, except for publishing and unpublishing them. Adding a site gives no access to it without this flag. Access to all other sites comes from the user\'s groups."
+msgstr "Može dodavati web-mjesta i upravlja web-mjestima koja je dodao, osim njihova objavljivanja i povlačenja objave. Bez ove oznake dodavanje web-mjesta ne daje pristup njemu. Pristup svim ostalim web-mjestima dolazi iz korisnikovih grupa."
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_FIELD_CREATED_ON"
@@ -6498,24 +6458,24 @@ msgid "Connection Doctor access"
 msgstr "Pristup Doktoru veze"
 
 #, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_OWN"
-msgid "Create / Edit Own Site"
-msgstr "Stvaranje / uređivanje vlastitog web-mjesta"
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_MANAGER"
+msgid "Superusers and Managers"
+msgstr "Superkorisnici i upravitelji"
 
 #, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_ADMIN"
-msgid "Global Create / Edit Sites"
-msgstr "Globalno stvaranje / uređivanje web-mjesta"
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SELFSERVE"
+msgid "Superusers, Managers and Self-serve users"
+msgstr "Superkorisnici, upravitelji i korisnici sa samoposluživanjem"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SUPER"
-msgid "Super Users only"
+msgid "Superusers only"
 msgstr "Samo superkorisnici"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_HELP"
-msgid "Who is allowed to run the Connection Doctor? The Connection Doctor shows you the raw response received from the site, which is what makes it useful for diagnosing a site whose API has been broken by a third party plugin. It also means whoever runs it can read the response from any URL they are able to enter.<br><br><strong>Create / Edit Own Site</strong> is the default and how Panopticon has always worked: anyone who can add or edit a site can run the Connection Doctor on it.<br><br>Choose <strong>Global Create / Edit Sites</strong> or <strong>Super Users only</strong> if you let people you do not fully trust add their own sites. Self-service users will then be unable to diagnose their own connection problems, and you become responsible for supporting them."
-msgstr "Tko smije pokretati Doktor veze? Doktor veze prikazuje neobrađeni odgovor primljen s web-mjesta, zbog čega je koristan za dijagnosticiranje web-mjesta čiji je API pokvario priključak treće strane. To također znači da svatko tko ga pokrene može pročitati odgovor s bilo kojeg URL-a koji može unijeti.<br><br><strong>Stvaranje / uređivanje vlastitog web-mjesta</strong> zadana je opcija i način na koji je Panopticon oduvijek radio: svatko tko može dodati ili urediti web-mjesto može na njemu pokrenuti Doktor veze.<br><br>Odaberite <strong>Globalno stvaranje / uređivanje web-mjesta</strong> ili <strong>Samo superkorisnici</strong> ako dopuštate osobama kojima potpuno ne vjerujete da dodaju vlastita web-mjesta. Korisnici koji sami upravljaju svojim web-mjestima tada neće moći dijagnosticirati vlastite probleme s vezom, a vi postajete odgovorni za njihovu podršku."
+msgid "Who is allowed to run the Connection Doctor? The Connection Doctor shows you the raw response received from the site, which is what makes it useful for diagnosing a site whose API has been broken by a third party plugin. It also means whoever runs it can read the response from any URL they are able to enter.<br><br><strong>Superusers and Managers</strong> is the default: Superusers, and the Managers of a site (through a group), can run the Connection Doctor on it.<br><br><strong>Superusers, Managers and Self-serve users</strong> also lets Self-serve users diagnose the connection problems of the sites they own, and of the site they are adding. Choose it only if you trust them.<br><br><strong>Superusers only</strong> is the strictest choice. Choose it if you let people you do not fully trust manage sites. They will then be unable to diagnose their own connection problems, and you become responsible for supporting them."
+msgstr "Tko smije pokretati Doktor veze? Doktor veze prikazuje neobrađeni odgovor primljen s web-mjesta, zbog čega je koristan za dijagnosticiranje web-mjesta čiji je API pokvario dodatak treće strane. To također znači da svatko tko ga pokrene može pročitati odgovor s bilo kojeg URL-a koji može unijeti.<br><br><strong>Superkorisnici i upravitelji</strong> je zadana opcija: superkorisnici i upravitelji web-mjesta (putem grupe) mogu na njemu pokrenuti Doktor veze.<br><br><strong>Superkorisnici, upravitelji i korisnici sa samoposluživanjem</strong> dodatno omogućuje korisnicima sa samoposluživanjem dijagnosticiranje problema s vezom web-mjesta koja posjeduju i web-mjesta koje dodaju. Odaberite to samo ako im vjerujete.<br><br><strong>Samo superkorisnici</strong> je najstroži izbor. Odaberite ga ako web-mjestima dopuštate upravljati osobama kojima u potpunosti ne vjerujete. Tada neće moći dijagnosticirati vlastite probleme s vezom, a vi ste odgovorni za njihovu podršku."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES"
@@ -7484,8 +7444,8 @@ msgstr "Obavezno MFA za Superuporabnike"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_ADMIN"
-msgid "Force MFA for Administrators"
-msgstr "Obavezno MFA za Administratore"
+msgid "Force MFA for Managers"
+msgstr "Obavezno MFA za Upravitelje"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_FORCE_GROUPS"
@@ -8018,6 +7978,71 @@ msgid "Group Name"
 msgstr "Naziv grupe"
 
 #, phpformat
+msgctxt "PANOPTICON_GROUPS_TABLE_HEAD_ACCESS"
+msgid "Access"
+msgstr "Pristup"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_LBL_ALL_SITES"
+msgid "All sites"
+msgstr "Sva web-mjesta"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_NONE"
+msgid "No access"
+msgstr "Bez pristupa"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_VIEWER"
+msgid "Viewer"
+msgstr "Gledatelj"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_MANAGER"
+msgid "Manager"
+msgstr "Upravitelj"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE"
+msgid "Role"
+msgstr "Uloga"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_NONE"
+msgid "<strong>No access</strong>: the group organises sites and selects email recipients, API token limits and MCP tool restrictions, without giving access to any site."
+msgstr "<strong>Bez pristupa</strong>: grupa organizira web-mjesta te bira primatelje e-pošte, ograničenja API tokena i ograničenja MCP alata, bez davanja pristupa ijednom web-mjestu."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_VIEWER"
+msgid "<strong>Viewer</strong>: members see the group\'s sites, their extensions and their Site Reports, and can reload their information."
+msgstr "<strong>Gledatelj</strong>: članovi vide web-mjesta grupe, njihova proširenja i njihova izvješća o web-mjestima te mogu ponovno učitati njihove informacije."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_MANAGER"
+msgid "<strong>Manager</strong>: members can also edit, update, back up and scan the group\'s sites, schedule tasks for them, install extensions, delete them, and publish or unpublish them."
+msgstr "<strong>Upravitelj</strong>: članovi mogu i uređivati, ažurirati, sigurnosno kopirati i skenirati web-mjesta grupe, planirati zadatke za njih, instalirati proširenja, brisati ih te objavljivati i povlačiti objavu."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ALL_SITES"
+msgid "Applies to all sites"
+msgstr "Vrijedi za sva web-mjesta"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ALL_SITES_HELP"
+msgid "Members have the group\'s role on every site, current and future, without being Superusers. When this is off, the role applies only to the sites which belong to this group."
+msgstr "Članovi imaju ulogu grupe na svakom web-mjestu, postojećem i budućem, a da nisu superkorisnici. Kad je isključeno, uloga vrijedi samo za web-mjesta koja pripadaju ovoj grupi."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_SITE_EMAILS"
+msgid "Members receive emails about the group\'s sites"
+msgstr "Članovi primaju e-poštu o web-mjestima grupe"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_SITE_EMAILS_HELP"
+msgid "Members get the notifications about the sites the group gives them access to. Not available for the role No access. For a new group this follows the role (on for Manager, off for Viewer) until you change it."
+msgstr "Članovi primaju obavijesti o web-mjestima kojima im grupa daje pristup. Nije dostupno za ulogu Bez pristupa. Za novu grupu slijedi ulogu (uključeno za Upravitelja, isključeno za Gledatelja) dok to ne promijenite."
+
+#, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_TITLE"
 msgid "Group Name"
 msgstr "Naziv grupe"
@@ -8128,19 +8153,9 @@ msgid "White"
 msgstr "Bijela"
 
 #, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS"
-msgid "Permissions"
-msgstr "Ovlasti"
-
-#, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS_GROUPS"
 msgid "Permissions &amp; Groups"
 msgstr "Ovlasti &amp; Grupe"
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS_HELP"
-msgid "These privileges will be given to a user belonging to this group for any site which belongs to this group. To let the user see a site\'s overview you need to give them the View privilege."
-msgstr "Ove ovlasti bit će dodijeljene korisniku koji pripada ovoj grupi za svako web-mjesto koje pripada ovoj grupi. Kako biste korisniku dopustili pregled sažetka web-mjesta, morate mu dati ovlast Pregledavanja."
 
 #, phpformat
 msgctxt "PANOPTICON_GROUP_ERR_TITLE_EMPTY"
@@ -8306,6 +8321,11 @@ msgstr "Ovlasti"
 msgctxt "PANOPTICON_USERS_LBL_FIELD_GROUPS"
 msgid "Groups"
 msgstr "Grupe"
+
+#, phpformat
+msgctxt "PANOPTICON_USERS_LBL_FIELD_GROUPS_HELP"
+msgid "Access to sites comes from the role of the groups the user belongs to. A group whose role is No access does not give access to any site."
+msgstr "Pristup web-mjestima dolazi iz uloge grupa kojima korisnik pripada. Grupa s ulogom Bez pristupa ne daje pristup nijednom web-mjestu."
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_EDIT_PROFILE"
@@ -11174,8 +11194,8 @@ msgstr "Prisili prijavu pristupnim ključem za Superuporabnike"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_ADMIN"
-msgid "Force passkey login for Administrators"
-msgstr "Prisili prijavu putem ključa za administratore"
+msgid "Force passkey login for Managers"
+msgstr "Prisili prijavu putem ključa za upravitelje"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET"
@@ -11214,8 +11234,8 @@ msgstr "Resetiranje lozinke dopušteno za Superuporabnike"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_ADMIN"
-msgid "Password reset allowed for Administrators"
-msgstr "Resetiranje lozinke dopušteno za Administratore"
+msgid "Password reset allowed for Managers"
+msgstr "Resetiranje lozinke dopušteno za Upravitelje"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS"

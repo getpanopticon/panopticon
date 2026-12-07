@@ -113,6 +113,9 @@ Superuser | Суперпользователь |
 Viewer | Наблюдатель | Group role / user flag (2.6.0 permissions)
 Manager | Менеджер | Group role / user flag (2.6.0 permissions)
 Self-serve | Самообслуживание | Group role / user flag (2.6.0 permissions)
+Role | Роль | Group role (2.6.0 permissions)
+No access | Нет доступа | Group role / user without access
+Access | Доступ | Column of the groups list
 Username | Имя пользователя |
 Password | Пароль |
 Login | Вход |

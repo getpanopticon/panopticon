@@ -144,6 +144,7 @@ JS;
                                 ],
                                 selected: $user->getParameters()->get('usergroups', [])
                             ) }}
+                            <div class="form-text">@lang('PANOPTICON_USERS_LBL_FIELD_GROUPS_HELP')</div>
                         </div>
                     </div>
                 @endif
@@ -251,43 +252,11 @@ JS;
                         </div>
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" role="switch"
-                                name="permissions[panopticon.admin]" value="1"
-                                {{ $user->getPrivilege('panopticon.admin') ? 'checked' : '' }}
-                                id="permissions_admin">
-                            <label class="form-check-label" for="permissions_admin">@lang('PANOPTICON_PRIVILEGE_ADMIN')</label>
-                            <div class="form-text">@lang('PANOPTICON_PRIVILEGE_ADMIN_HELP')</div>
-                        </div>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                name="permissions[panopticon.view]" value="1"
-                                {{ $user->getPrivilege('panopticon.view') ? 'checked' : '' }}
-                                id="permissions_view">
-                            <label class="form-check-label" for="permissions_view">@lang('PANOPTICON_PRIVILEGE_VIEW')</label>
-                            <div class="form-text">@lang('PANOPTICON_PRIVILEGE_VIEW_HELP')</div>
-                        </div>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                name="permissions[panopticon.run]" value="1"
-                                {{ $user->getPrivilege('panopticon.run') ? 'checked' : '' }}
-                                id="permissions_run">
-                            <label class="form-check-label" for="permissions_run">@lang('PANOPTICON_PRIVILEGE_RUN')</label>
-                            <div class="form-text">@lang('PANOPTICON_PRIVILEGE_RUN_HELP')</div>
-                        </div>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                name="permissions[panopticon.addown]" value="1"
-                                {{ $user->getPrivilege('panopticon.addown') ? 'checked' : '' }}
-                                id="permissions_addown">
-                            <label class="form-check-label" for="permissions_addown">@lang('PANOPTICON_PRIVILEGE_ADDOWN')</label>
-                            <div class="form-text">@lang('PANOPTICON_PRIVILEGE_ADDOWN_HELP')</div>
-                        </div>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch"
-                                name="permissions[panopticon.editown]" value="1"
-                                {{ $user->getPrivilege('panopticon.editown') ? 'checked' : '' }}
-                                id="permissions_editown">
-                            <label class="form-check-label" for="permissions_editown">@lang('PANOPTICON_PRIVILEGE_EDITOWN')</label>
-                            <div class="form-text">@lang('PANOPTICON_PRIVILEGE_EDITOWN_HELP')</div>
+                                name="permissions[panopticon.selfserve]" value="1"
+                                {{ $user->isSelfServe() ? 'checked' : '' }}
+                                id="permissions_selfserve">
+                            <label class="form-check-label" for="permissions_selfserve">@lang('PANOPTICON_PRIVILEGE_SELFSERVE')</label>
+                            <div class="form-text">@lang('PANOPTICON_PRIVILEGE_SELFSERVE_HELP')</div>
                         </div>
                     </div>
                 </fieldset>

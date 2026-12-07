@@ -124,7 +124,7 @@ trait DefaultConfigurationTrait
 			'captcha_hcaptcha_site_key'                  => '',
 			'captcha_hcaptcha_secret_key'                => '',
 			'forbidden_ip_ranges'                        => [],
-			'connection_doctor_access'                   => 'own',
+			'connection_doctor_access'                   => 'manager',
 		];
 	}
 
@@ -191,7 +191,7 @@ trait DefaultConfigurationTrait
 			'mcp_disallowed_tools' => [$this, 'validateMcpToolList'],
 			'forbidden_ip_ranges' => [$this, 'validateIpRangeList'],
 			'connection_doctor_access' => fn($x) => $this->validatePresetValues(
-				$x, 'own', ['own', 'admin', 'super']
+				$x, 'manager', ['super', 'manager', 'selfserve', 'admin', 'own']
 			),
 			'session_timeout' => fn($x) => $this->validateInteger($x, 1440, 3, 535600),
 			'session_save_levels' => fn($x) => $this->validateInteger($x, 0, 0, 5),
