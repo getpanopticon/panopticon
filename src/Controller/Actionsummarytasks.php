@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Controller;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Controller\Trait\SiteTaskGuardTrait;
 use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
 use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Model\Site;
@@ -26,6 +27,7 @@ use Awf\Uri\Uri;
 class Actionsummarytasks extends DataController
 {
 	use ACLTrait;
+	use SiteTaskGuardTrait;
 	use SafeReturnUrlTrait;
 
 	private Site $site;
@@ -85,6 +87,8 @@ class Actionsummarytasks extends DataController
 		{
 			throw new AccessDenied();
 		}
+
+		$this->guardSiteTaskIds((int) $this->site->getId(), 'actionsummaryemail');
 
 		return parent::execute($task);
 	}
