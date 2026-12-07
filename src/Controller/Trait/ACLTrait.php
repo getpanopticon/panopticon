@@ -171,7 +171,8 @@ trait ACLTrait
 			'apply'                              => ['*'],
 			'save'                               => ['*'],
 			'batch'                              => ['*'],
-			'cancel'                             => ['addown', 'editown', 'admin'],
+			// Cancelling changes nothing. With a site `id` every listed privilege would be required on that site.
+			'cancel'                             => ['*'],
 			// NOTE: task keys MUST be lower-case. hasAccess() lower-cases the incoming task before
 			// looking it up here, so a camelCase key can never match and silently falls through to
 			// the '*' => ['admin'] default, defeating the finer read/run grants below.

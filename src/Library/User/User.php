@@ -53,8 +53,11 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 
 	public function authorise(string $privilege, int|Site $site): bool
 	{
+		// Edit Own is never enough by itself: it only applies to the sites I created
+		$isEditOwn = $privilege === 'panopticon.editown';
+
 		// Am I a Super User, or have this privilege globally?
-		if ($this->getPrivilege($privilege))
+		if ($this->getPrivilege($isEditOwn ? 'panopticon.super' : $privilege))
 		{
 			return true;
 		}
@@ -70,6 +73,19 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 			catch (\Exception)
 			{
 				return false;
+			}
+		}
+
+		if ($isEditOwn)
+		{
+			if ((int) $this->getId() <= 0 || (int) $site->created_by !== (int) $this->getId())
+			{
+				return false;
+			}
+
+			if ($this->getPrivilege($privilege))
+			{
+				return true;
 			}
 		}
 

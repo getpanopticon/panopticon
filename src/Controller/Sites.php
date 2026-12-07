@@ -1566,6 +1566,28 @@ class Sites extends DataController
 		return parent::onBeforeEdit();
 	}
 
+	/**
+	 * Cancelling releases the site's edit lock, so it is only for those who can edit the site.
+	 */
+	protected function onBeforeCancel(): bool
+	{
+		/** @var SiteModel $model */
+		$model = $this->getModel();
+
+		if (!$model->getId())
+		{
+			$this->getIDsFromRequest($model, true);
+		}
+
+		// No site to unlock: this is the Cancel button of the form for adding a site
+		if ($model->getId() && !$this->canAddEditOrSave($model))
+		{
+			throw new AccessDenied();
+		}
+
+		return true;
+	}
+
 	protected function onBeforeApplySave(array &$data)
 	{
 		// The config is provided as a JSON-encoded string
@@ -1782,7 +1804,10 @@ class Sites extends DataController
 		$canAdmin   = $user->authorise('panopticon.admin', $site);
 		$canSee     = $user->authorise('panopticon.view', $site);
 		$canAddOwn  = $user->authorise('panopticon.addown', $site);
-		$canEditOwn = $user->authorise('panopticon.editown', $site);
+		// A new site has no owner yet; it will be mine, so only holding the privilege matters
+		$canEditOwn = $newSite
+			? $user->getPrivilege('panopticon.editown')
+			: $user->authorise('panopticon.editown', $site);
 
 		// If I can admin and see the site with global privileges that's enough for any add or edit.
 		if ($canAdmin && $canSee)
@@ -1840,10 +1865,9 @@ class Sites extends DataController
 			$this->getIDsFromRequest($model, true);
 		}
 
-		$user       = $this->container->userManager->getUser();
-		$canAdmin   = $user->authorise('panopticon.admin', $model);
-		$canEditOwn = $user->authorise('panopticon.editown', $model) && ($user->getId() !== $model->created_by);
-		$canAddOwn  = $user->authorise('panopticon.addown', $model);
+		$user      = $this->container->userManager->getUser();
+		$canAdmin  = $user->authorise('panopticon.admin', $model);
+		$canAddOwn = $user->authorise('panopticon.addown', $model);
 
 		$id     = $model->getId() ?: 0;
 		$status = true;
@@ -1957,10 +1981,10 @@ class Sites extends DataController
 			$model->check();
 
 			/**
-			 * If the user does not have the admin privilege but is saving the site because of the editown or addown
-			 * privilege we must make sure that the site is in owned by the current user.
+			 * If the user does not have the admin privilege but is saving the site because of the addown privilege we
+			 * must make sure that the site is in owned by the current user.
 			 */
-			if (!$canAdmin && ($canEditOwn || $canAddOwn) && ($user->getId() !== $model->created_by))
+			if (!$canAdmin && $canAddOwn && ($user->getId() !== $model->created_by))
 			{
 				throw new RuntimeException($this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
 			}
