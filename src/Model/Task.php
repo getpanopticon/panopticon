@@ -693,6 +693,8 @@ class Task extends DataModel
 			}
 
 			$storage->set('task.resumed', $willResume);
+			// The callback's $taskObject already says RUNNING, so tell it what the status was before this run.
+			$storage->set('task.priorExitCode', (int) $priorExitCode);
 
 			$logger->debug(
 				$willResume
@@ -703,6 +705,7 @@ class Task extends DataModel
 			$return = $callback($taskObject, $storage);
 
 			$storage->set('task.resumed', null);
+			$storage->set('task.priorExitCode', null);
 
 			// Only advance the execution counter if we're not resuming a task.
 			if (!$willResume)

@@ -31,10 +31,16 @@ class MaxExec extends AbstractCallback implements SymfonyStyleAwareInterface
 
 	public function __invoke(object $task, Registry $storage): int
 	{
-		// If the last execution had timed out, return an OK so this task can be cleared.
-		$lastExitCode = $task->last_exit_code ?? 0;
-
-		if ($lastExitCode === Status::TIMEOUT || $lastExitCode === Status::TIMEOUT->value)
+		/**
+		 * If the last execution was cut short, return an OK so this task can be cleared.
+		 *
+		 * A killed process stays RUNNING until the stuck task cleanup restores it to WILL_RESUME; this task never asks
+		 * to be resumed itself. A trapped PHP timeout records TIMEOUT instead.
+		 */
+		if (
+			$storage->get('task.resumed', false)
+			|| (int) $storage->get('task.priorExitCode', 0) === Status::TIMEOUT->value
+		)
 		{
 			$this->ioStyle?->success(
 				[
