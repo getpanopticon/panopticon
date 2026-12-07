@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
 use Akeeba\Panopticon\Controller\Trait\SafeReturnUrlTrait;
+use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Factory;
 use Akeeba\Panopticon\Library\Captcha\CaptchaFactory;
 use Akeeba\Panopticon\Library\Passkey\Authentication;
@@ -524,6 +525,9 @@ class Users extends DataController
 
 	protected function applySave()
 	{
+		// The privilege check in onBeforeSave/onBeforeApply looks at the account in `cid`, if any, else at `id`.
+		$this->assertSavingTheCheckedAccount();
+
 		$id = $this->input->getInt('id', 0);
 
 		$this->layout ??= 'form';
@@ -774,6 +778,52 @@ class Users extends DataController
 		$allowed = array_map(fn($k) => 'panopticon.' . $k, self::EDITABLE_FLAGS);
 
 		return array_values(array_intersect(array_map('strval', array_keys($posted)), $allowed));
+	}
+
+	/**
+	 * Make sure the account we are about to write is the account whose access was checked.
+	 *
+	 * AWF checks the record named in `cid` (which wins over `id`), whereas applySave() writes the record named in `id`.
+	 * A non-Super User may only save their own account: every `cid` and the `id` must be their own ID, which also
+	 * stops them creating accounts (`id` = 0). A Super User may save any account, but the two must not disagree.
+	 *
+	 * @return  void
+	 * @throws  AccessDenied  When the request names more than one account
+	 */
+	private function assertSavingTheCheckedAccount(): void
+	{
+		$mySelf = $this->container->userManager->getUser();
+		$cid    = $this->input->get('cid', [], 'array');
+		$cid    = array_map('intval', is_array($cid) ? $cid : [$cid]);
+		$id     = $this->input->getInt('id', 0);
+
+		if ($mySelf->getPrivilege('panopticon.super'))
+		{
+			foreach ($cid as $checkedId)
+			{
+				if ($id !== 0 && $checkedId !== $id)
+				{
+					throw new AccessDenied();
+				}
+			}
+
+			return;
+		}
+
+		$myId = (int) $mySelf->getId();
+
+		if ($myId <= 0 || $id !== $myId)
+		{
+			throw new AccessDenied();
+		}
+
+		foreach ($cid as $checkedId)
+		{
+			if ($checkedId !== $myId)
+			{
+				throw new AccessDenied();
+			}
+		}
 	}
 
 	private function isThisMyOwnUserOrAmISuper(): bool
