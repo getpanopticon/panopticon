@@ -31,7 +31,11 @@ class Raw extends Html
 			throw new AccessDenied();
 		}
 
-		$title = $this->getContainer()->mvcFactory->makeTempModel('Sites')->findOrFail($siteId)->name;
+		$title = htmlspecialchars(
+			(string) $this->getContainer()->mvcFactory->makeTempModel('Sites')->findOrFail($siteId)->name,
+			ENT_QUOTES | ENT_SUBSTITUTE,
+			'UTF-8'
+		);
 		$style = $this->getModel('Mailtemplates')->getCommonCss();
 		$this->viewOutput .= <<< HTML
 <html>

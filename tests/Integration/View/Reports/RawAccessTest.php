@@ -132,4 +132,17 @@ class RawAccessTest extends AbstractControllerIntegrationTestCase
 			}
 		}
 	}
+
+	public function testSiteNameIsEscapedInTheTitle(): void
+	{
+		$site = $this->namedSite('</title><script>alert(1)</script>', []);
+		$this->accessLoginAs((int) $this->makeAccessUser('super')->getId());
+
+		$output = $this->renderRaw((int) $site->getId());
+
+		$this->assertStringNotContainsString('<script>', $output);
+		$this->assertStringContainsString(
+			'<title>&lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt;</title>', $output
+		);
+	}
 }
