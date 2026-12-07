@@ -1322,7 +1322,7 @@ class Site extends DataModel
 				return JoomlaUpdateRunState::REFRESH_RUNNING;
 			}
 
-			if ($joomlaUpdateTask->last_exit_code === Status::EXCEPTION->value || !$joomlaUpdateTask->enabled)
+			if ((int) $joomlaUpdateTask->last_exit_code === Status::EXCEPTION->value || !$joomlaUpdateTask->enabled)
 			{
 				return JoomlaUpdateRunState::REFRESH_ERROR;
 			}
@@ -1418,7 +1418,7 @@ class Site extends DataModel
 				return WordPressUpdateRunState::INVALID_STATE;
 			}
 
-			if ($wpUpdateTask->last_exit_code === Status::EXCEPTION->value || !$wpUpdateTask->enabled)
+			if ((int) $wpUpdateTask->last_exit_code === Status::EXCEPTION->value || !$wpUpdateTask->enabled)
 			{
 				// This would indicate a refresh error, but it's not supported for WordPress
 				return WordPressUpdateRunState::ERROR;

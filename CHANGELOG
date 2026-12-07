@@ -63,6 +63,7 @@ Akeeba Panopticon 2.6.0
 # [LOW] Extensions, Extension Updates: PHP deprecation notice for sites without extensions information [gh-1120]
 # [LOW] Uptime monitor: a search string was not found when the page separated its words with non-breaking spaces
 # [LOW] The "Users" group was created again by updates after you had renamed or deleted it [gh-1130]
+# [LOW] A failed refresh after an automatic core update did not show as an error
 
 Akeeba Panopticon 2.5.0
 ================================================================================
