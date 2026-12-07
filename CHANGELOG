@@ -59,6 +59,7 @@ Akeeba Panopticon 2.6.0
 # [LOW] The first refresh of a new site was not protected against the site being fetched twice at once [gh-1119]
 # [LOW] Extensions, Extension Updates: PHP deprecation notice for sites without extensions information [gh-1120]
 # [LOW] Uptime monitor: a search string was not found when the page separated its words with non-breaking spaces
+# [LOW] The "Users" group was created again by updates after you had renamed or deleted it [gh-1130]
 
 Akeeba Panopticon 2.5.0
 ================================================================================

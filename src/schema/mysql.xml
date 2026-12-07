@@ -986,10 +986,10 @@ This is an automated email. Please do not reply to it.');
 ]]></query>
         </action>
 
-        <!-- Install default "Users" group -->
+        <!-- Install default "Users" group, only when there are no groups: it may have been renamed or deleted -->
         <action table="#__groups" canfail="1">
             <condition type="equals" operator="not" value="1"><![CDATA[
-SELECT IF(myCount >= 1, 1, 0) AS `condition` FROM (SELECT COUNT(*) AS `myCount` FROM `#__groups` WHERE `title` = 'Users') x;
+SELECT IF(myCount >= 1, 1, 0) AS `condition` FROM (SELECT COUNT(*) AS `myCount` FROM `#__groups`) x;
             ]]></condition>
             <query><![CDATA[
 INSERT INTO `#__groups` (`title`, `privileges`) VALUES ('Users', '[]');
