@@ -13,14 +13,20 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Api\V1\Site\Add;
 use Akeeba\Panopticon\Controller\Api\V1\Site\Modify;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Api\AbstractApiIntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * Through the API too, only global administrators may change a site's groups.
+ * Through the API too, only Superusers may change a site's groups. Managers of the site and its Self-serve owner may
+ * edit it, but not move it between groups.
  */
 class GroupAssignmentTest extends AbstractApiIntegrationTestCase
 {
-	private int $power;
+	use AccessFixtures;
+
+	private int $other;
 
 	private int $existing;
 
@@ -28,8 +34,8 @@ class GroupAssignmentTest extends AbstractApiIntegrationTestCase
 	{
 		parent::setUp();
 
-		$this->power    = $this->createGroup(['panopticon.view', 'panopticon.admin', 'panopticon.run']);
-		$this->existing = $this->createGroup(['panopticon.view', 'panopticon.admin']);
+		$this->other    = $this->makeGroup(SiteRole::MANAGER);
+		$this->existing = $this->makeGroup(SiteRole::MANAGER);
 	}
 
 	public static function apiPayloadProvider(): array
@@ -43,15 +49,52 @@ class GroupAssignmentTest extends AbstractApiIntegrationTestCase
 	}
 
 	/**
-	 * @dataProvider apiPayloadProvider
+	 * The users who may edit the site but not change its groups.
 	 */
-	public function testApiRefusesAGroupChangeWithoutGlobalAdmin(\Closure $payload): void
+	public static function editors(): array
 	{
-		$owner  = $this->owner();
-		$siteId = $this->site($owner, [$this->existing]);
+		$cases = [];
 
-		$this->loginAs($owner);
-		$this->setJsonRequestBody($payload($this->power));
+		foreach (self::apiPayloadProvider() as $name => [$payload])
+		{
+			foreach (['manager', 'selfserve-owner'] as $kind)
+			{
+				$cases["$name, $kind"] = [$payload, $kind];
+			}
+		}
+
+		return $cases;
+	}
+
+	/**
+	 * Create a site in the "existing" group, and log in as an editor of it.
+	 *
+	 * @return  int  The site ID
+	 */
+	private function siteFor(string $kind): int
+	{
+		if ($kind === 'manager')
+		{
+			$user = $this->makeAccessUser('plain', [$this->existing]);
+			$site = $this->makeAccessSite(null, [$this->existing]);
+		}
+		else
+		{
+			$user = $this->makeAccessUser('selfserve');
+			$site = $this->makeAccessSite((int) $user->getId(), [$this->existing]);
+		}
+
+		$this->loginAs((int) $user->getId());
+
+		return (int) $site->getId();
+	}
+
+	#[DataProvider('editors')]
+	public function testApiRefusesAGroupChangeWithoutSuperuser(\Closure $payload, string $kind): void
+	{
+		$siteId = $this->siteFor($kind);
+
+		$this->setJsonRequestBody($payload($this->other));
 		$response = $this->invokeHandler(Modify::class, ['id' => $siteId]);
 
 		$this->assertSame(403, $response['status']);
@@ -62,12 +105,11 @@ class GroupAssignmentTest extends AbstractApiIntegrationTestCase
 	/**
 	 * Reading a site returns its groups, so a client posting them back unchanged must keep working.
 	 */
-	public function testApiAcceptsTheUnchangedGroups(): void
+	#[DataProvider('editorKinds')]
+	public function testApiAcceptsTheUnchangedGroups(string $kind): void
 	{
-		$owner  = $this->owner();
-		$siteId = $this->site($owner, [$this->existing]);
+		$siteId = $this->siteFor($kind);
 
-		$this->loginAs($owner);
 		$this->setJsonRequestBody(
 			['name' => 'Renamed', 'groups' => [$this->existing], 'config' => ['config.groups' => [$this->existing]]]
 		);
@@ -77,21 +119,18 @@ class GroupAssignmentTest extends AbstractApiIntegrationTestCase
 		$this->assertSame([$this->existing], $this->groupsOf($siteId));
 	}
 
-	public function testApiCannotCreateASiteInAGroupWithoutGlobalAdmin(): void
+	public static function editorKinds(): array
 	{
-		$user = (int) $this->createUser(
-			[
-				'parameters' => [
-					'acl.panopticon.addown'  => 1,
-					'acl.panopticon.editown' => 1,
-					'usergroups'             => [$this->power],
-				],
-			]
-		)->getId();
+		return ['manager' => ['manager'], 'self-serve owner' => ['selfserve-owner']];
+	}
+
+	public function testApiCannotCreateASiteInAGroupWithoutSuperuser(): void
+	{
+		$user = (int) $this->makeAccessUser('selfserve', [$this->other])->getId();
 		$url  = 'https://new-' . bin2hex(random_bytes(3)) . '.example/api';
 
 		$this->loginAs($user);
-		$this->setJsonRequestBody(['name' => 'New site', 'url' => $url, 'groups' => [$this->power]]);
+		$this->setJsonRequestBody(['name' => 'New site', 'url' => $url, 'groups' => [$this->other]]);
 		$response = $this->invokeHandler(Add::class);
 
 		$this->assertSame(403, $response['status']);
@@ -106,43 +145,18 @@ class GroupAssignmentTest extends AbstractApiIntegrationTestCase
 		);
 	}
 
-	public function testApiLetsGlobalAdministratorsChooseGroups(): void
+	public function testApiLetsSuperusersChooseGroups(): void
 	{
-		$admin  = (int) $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]])->getId();
-		$siteId = $this->site($admin, []);
+		$admin  = $this->makeAccessUser('super');
+		$site   = $this->makeAccessSite(null, []);
+		$siteId = (int) $site->getId();
 
-		$this->loginAs($admin);
-		$this->setJsonRequestBody(['groups' => [$this->power]]);
+		$this->loginAs((int) $admin->getId());
+		$this->setJsonRequestBody(['groups' => [$this->other]]);
 		$response = $this->invokeHandler(Modify::class, ['id' => $siteId]);
 
 		$this->assertSame(200, $response['status']);
-		$this->assertSame([$this->power], $this->groupsOf($siteId));
-	}
-
-	private function owner(): int
-	{
-		return (int) $this->createUser(
-			['parameters' => ['acl.panopticon.editown' => 1, 'usergroups' => [$this->power]]]
-		)->getId();
-	}
-
-	private function site(int $ownerId, array $groups): int
-	{
-		$creator = (int) $this->createUser(['parameters' => ['acl.panopticon.super' => 1]])->getId();
-		$this->loginAs($creator);
-
-		$site = $this->container->mvcFactory->makeTempModel('Site');
-		$site->save(
-			[
-				'name'       => 'Grouped site',
-				'url'        => 'https://site-' . bin2hex(random_bytes(3)) . '.example/api',
-				'enabled'    => 1,
-				'created_by' => $ownerId,
-				'config'     => json_encode(['config' => ['groups' => $groups]]),
-			]
-		);
-
-		return (int) $site->getId();
+		$this->assertSame([$this->other], $this->groupsOf($siteId));
 	}
 
 	private function groupsOf(int $siteId): array
@@ -151,20 +165,5 @@ class GroupAssignmentTest extends AbstractApiIntegrationTestCase
 		$site->findOrFail($siteId);
 
 		return array_map('intval', array_values((array) $site->getConfig()->get('config.groups', [])));
-	}
-
-	private function createGroup(array $privileges): int
-	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
-
-		return (int) $db->insertid();
 	}
 }

@@ -86,8 +86,9 @@ trait AccessFixtures
 	 * @param   int|null  $ownerId   The owner's user ID. NULL: a new plain user nobody else uses.
 	 * @param   array     $groupIds  What to store in `config.groups`, as given: pass strings to store strings.
 	 * @param   array     $config    More of the site's configuration, merged over the defaults
+	 * @param   string|null  $url    The site's URL. NULL: a random one.
 	 */
-	protected function makeAccessSite(?int $ownerId, array $groupIds = [], array $config = []): Site
+	protected function makeAccessSite(?int $ownerId, array $groupIds = [], array $config = [], ?string $url = null): Site
 	{
 		$ownerId ??= (int) $this->makeAccessUser('plain')->getId();
 		$config    = array_replace_recursive(
@@ -106,7 +107,7 @@ trait AccessFixtures
 			$site = $this->container->mvcFactory->makeTempModel('Site');
 			$site->save([
 				'name'    => 'Access site ' . bin2hex(random_bytes(4)),
-				'url'     => 'https://access-' . bin2hex(random_bytes(4)) . '.example.test',
+				'url'     => $url ?? 'https://access-' . bin2hex(random_bytes(4)) . '.example.test',
 				'enabled' => 1,
 				'config'  => json_encode($config),
 			]);
@@ -173,5 +174,32 @@ trait AccessFixtures
 		$manager  = $this->container->userManager;
 		$property = (new \ReflectionObject($manager))->getProperty('currentUser');
 		$property->setValue($manager, $user);
+	}
+
+	/**
+	 * Delete what the fixtures leave behind when the code under test commits the test's transaction (the task queue
+	 * does), so that the rollback cannot undo it. Left alone, hundreds of leftover sites push the site a later test
+	 * looks for off the first page of a list. Call it from tearDown(), after the parent's.
+	 */
+	protected function purgeCommittedAccessFixtures(): void
+	{
+		$db = $this->container->db;
+
+		foreach (
+			[
+				'#__sites'  => 'name LIKE ' . $db->quote('Access site %'),
+				'#__groups' => 'title LIKE ' . $db->quote('Access group %'),
+			] as $table => $where
+		)
+		{
+			try
+			{
+				$db->setQuery('DELETE FROM ' . $db->quoteName($table) . ' WHERE ' . $where)->execute();
+			}
+			catch (\Throwable)
+			{
+				// Nothing to clean up, or still referenced: the next run's rollback takes care of it
+			}
+		}
 	}
 }

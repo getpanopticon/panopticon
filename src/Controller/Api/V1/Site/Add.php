@@ -27,12 +27,8 @@ class Add extends AbstractApiHandler
 		$this->requireScope(ApiScope::SitesWrite);
 		$user = $this->container->userManager->getUser();
 
-		// Mirror legacy `Controller\Sites::onBeforeAdd()` ACL: super (implied) OR admin OR addown.
-		if (
-			!$user->getPrivilege('panopticon.super')
-			&& !$user->getPrivilege('panopticon.admin')
-			&& !$user->getPrivilege('panopticon.addown')
-		)
+		// Same rule as the web interface: Superusers and Self-serve users.
+		if (!$user->canAddSites())
 		{
 			$this->sendJsonError(403, 'You do not have permission to add sites.', 'auth.forbidden');
 		}

@@ -109,7 +109,7 @@ class ToolRegistry
 		$globallyDisallowed = $this->getGloballyDisallowedTools();
 		$groupDisallowed    = $this->getGroupDisallowedTools();
 		$allowedScopes      = ApiScope::fromJson($this->container->apiCurrentToken->scopes ?? null);
-		$isSuperUser        = $this->container->userManager->getUser()->getPrivilege('panopticon.super');
+		$isSuperUser        = $this->container->userManager->getUser()->isSuperUser();
 
 		$result = [];
 

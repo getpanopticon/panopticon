@@ -37,7 +37,7 @@ class CmsUpdate extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::SitesCmsUpdate);
 		$id   = $this->input->getInt('id', 0);
-		$site = $this->getSiteWithPermission($id, 'run');
+		$site = $this->getSiteWithPermission($id, 'manage');
 		$body = $this->getJsonBody();
 		$user = $this->container->userManager->getUser();
 

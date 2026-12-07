@@ -41,7 +41,8 @@ class McpToolAccessTest extends AbstractApiIntegrationTestCase
 		$group = new Groups($this->container);
 		$group->reset();
 		$group->title = 'MCP Test Group ' . bin2hex(random_bytes(3));
-		$group->setPrivileges([]);
+		$group->privileges = '[]';
+		$group->setRole('none');
 		$group->setMcpDisallowedTools($disallowedTools);
 		$group->save();
 

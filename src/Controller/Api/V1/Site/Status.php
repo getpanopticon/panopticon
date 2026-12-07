@@ -36,7 +36,7 @@ use Awf\Registry\Registry;
  * `status: "unknown"` and an explanatory `detail.reason` string.
  *
  * ACL: same gate as GET /api/v1/site/:id — requires the `sites:read` scope and either the
- * `panopticon.view` privilege on the site, or being its creator.
+ * view access to the site.
  *
  * @since  1.6.2
  */

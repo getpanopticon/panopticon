@@ -47,12 +47,12 @@ class AddForbiddenIpRangesTest extends AbstractApiIntegrationTestCase
 	}
 
 	/**
-	 * Log in as a non-super user holding only `addown` — precisely the low-trust, paying-customer role the advisory
+	 * Log in as a non-super user holding only the Self-serve flag — precisely the low-trust, paying-customer role the advisory
 	 * describes in a hosted multi-tenant installation.
 	 */
 	private function loginAsAddOwnUser(): void
 	{
-		$user = $this->createUser(['parameters' => ['acl.panopticon.addown' => 1]]);
+		$user = $this->createUser(['parameters' => ['acl.panopticon.selfserve' => 1]]);
 
 		$this->loginAs((int) $user->getId());
 	}

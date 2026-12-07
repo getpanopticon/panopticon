@@ -172,7 +172,7 @@ class Task extends DataModel
 	 * The task as the given user may see it through the API and MCP.
 	 *
 	 * The storage is the task's internal state, which the web pages never show. It may hold secrets, such as the password
-	 * of a core update in progress, so it takes Administration on the site.
+	 * of a core update in progress, so it takes Manager access to the site.
 	 *
 	 * @param   User  $user  The user reading the task. Whether they may read it at all is the caller's business.
 	 *
@@ -184,8 +184,8 @@ class Task extends DataModel
 		$data = $this->toApiArray();
 
 		if (
-			!$user->getPrivilege('panopticon.super')
-			&& (empty($this->site_id) || !$user->authorise('panopticon.admin', (int) $this->site_id))
+			!$user->isSuperUser()
+			&& (empty($this->site_id) || !$user->canManageSite((int) $this->site_id))
 		)
 		{
 			$data['storage'] = [];

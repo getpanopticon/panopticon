@@ -73,7 +73,7 @@ abstract class AbstractTool implements McpToolInterface
 	 */
 	protected function assertSuperUser(): void
 	{
-		if (!$this->getUser()->getPrivilege('panopticon.super'))
+		if (!$this->getUser()->isSuperUser())
 		{
 			throw new \RuntimeException('This tool requires Super User privileges.');
 		}
@@ -100,20 +100,26 @@ abstract class AbstractTool implements McpToolInterface
 	}
 
 	/**
-	 * Load a site by ID, enforcing the same per-site ACL as the API.
+	 * Load a site by ID, enforcing the same access policy as the API.
 	 *
 	 * @param   int     $id         The site ID.
-	 * @param   string  $privilege  The required privilege: 'view', 'run' or 'admin'.
+	 * @param   string  $privilege  The required level of access: 'view' or 'manage'. Anything else is a bug.
 	 *
 	 * @return  Site
 	 * @since   2.2.0
 	 */
 	protected function getSiteWithPermission(int $id, string $privilege): Site
 	{
-		$site = $this->loadSite($id);
-		$user = $this->getUser();
+		$allowed = match ($privilege)
+		{
+			'view' => static fn(User $user, Site $site): bool => $user->canViewSite($site),
+			'manage' => static fn(User $user, Site $site): bool => $user->canManageSite($site),
+			default => throw new \LogicException(sprintf('Unknown site access level "%s"; use "view" or "manage".', $privilege)),
+		};
 
-		if (!$user->getPrivilege('panopticon.super') && !$user->authorise('panopticon.' . $privilege, $id))
+		$site = $this->loadSite($id);
+
+		if (!$allowed($this->getUser(), $site))
 		{
 			throw new \RuntimeException(sprintf('You do not have permission to access site %d.', $id));
 		}
@@ -122,7 +128,7 @@ abstract class AbstractTool implements McpToolInterface
 	}
 
 	/**
-	 * Load a site by ID for reading its information. Requires the `view` privilege on it, or being its creator.
+	 * Load a site by ID for reading its information. Requires view access to it (Superuser, a group of the site, or being its Self-serve owner).
 	 *
 	 * Do NOT use this for anything which changes the site; use getSiteWithPermission() instead.
 	 *
@@ -135,7 +141,7 @@ abstract class AbstractTool implements McpToolInterface
 	{
 		$site = $this->loadSite($id);
 
-		if (!$this->getUser()->canReadSite($site))
+		if (!$this->getUser()->canViewSite($site))
 		{
 			throw new \RuntimeException(sprintf('You do not have permission to access site %d.', $id));
 		}

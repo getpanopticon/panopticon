@@ -575,14 +575,17 @@ class Site extends DataModel
 			throw new RuntimeException(implode('; ', $errors), 400);
 		}
 
-		// Publishing and unpublishing needs Administration; new sites are published.
+		$apiUser = $this->getContainer()->userManager->getUser();
+
+		// Publishing and unpublishing needs Manager access through a group; new sites are published. A site which does
+		// not exist yet has no groups, so only a Superuser may add one unpublished.
 		if (
 			array_key_exists('enabled', $payload)
 			&& (bool) $payload['enabled'] !== ($isAdd || (bool) $this->enabled)
-			&& !$this->getContainer()->userManager->getUser()->authorise('panopticon.admin', $this)
+			&& !($isAdd ? $apiUser->isSuperUser() : $apiUser->canPublishSite($this))
 		)
 		{
-			throw new RuntimeException('Only administrators may publish or unpublish a site.', 403);
+			throw new RuntimeException('Only Superusers and the site\'s Managers may publish or unpublish a site.', 403);
 		}
 
 		// Merge incoming config into the existing one (or an empty Registry on add).
@@ -602,7 +605,7 @@ class Site extends DataModel
 			$config->set('config.groups', array_map('intval', $payload['groups']));
 		}
 
-		if (!$this->getContainer()->userManager->getUser()->getPrivilege('panopticon.admin'))
+		if (!$apiUser->canChangeSiteGroupsOrOwner())
 		{
 			// Sending back the groups as they are is fine; changing them is not
 			$normalise = function (mixed $list): array {
@@ -620,7 +623,7 @@ class Site extends DataModel
 
 			if ($changed)
 			{
-				throw new RuntimeException('Only administrators may change the groups of a site.', 403);
+				throw new RuntimeException('Only Superusers may change the groups of a site.', 403);
 			}
 		}
 

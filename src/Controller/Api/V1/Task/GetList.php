@@ -19,7 +19,7 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  * Returns a paginated list of tasks, optionally filtered by site_id, type, and enabled status.
  *
  * ACL: super-user (mirrors the legacy `view=tasks` ACL). When a non-super-user has
- * `panopticon.run` on a specific site, they may filter by that `site_id` to retrieve the
+ * Manager access to a specific site, they may filter by that `site_id` to retrieve the
  * tasks scoped to that site.
  *
  * @since  1.4.0
@@ -30,7 +30,7 @@ class GetList extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::TasksRead);
 		$user      = $this->container->userManager->getUser();
-		$isSuper   = (bool) $user->getPrivilege('panopticon.super');
+		$isSuper   = $user->isSuperUser();
 		$siteParam = $this->input->getString('site_id', '');
 		$siteId    = ($siteParam === '' || $siteParam === null) ? null : (int) $siteParam;
 
@@ -41,16 +41,16 @@ class GetList extends AbstractApiHandler
 			{
 				$this->sendJsonError(
 					403,
-					'Listing tasks requires super-user privileges; non-super users must filter by a site_id they have the Execute privilege on.',
+					'Listing tasks requires super-user privileges; non-super users must filter by a site_id they may manage.',
 					'auth.forbidden'
 				);
 			}
 
-			if (!$user->authorise('panopticon.run', $siteId))
+			if (!$user->canManageSite($siteId))
 			{
 				$this->sendJsonError(
 					403,
-					'You do not have the Execute privilege on this site.',
+					'You may not manage this site.',
 					'auth.forbidden'
 				);
 			}

@@ -152,12 +152,30 @@ class ExtensionInstallAuthorityTest extends AbstractIntegrationTestCase
 		$this->assertFileDoesNotExist($package);
 	}
 
-	public function testSiteTheInitiatingUserCannotAdministerIsRefused(): void
+	public function testSiteTheInitiatingUserCannotManageIsRefused(): void
 	{
 		$result = $this->runFor($this->otherSiteId, $this->adminId);
 
 		$this->assertSame('failed', $result['status']);
 		$this->assertSame(self::DENIED, $result['message']);
+	}
+
+	/**
+	 * A Viewer of the site, however the site reaches them, is refused: installing needs Manager access.
+	 */
+	public function testViewerIsRefusedAndSelfServeOwnerIsNot(): void
+	{
+		$viewerGroup = $this->makeGroup(SiteRole::VIEWER);
+		$viewerId    = (int) $this->makeAccessUser('plain', [$viewerGroup])->getId();
+		$siteId      = $this->makeSite([$viewerGroup]);
+
+		$allSitesViewer = (int) $this->makeAccessUser('plain', [$this->makeGroup(SiteRole::VIEWER, true)])->getId();
+		$ownerId        = (int) $this->makeAccessUser('selfserve')->getId();
+		$ownedSiteId    = (int) $this->makeAccessSite($ownerId)->getId();
+
+		$this->assertSame(self::DENIED, $this->runFor($siteId, $viewerId)['message']);
+		$this->assertSame(self::DENIED, $this->runFor($siteId, $allSitesViewer)['message']);
+		$this->assertNotSame(self::DENIED, $this->runFor($ownedSiteId, $ownerId)['message']);
 	}
 
 	public function testNonExistentInitiatingUserIsRefused(): void
@@ -167,7 +185,7 @@ class ExtensionInstallAuthorityTest extends AbstractIntegrationTestCase
 		$this->assertSame(self::DENIED, $result['message']);
 	}
 
-	public function testSiteTheInitiatingUserAdministersIsNotRefused(): void
+	public function testSiteTheInitiatingUserManagesIsNotRefused(): void
 	{
 		$result = $this->runFor($this->ownSiteId, $this->adminId);
 

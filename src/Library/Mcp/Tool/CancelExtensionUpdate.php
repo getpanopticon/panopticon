@@ -19,7 +19,7 @@ use Akeeba\Panopticon\Model\AuditLog;
 /**
  * MCP tool: cancel a queued extension/plugin update on a site.
  *
- * Mirrors `POST /api/v1/site/:id/extensions/cancel/:extId` (scope `sites:extensions`, per-site `panopticon.run`).
+ * Mirrors `POST /api/v1/site/:id/extensions/cancel/:extId` (scope `sites:extensions`, Manager access to the site).
  *
  * @since  2.2.0
  */
@@ -66,7 +66,7 @@ class CancelExtensionUpdate extends AbstractTool
 
 	public function __invoke(int $site_id = 0, int $id = 0, string $extension_id = ''): array
 	{
-		$site = $this->getSiteWithPermission($site_id ?: $id, 'run');
+		$site = $this->getSiteWithPermission($site_id ?: $id, 'manage');
 		$user = $this->getUser();
 
 		if (empty($extension_id))

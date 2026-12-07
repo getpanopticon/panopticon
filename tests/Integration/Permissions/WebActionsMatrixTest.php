@@ -36,6 +36,13 @@ class WebActionsMatrixTest extends AbstractControllerIntegrationTestCase
 		return AccessMatrix::rows();
 	}
 
+	protected function tearDown(): void
+	{
+		parent::tearDown();
+
+		$this->purgeCommittedAccessFixtures();
+	}
+
 	/**
 	 * Does the controller's ACL let the current user run the task on the site?
 	 */

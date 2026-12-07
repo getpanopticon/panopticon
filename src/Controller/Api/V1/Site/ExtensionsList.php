@@ -16,7 +16,7 @@ use Akeeba\Panopticon\Library\SiteInfo\SiteSecretsFilter;
 /**
  * API handler for GET /v1/site/:id/extensions — list site extensions.
  *
- * Requires the `view` privilege on the site, or being its creator. Those with the `admin` privilege on the site get the
+ * Requires view access to the site. Those who may manage it (Superusers, its Managers, its Self-serve owner) get the
  * extensions array exactly as `Model\Site::getExtensionsList()` provides it, download keys included. Everyone else
  * gets it filtered through {@see SiteSecretsFilter}.
  *
@@ -33,7 +33,7 @@ class ExtensionsList extends AbstractApiHandler
 		$extensions = $site->getExtensionsList();
 		$quickInfo  = $site->getExtensionsQuickInfo($extensions);
 
-		if (!$this->container->userManager->getUser()->authorise('panopticon.admin', $site))
+		if (!$this->container->userManager->getUser()->canManageSite($site))
 		{
 			$extensions = SiteSecretsFilter::extensions($extensions);
 		}

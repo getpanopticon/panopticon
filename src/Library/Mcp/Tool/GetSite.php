@@ -16,8 +16,7 @@ use Akeeba\Panopticon\Library\SiteInfo\SiteSecretsFilter;
 /**
  * MCP tool: get details for a single site.
  *
- * Mirrors `GET /api/v1/site/:id` with the same per-site ACL (`panopticon.view`, or being
- * the site's creator).
+ * Mirrors `GET /api/v1/site/:id` with the same view access.
  *
  * Unlike the JSON API — which dumps the full site configuration verbatim, including stored secrets such as download
  * keys and connection credentials — this tool deliberately returns only a curated, **non-secret** summary. Exposing

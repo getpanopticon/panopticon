@@ -34,7 +34,7 @@ class McpSiteViewAccessTest extends AbstractApiIntegrationTestCase
 
 		foreach ([GetSite::class, GetSiteStatus::class, ListSiteExtensions::class] as $tool)
 		{
-			foreach (['global', 'group', 'owner'] as $viewer)
+			foreach (['viewer', 'allsites-viewer'] as $viewer)
 			{
 				$cases[basename(str_replace('\\', '/', $tool)) . ", $viewer"] = [$tool, $viewer];
 			}
@@ -57,30 +57,45 @@ class McpSiteViewAccessTest extends AbstractApiIntegrationTestCase
 		return [[GetSite::class], [GetSiteStatus::class], [ListSiteExtensions::class], [RefreshSite::class]];
 	}
 
-	#[DataProvider('readTools')]
-	public function testGroupWithoutViewIsDenied(string $tool): void
+	public static function deniedKinds(): array
 	{
-		$id = $this->loginViewerOfNewSite('group-run-only');
+		$cases = [];
+
+		foreach (self::readTools() as [$tool])
+		{
+			foreach (['none-group', 'owner', 'stranger'] as $kind)
+			{
+				$cases[basename(str_replace('\\', '/', $tool)) . ", $kind"] = [$tool, $kind];
+			}
+		}
+
+		return $cases;
+	}
+
+	/**
+	 * A group whose role is none gives no access, and neither does owning a site without the Self-serve flag.
+	 */
+	#[DataProvider('deniedKinds')]
+	public function testNoAccessIsDenied(string $tool, string $kind): void
+	{
+		$id = $this->loginViewerOfNewSite($kind);
 
 		$this->expectExceptionMessage('You do not have permission to access site');
 
 		(new $tool($this->container))(site_id: $id);
 	}
 
-	public function testViewerMayRefresh(): void
+	public static function refreshers(): array
 	{
-		$this->stubRefreshTasks();
-		$id = $this->loginViewerOfNewSite('group');
-
-		$this->assertTrue((new RefreshSite($this->container))(site_id: $id)['success']);
+		return ['viewer' => ['viewer'], 'all-sites viewer' => ['allsites-viewer'], 'self-serve owner' => ['selfserve-owner']];
 	}
 
-	public function testOwnerWithoutViewMayNotRefresh(): void
+	#[DataProvider('refreshers')]
+	public function testViewerMayRefresh(string $kind): void
 	{
-		$id = $this->loginViewerOfNewSite('owner');
+		$this->stubRefreshTasks();
+		$id = $this->loginViewerOfNewSite($kind);
 
-		$this->expectExceptionMessage('You do not have permission to access site');
-
-		(new RefreshSite($this->container))(site_id: $id);
+		$this->assertTrue((new RefreshSite($this->container))(site_id: $id)['success']);
 	}
 }

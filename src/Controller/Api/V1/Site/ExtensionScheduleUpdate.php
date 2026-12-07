@@ -37,7 +37,7 @@ class ExtensionScheduleUpdate extends AbstractApiHandler
 		$this->requireScope(ApiScope::SitesExtensions);
 		$id    = $this->input->getInt('id', 0);
 		$extId = $this->input->getInt('extId', 0);
-		$site  = $this->getSiteWithPermission($id, 'run');
+		$site  = $this->getSiteWithPermission($id, 'manage');
 		$user  = $this->container->userManager->getUser();
 
 		if ($extId <= 0)

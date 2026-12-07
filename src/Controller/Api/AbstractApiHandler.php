@@ -12,6 +12,7 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Container;
 use Akeeba\Panopticon\Factory;
 use Akeeba\Panopticon\Library\Enumerations\ApiScope;
+use Akeeba\Panopticon\Library\User\User;
 use Akeeba\Panopticon\Model\Site;
 use Awf\Input\Input;
 
@@ -190,7 +191,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	{
 		$user = $this->container->userManager->getUser();
 
-		if (!$user->getPrivilege('panopticon.super'))
+		if (!$user->isSuperUser())
 		{
 			$this->sendJsonError(403, 'This endpoint requires super user privileges.', 'auth.forbidden');
 		}
@@ -245,7 +246,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	 * Constrain client-supplied task parameters to what the current user may act upon.
 	 *
 	 * Task parameters such as `sites` and `initiating_user` are trusted by the task implementations. Super users may
-	 * set them freely. Everyone else may only target sites they hold `panopticon.admin` on, and cannot act as another
+	 * set them freely. Everyone else may only target sites they may manage, and cannot act as another
 	 * user: `initiating_user` is overwritten with the current user's ID.
 	 *
 	 * @param   mixed  $params  The `params` value from the request body (array or JSON string).
@@ -272,7 +273,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 
 		$user = $this->container->userManager->getUser();
 
-		if ($user->getPrivilege('panopticon.super'))
+		if ($user->isSuperUser())
 		{
 			return $params;
 		}
@@ -299,12 +300,8 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 
 			foreach ($sites as $siteId)
 			{
-				// The same rule as installing extensions: either of the two
-				if (
-					!is_numeric($siteId)
-					|| (!$user->authorise('panopticon.admin', (int) $siteId)
-						&& !$user->authorise('panopticon.run', (int) $siteId))
-				)
+				// The same rule as installing extensions: Manager access to the site
+				if (!is_numeric($siteId) || !$user->canManageSite((int) $siteId))
 				{
 					$this->sendJsonError(
 						403,
@@ -344,7 +341,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 			'filescanner', 'joomlaupdate', 'pluginsupdate', 'updatesummaryemail', 'wordpressupdate',
 		];
 
-		if ($this->container->userManager->getUser()->getPrivilege('panopticon.super') || in_array($type, $siteTypes, true))
+		if ($this->container->userManager->getUser()->isSuperUser() || in_array($type, $siteTypes, true))
 		{
 			return;
 		}
@@ -353,32 +350,35 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	}
 
 	/**
-	 * Load a site by ID, checking per-site ACL privileges.
+	 * Load a site by ID, checking the access policy.
 	 *
 	 * @param   int     $id         The site ID.
-	 * @param   string  $privilege  The required privilege: 'view', 'run' or 'admin'.
+	 * @param   string  $privilege  The required level of access: 'view' or 'manage'. Anything else is a bug.
 	 *
 	 * @return  Site  The loaded site model.
 	 * @since   1.4.0
 	 */
 	protected function getSiteWithPermission(int $id, string $privilege): Site
 	{
-		$site = $this->loadSite($id);
-		$user = $this->container->userManager->getUser();
-
-		if (!$user->getPrivilege('panopticon.super'))
+		$allowed = match ($privilege)
 		{
-			if (!$user->authorise('panopticon.' . $privilege, $id))
-			{
-				$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
-			}
+			'view' => static fn(User $user, Site $site): bool => $user->canViewSite($site),
+			'manage' => static fn(User $user, Site $site): bool => $user->canManageSite($site),
+			default => throw new \LogicException(sprintf('Unknown site access level "%s"; use "view" or "manage".', $privilege)),
+		};
+
+		$site = $this->loadSite($id);
+
+		if (!$allowed($this->container->userManager->getUser(), $site))
+		{
+			$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
 		}
 
 		return $site;
 	}
 
 	/**
-	 * Load a site by ID which the user may edit: Administration on it, or Self-Manage as its creator.
+	 * Load a site by ID which the user may manage (Superuser, Manager through a group, or Self-serve owner).
 	 *
 	 * @param   int  $id  The site ID.
 	 *
@@ -389,7 +389,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	{
 		$site = $this->loadSite($id);
 
-		if (!$site->canEdit($this->container->userManager->getUser()))
+		if (!$this->container->userManager->getUser()->canManageSite($site))
 		{
 			$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
 		}
@@ -398,7 +398,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	}
 
 	/**
-	 * Load a site by ID for reading its information. Requires the `view` privilege on it, or being its creator.
+	 * Load a site by ID for reading its information. Requires view access to it (any Viewer or Manager access, or Self-serve ownership).
 	 *
 	 * Do NOT use this for anything which changes the site; use getSiteWithPermission() instead.
 	 *
@@ -411,7 +411,7 @@ abstract class AbstractApiHandler implements ApiHandlerInterface
 	{
 		$site = $this->loadSite($id);
 
-		if (!$this->container->userManager->getUser()->canReadSite($site))
+		if (!$this->container->userManager->getUser()->canViewSite($site))
 		{
 			$this->sendJsonError(403, 'You do not have permission to access this site.', 'auth.forbidden');
 		}
