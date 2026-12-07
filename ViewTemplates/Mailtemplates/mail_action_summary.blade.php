@@ -338,7 +338,7 @@ defined('AKEEBA') || die;
                     <strong>⚙️ @lang('PANOPTICON_APP_LBL_SYSTEM_TASK')</strong>
                 @else
                     <span style="font-family: 'Source Code Pro', 'SF Mono', Monaco, Inconsolata, 'Fira Mono', 'Droid Sans Mono', monospace">
-                        {{ $item->created_by->getUsername() }}
+                        {{{ $item->created_by->getUsername() }}}
                     </span>
                 @endif
             </td>
