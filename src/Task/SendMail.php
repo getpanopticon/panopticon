@@ -48,7 +48,10 @@ class SendMail extends AbstractCallback
 			$permissions      = is_array($permissions) ? $permissions : [];
 			$recipientId      = $sendingParams->get('recipient_id', null);
 			$cc               = $sendingParams->get('email_cc');
-			$cc               = is_array($cc) ? $cc : array_filter(array_map(trim(...), explode(',', (string) $cc)));
+			$cc               = is_array($cc) ? $cc : explode(',', (string) $cc);
+			$cc               = $this->removeEmptyAddresses(
+				array_map(fn($x) => is_array($x) ? $x : [trim((string) $x), ''], $cc)
+			);
 			$mailGroups       = $sendingParams->get('email_groups', null);
 			$mailGroups       = empty($mailGroups) ? null : array_filter(ArrayHelper::toInteger($mailGroups));
 			$onlyMailGroups   = (bool) $sendingParams->get('only_email_groups', false);
@@ -122,17 +125,21 @@ class SendMail extends AbstractCallback
 						['name', 'email', 'parameters']
 					)
 				);
+			}
 
-				if (empty($recipients))
-				{
-					$this->logger->debug(
-						sprintf(
-							'Not sending email template %s for site %d; no recipients',
-							$template, $queueItem->getSiteId()
-						)
-					);
-					continue;
-				}
+			// Whoever comes first in a batch is the recipient, the rest are BCC; empty addresses must not get either role
+			$recipients = $this->removeEmptyAddresses($recipients);
+
+			if (empty($recipients) && empty($cc))
+			{
+				$this->logger->debug(
+					sprintf(
+						'Not sending email template %s for site %d; no recipients',
+						$template, $queueItem->getSiteId()
+					)
+				);
+
+				continue;
 			}
 
 			// Distribute recipients by language; when group-filtered attachments are in play, split
@@ -224,6 +231,18 @@ class SendMail extends AbstractCallback
 		}
 
 		return Status::OK->value;
+	}
+
+	/**
+	 * Remove the entries without an email address.
+	 *
+	 * @param   array  $recipients  [[email, ...], ...]
+	 */
+	private function removeEmptyAddresses(array $recipients): array
+	{
+		return array_values(
+			array_filter($recipients, fn(array $recipient) => trim((string) ($recipient[0] ?? '')) !== '')
+		);
 	}
 
 	/**

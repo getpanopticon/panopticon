@@ -14,7 +14,7 @@ trait SiteNotificationEmailTrait
 {
 	protected function getSiteNotificationEmails(?object $siteConfig): array
 	{
-		return array_map(
+		$addresses = array_map(
 			function (string $item)
 			{
 				$item = trim($item);
@@ -36,5 +36,8 @@ trait SiteNotificationEmailTrait
 			},
 			explode(',', $siteConfig?->config?->core_update?->email?->cc ?? "")
 		);
+
+		// An unset or sloppily written list yields entries without an address
+		return array_values(array_filter($addresses, fn(array $address) => $address[0] !== ''));
 	}
 }

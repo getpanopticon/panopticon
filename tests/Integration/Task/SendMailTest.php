@@ -132,6 +132,48 @@ class SendMailTest extends AbstractIntegrationTestCase
 		$this->assertCount(1, $this->mailLog);
 	}
 
+	public static function addressProvider(): array
+	{
+		return [
+			'empty CC placeholder'  => [true, [['', '']], ['USER']],
+			'empty CC string'       => [true, '', ['USER']],
+			'blanks among the CC'   => [true, [[' ', ''], ['cc@example.test', '']], ['cc@example.test', 'USER']],
+			'CC given as a string'  => [false, 'a@example.test, ,b@example.test', ['a@example.test', 'b@example.test']],
+			'only CC, no users'     => [false, [['', ''], ['cc@example.test', '']], ['cc@example.test']],
+		];
+	}
+
+	/**
+	 * Empty addresses are dropped, so the first real address is the recipient and the rest are BCC.
+	 *
+	 * @dataProvider addressProvider
+	 */
+	public function testEmptyAddressesAreNeverUsed(bool $hasUser, array|string $cc, array $expected): void
+	{
+		$user     = $this->createUser();
+		$data     = ['template' => 'test_template', 'email_cc' => $cc] + ($hasUser ? ['recipient_id' => $user->getId()] : []);
+		$expected = array_map(fn(string $x) => $x === 'USER' ? $user->getEmail() : $x, $expected);
+
+		$this->seedMailQueue([[json_encode($data), null]]);
+
+		(new SendMail($this->container))((object) [], new Registry());
+
+		$this->assertCount(1, $this->mailLog);
+		$this->assertSame($expected[0], $this->mailLog[0]['to']);
+		$this->assertSame($expected, $this->mailLog[0]['all']);
+	}
+
+	public function testNoEmailIsSentWithoutAnyAddress(): void
+	{
+		$data = ['template' => 'test_template', 'email_cc' => [['', ''], [' ', 'Nobody']]];
+
+		$this->seedMailQueue([[json_encode($data), null]]);
+
+		(new SendMail($this->container))((object) [], new Registry());
+
+		$this->assertCount(0, $this->mailLog);
+	}
+
 	// ── Helpers ──────────────────────────────────────────────────────────────
 
 	/**
@@ -227,6 +269,7 @@ class SendMailTest extends AbstractIntegrationTestCase
 			{
 				$this->log[] = [
 					'to'   => $this->recipients[0] ?? null,
+					'all'  => $this->recipients,
 					'body' => $this->Body,
 				];
 

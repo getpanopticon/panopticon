@@ -1,0 +1,49 @@
+<?php
+/**
+ * @package   panopticon
+ * @copyright Copyright (c)2023-2026 Nicholas K. Dionysopoulos / Akeeba Ltd
+ * @license   https://www.gnu.org/licenses/agpl-3.0.txt GNU Affero General Public License, version 3 or later
+ */
+
+declare(strict_types=1);
+
+namespace Akeeba\Panopticon\Tests\Unit\Task;
+
+defined('AKEEBA') || die;
+
+use Akeeba\Panopticon\Task\Trait\SiteNotificationEmailTrait;
+use PHPUnit\Framework\TestCase;
+
+class SiteNotificationEmailTraitTest extends TestCase
+{
+	public function testNoCcAddressesMeansAnEmptyList(): void
+	{
+		$this->assertSame([], $this->parse(null));
+		$this->assertSame([], $this->parse(''));
+		$this->assertSame([], $this->parse(' , '));
+	}
+
+	public function testBlankEntriesAreRemoved(): void
+	{
+		$this->assertSame(
+			[['a@example.test', ''], ['b@example.test', '']],
+			$this->parse('a@example.test, ,b@example.test,')
+		);
+	}
+
+	private function parse(?string $cc): array
+	{
+		$parser = new class {
+			use SiteNotificationEmailTrait;
+
+			public function parse(?object $config): array
+			{
+				return $this->getSiteNotificationEmails($config);
+			}
+		};
+
+		return $parser->parse(
+			(object) ['config' => (object) ['core_update' => (object) ['email' => (object) ['cc' => $cc]]]]
+		);
+	}
+}

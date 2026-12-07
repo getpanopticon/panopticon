@@ -29,6 +29,7 @@ Akeeba Panopticon 2.5.1
 # [MEDIUM] SSL/TLS expiry warnings: a failed email was never retried and delayed the remaining sites [gh-1119]
 # [MEDIUM] Uptime monitor: a site which stayed down showed as down since the last check, not since it went down
 # [MEDIUM] Site Reports: the uptime monitor never recorded a site going down or coming back up
+# [LOW] Site emails had an empty To address; emails with only CC addresses to go to were not sent
 # [LOW] Saving a Download Key to an unreachable site showed a PHP type error instead of the reason
 # [LOW] Russian, Swedish: some messages were missing a closing quotation mark
 # [LOW] Sites list: on MariaDB, the "no core updates" filter left out some up-to-date sites [gh-1119]
