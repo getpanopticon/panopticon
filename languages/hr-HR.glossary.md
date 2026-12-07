@@ -118,6 +118,12 @@ Backup Now | Sigurnosna kopija odmah |
 User | Korisnik |
 Users | Korisnici |
 Superuser | Superkorisnik |
+Viewer | Gledatelj | Group role / user flag (2.6.0 permissions)
+Manager | Upravitelj | Group role / user flag (2.6.0 permissions)
+Self-serve | Samoposluživanje | Group role / user flag (2.6.0 permissions)
+Role | Uloga | Group role (2.6.0 permissions)
+No access | Bez pristupa | Group role / user without access
+Access | Pristup | Column of the groups list
 Username | Korisničko ime |
 Password | Lozinka |
 Login | Prijava |

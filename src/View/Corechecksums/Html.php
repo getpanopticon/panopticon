@@ -43,7 +43,7 @@ class Html extends BaseHtmlView
 		);
 		$this->setTitle($this->getLanguage()->text('PANOPTICON_CORECHECKSUMS_TITLE'));
 
-		$this->canRun = $this->container->userManager->getUser()->authorise('panopticon.run', $this->site);
+		$this->canRun = $this->container->userManager->getUser()->canManageSite($this->site);
 
 		/** @var Corechecksums $model */
 		$model = $this->getModel();

@@ -386,7 +386,7 @@ class CoreChecksums extends AbstractCallback
 		$data = new Registry();
 		$data->set('template', 'core_checksums_found');
 		$data->set('email_variables', $vars);
-		$data->set('permissions', ['panopticon.admin', 'panopticon.editown']);
+		$data->set('audience', 'site');
 		$data->set('email_attachment', $this->getLogAttachmentPath($logIdentifier));
 		$data->set('email_attachment_groups', $this->getLogAttachmentGroups($site));
 

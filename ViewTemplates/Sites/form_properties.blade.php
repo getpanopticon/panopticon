@@ -11,9 +11,10 @@ defined('AKEEBA') || die;
  * @var \Akeeba\Panopticon\View\Sites\Html $this
  */
 $config  = $this->item?->getConfig() ?? new Awf\Registry\Registry();
-$isSuper = $this->container->userManager->getUser()->getPrivilege('panopticon.admin');
-// Publishing needs Administration on this site, which a global administrator has on all of them
-$canPublish = $this->container->userManager->getUser()->authorise('panopticon.admin', $this->item);
+// Only Superusers change a site's groups or owner
+$isSuper = $this->container->userManager->getUser()->canChangeSiteGroupsOrOwner();
+// Publishing needs to be a Superuser, or a Manager of the site. A new site is always published.
+$canPublish = $this->container->userManager->getUser()->canPublishSite($this->item);
 
 // This is an unwanted effect of how AWF parses the default value on timestamp columns.
 if ($this->item->created_on === 'CURRENT_TIMESTAMP')
@@ -65,7 +66,7 @@ if ($this->item->created_on === 'CURRENT_TIMESTAMP')
     </label>
     <div class="col-sm-9">
         {{ $this->container->html->select->genericList(
-            data: $this->getModel()->getGroupsForSelect(includeEmpty: true),
+            data: $this->item->getGroupsForSelect(includeEmpty: true),
             name: 'groups[]',
             attribs: array_merge($attribs, [
                 'class' => 'form-select js-choice',

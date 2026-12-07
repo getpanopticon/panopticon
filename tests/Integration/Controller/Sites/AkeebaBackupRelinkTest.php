@@ -58,25 +58,21 @@ class AkeebaBackupRelinkTest extends AbstractControllerIntegrationTestCase
 		parent::tearDown();
 	}
 
-	public function testRelinkFailureIsReportedAsError(): void
+	/**
+	 * A site which does not exist can be managed by nobody, not even a Superuser: the ACL stops the request before the
+	 * relink can fail.
+	 */
+	public function testRelinkOfASiteWhichDoesNotExistIsRefused(): void
 	{
 		$user = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
 		$this->loginAs((int) $user->getId());
 
-		// The connection test itself never throws (an unreachable site just leaves nothing to save), so the error
-		// branch is reached through a failure of the relink, here a site which does not exist.
 		$input = ['format' => 'json', 'ajax' => 1, 'id' => 999999, 'token' => $this->csrfToken()];
 		$_GET  = $input;
 
-		/** @var Sites $controller */
-		$controller = $this->dispatch(Sites::class, 'akeebaBackupRelink', $input);
+		$this->expectException(\Akeeba\Panopticon\Exception\AccessDenied::class);
 
-		$method = new \ReflectionMethod($controller, 'getAjaxResponseData');
-		$method->setAccessible(true);
-		$data = $method->invoke($controller);
-
-		$this->assertSame('error', $data['type']);
-		$this->assertNotSame('', $data['message']);
+		$this->dispatch(Sites::class, 'akeebaBackupRelink', $input);
 	}
 
 	public function testRelinkOfUnreachableSiteIsReportedAsErrorAndKeepsDiagnostics(): void

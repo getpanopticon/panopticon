@@ -44,8 +44,6 @@ class SendMail extends AbstractCallback
 			$fallbackLanguage = $sendingParams->get('language', 'en-GB');
 			$variables        = $sendingParams->get('email_variables', []);
 			$variablesByLang  = (array) $sendingParams->get('email_variables_by_lang', []);
-			$permissions      = $sendingParams->get('permissions', []) ?? [];
-			$permissions      = is_array($permissions) ? $permissions : [];
 			$recipientId      = $sendingParams->get('recipient_id', null);
 			$cc               = $sendingParams->get('email_cc');
 			$cc               = is_array($cc) ? $cc : explode(',', (string) $cc);
@@ -111,18 +109,20 @@ class SendMail extends AbstractCallback
 				}
 
 				$recipients = [
-					[$user->getEmail(), $user->getName(), $user->getParameters()->toString()]
+					[$user->getEmail(), $user->getName(), $user->getParameters()->toString(), (int) $user->getId()]
 				];
 			}
 			else
 			{
+				$resolver   = new RecipientResolver($this->container);
+				$audience   = $resolver->getAudience($sendingParams, $queueItem->getSiteId());
 				$recipients = array_map(
-					fn(object $o) => [$o->email, $o->name, $o->parameters],
-					(new RecipientResolver($this->container))->findUsers(
-						$onlyMailGroups ? [] : $permissions,
+					fn(object $o) => [$o->email, $o->name, $o->parameters, (int) $o->id],
+					$resolver->findUsers(
+						$onlyMailGroups ? null : $audience,
 						$onlyMailGroups ? null : $site,
 						$mailGroups,
-						['name', 'email', 'parameters']
+						['id', 'name', 'email', 'parameters']
 					)
 				);
 			}
@@ -142,86 +142,61 @@ class SendMail extends AbstractCallback
 				continue;
 			}
 
-			// Distribute recipients by language; when group-filtered attachments are in play, split
-			// into two maps — one for recipients who receive the attachment and one who do not.
-			$defaultLanguage      = $fallbackLanguage
+			// Distribute recipients by language. The log attachment goes only to recipients who can manage the site
+			// (Superusers, for an email which is not about a site) and, if attachment groups are set, are in one of
+			// them. Everyone else gets the email without it. The CC addresses are not users; as in 2.5.0 they get the
+			// log when no attachment groups are set, and do not get it when attachment groups are set.
+			$defaultLanguage         = $fallbackLanguage
 				?: $this->getContainer()->appConfig->get('language', 'en-GB')
 					?: 'en-GB';
+			$ccGetsLog               = $attachment !== null && $attachmentGroups === null;
+			$recipientsWithAttach    = $ccGetsLog ? ['en-GB' => $cc] : [];
+			$recipientsWithoutAttach = $ccGetsLog ? [] : ['en-GB' => $cc];
 
-			if ($attachment !== null && $attachmentGroups !== null)
+			foreach ($recipients as $recipient)
 			{
-				// Attachment restricted to specific groups: split into two per-language maps.
-				// CC recipients go into the no-attachment bucket (they are not Panopticon users).
-				$recipientsWithAttach    = [];
-				$recipientsWithoutAttach = ['en-GB' => $cc];
+				[$email, $name, $paramsJson, $recipientUserId] = $recipient;
 
-				foreach ($recipients as $recipient)
+				try
 				{
-					[$email, $name, $paramsJson] = $recipient;
+					$uparams = json_decode($paramsJson ?? '{}', flags: JSON_THROW_ON_ERROR);
+				}
+				catch (\JsonException)
+				{
+					continue;
+				}
 
-					try
-					{
-						$uparams = json_decode($paramsJson ?? '{}', flags: JSON_THROW_ON_ERROR);
-					}
-					catch (\JsonException)
-					{
-						continue;
-					}
+				$language = $uparams?->language ?? $defaultLanguage;
+				$attach   = $attachment !== null && $this->mayReceiveLog((int) $recipientUserId, $site);
 
-					$language   = $uparams?->language ?? $defaultLanguage;
+				if ($attach && $attachmentGroups !== null)
+				{
 					$userGroups = array_values(
 						array_filter(ArrayHelper::toInteger((array) ($uparams?->usergroups ?? [])))
 					);
-
-					if (!empty(array_intersect($userGroups, $attachmentGroups)))
-					{
-						$recipientsWithAttach[$language]   ??= [];
-						$recipientsWithAttach[$language][] = [$email, $name];
-					}
-					else
-					{
-						$recipientsWithoutAttach[$language]   ??= [];
-						$recipientsWithoutAttach[$language][] = [$email, $name];
-					}
+					$attach     = !empty(array_intersect($userGroups, $attachmentGroups));
 				}
 
-				$this->sendLanguageBatches(
-					$recipientsWithAttach, $template, $defaultLanguage,
-					$variables, $variablesByLang, $attachment, $queueItem->getSiteId()
-				);
-				$this->sendLanguageBatches(
-					$recipientsWithoutAttach, $template, $defaultLanguage,
-					$variables, $variablesByLang, null, $queueItem->getSiteId()
-				);
-			}
-			else
-			{
-				// No group filter: all recipients in one map; attach to all (or none if no attachment).
-				$recipientsByLanguage = ['en-GB' => $cc];
-
-				foreach ($recipients as $recipient)
+				if ($attach)
 				{
-					[$email, $name, $paramsJson] = $recipient;
-
-					try
-					{
-						$params = json_decode($paramsJson ?? '{}', flags: JSON_THROW_ON_ERROR);
-					}
-					catch (\JsonException)
-					{
-						continue;
-					}
-
-					$language                          = $params?->language ?? $defaultLanguage;
-					$recipientsByLanguage[$language]   ??= [];
-					$recipientsByLanguage[$language][] = [$email, $name];
+					$recipientsWithAttach[$language]   ??= [];
+					$recipientsWithAttach[$language][] = [$email, $name];
 				}
-
-				$this->sendLanguageBatches(
-					$recipientsByLanguage, $template, $defaultLanguage,
-					$variables, $variablesByLang, $attachment, $queueItem->getSiteId()
-				);
+				else
+				{
+					$recipientsWithoutAttach[$language]   ??= [];
+					$recipientsWithoutAttach[$language][] = [$email, $name];
+				}
 			}
+
+			$this->sendLanguageBatches(
+				$recipientsWithAttach, $template, $defaultLanguage,
+				$variables, $variablesByLang, $attachment, $queueItem->getSiteId()
+			);
+			$this->sendLanguageBatches(
+				$recipientsWithoutAttach, $template, $defaultLanguage,
+				$variables, $variablesByLang, null, $queueItem->getSiteId()
+			);
 
 			// Check for timeout
 			if ($timer->getTimeLeft() <= 0)
@@ -231,6 +206,32 @@ class SendMail extends AbstractCallback
 		}
 
 		return Status::OK->value;
+	}
+
+	/**
+	 * May this user get the task log attached to an email? Only if they can manage the site; Superusers only, for an
+	 * email which is not about a site. Logs can contain details which Viewers must not see.
+	 *
+	 * @param   int        $userId  The recipient's user ID
+	 * @param   Site|null  $site    The site the email is about, if any
+	 *
+	 * @return  bool
+	 */
+	private function mayReceiveLog(int $userId, ?Site $site): bool
+	{
+		if ($userId <= 0)
+		{
+			return false;
+		}
+
+		$user = $this->container->userManager->getUser($userId);
+
+		if ((int) $user->getId() !== $userId)
+		{
+			return false;
+		}
+
+		return $site === null ? $user->isSuperUser() : $user->canManageSite($site);
 	}
 
 	/**

@@ -84,7 +84,7 @@ class ExtensionUploadTest extends AbstractControllerIntegrationTestCase
 
 	private function upload(string $name): void
 	{
-		$user   = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
+		$user   = (int) $this->createUser(['parameters' => ['acl.panopticon.selfserve' => 1]])->getId();
 		$siteId = (int) $this->createSite(['created_by' => $user])->getId();
 
 		$this->loginAs($user);

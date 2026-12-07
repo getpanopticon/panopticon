@@ -38,14 +38,14 @@ $extensionNameHuman = match ($site->cmsType())
     @if($coreUpdates === null)
         <p>
             There are no pending core updates to report. You are
-            using {{ $cmsTypeHuman }} {{ $config->get('core.current.version') }} which is the latest version which can
+            using {{ $cmsTypeHuman }} {{{ $config->get('core.current.version') }}} which is the latest version which can
             be installed on your site as per its update configuration options.
         </p>
     @else
         <p>
             <strong>There is a {{ $cmsTypeHuman }} update available</strong>. You are currently
-            using {{ $cmsTypeHuman }} {{ $coreUpdates->current }} which can be updated
-            to {{ $cmsTypeHuman }} {{ $coreUpdates->latest }}.
+            using {{ $cmsTypeHuman }} {{{ $coreUpdates->current }}} which can be updated
+            to {{ $cmsTypeHuman }} {{{ $coreUpdates->latest }}}.
         </p>
     @endif
 @stop
@@ -76,7 +76,7 @@ $extensionNameHuman = match ($site->cmsType())
                             [Theme]
                         @endif
                     @else
-                        #{{ $item['id'] }}
+                        #{{{ $item['id'] }}}
                     @endif
                     “{{{ strip_tags($item['name']) }}}”
                     @if (!empty(trim($item['author'] ?? '')))

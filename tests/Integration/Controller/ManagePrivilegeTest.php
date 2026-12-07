@@ -22,20 +22,28 @@ use Akeeba\Panopticon\Controller\Updatesummarytasks;
 use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Library\Queue\QueueInterface;
 use Akeeba\Panopticon\Library\Queue\QueueItem;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\View\Sites\Html;
 
 /**
- * Scheduling updates, taking backups, running scans and managing a site's scheduled tasks needs the Execute (`run`)
- * privilege on that site. Administration does not stand in for it. Edit Own includes it, on the sites I created only.
+ * Scheduling updates, taking backups, running scans and managing a site's scheduled tasks needs to manage the site:
+ * to be a Superuser, a member of a Manager group of the site, or its Self-serve owner. Viewing it is not enough.
  */
-class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
+class ManagePrivilegeTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
+	/** A member of the site's Manager group */
 	private int $runner;
 
+	/** A member of the site's Viewer group */
 	private int $administrator;
 
+	/** The site's Self-serve owner */
 	private int $owner;
 
+	/** A Self-serve user who does not own the site */
 	private int $stranger;
 
 	private int $runGroup;
@@ -46,12 +54,12 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 	{
 		parent::setUp();
 
-		$this->runGroup      = $this->createGroup(['panopticon.view', 'panopticon.run']);
-		$this->adminGroup    = $this->createGroup(['panopticon.view', 'panopticon.admin']);
-		$this->runner        = (int) $this->createUser(['parameters' => ['usergroups' => [$this->runGroup]]])->getId();
-		$this->administrator = (int) $this->createUser(['parameters' => ['usergroups' => [$this->adminGroup]]])->getId();
-		$this->owner         = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
-		$this->stranger      = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
+		$this->runGroup      = $this->makeGroup(SiteRole::MANAGER);
+		$this->adminGroup    = $this->makeGroup(SiteRole::VIEWER);
+		$this->runner        = (int) $this->makeAccessUser('plain', [$this->runGroup])->getId();
+		$this->administrator = (int) $this->makeAccessUser('plain', [$this->adminGroup])->getId();
+		$this->owner         = (int) $this->makeAccessUser('selfserve')->getId();
+		$this->stranger      = (int) $this->makeAccessUser('selfserve')->getId();
 	}
 
 	public static function siteTaskProvider(): array
@@ -68,7 +76,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 	/**
 	 * @dataProvider siteTaskProvider
 	 */
-	public function testSiteActionsNeedExecute(string $task): void
+	public function testSiteActionsNeedManage(string $task): void
 	{
 		$siteId = $this->site();
 		$input  = ['view' => 'sites', 'id' => $siteId];
@@ -79,7 +87,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 			$this->runAclCheck(Sites::class, $task, $input);
 		}
 
-		foreach (['Administration' => $this->administrator, "Edit Own on others' sites" => $this->stranger] as $who => $userId)
+		foreach (['Viewer group' => $this->administrator, "Self-serve on others' sites" => $this->stranger] as $who => $userId)
 		{
 			$this->loginAs($userId);
 
@@ -95,7 +103,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		}
 	}
 
-	public function testSchedulingAnExtensionUpdateNeedsExecute(): void
+	public function testSchedulingAnExtensionUpdateNeedsManage(): void
 	{
 		$siteId = $this->site();
 		$method = new \ReflectionMethod(Sites::class, 'canScheduleUpdateForSite');
@@ -172,15 +180,33 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 	}
 
 	/**
-	 * Edit Own includes Execute, not deleting the site.
+	 * Self-serve owners may delete their own sites, but not publish or unpublish them. Viewers do neither.
 	 */
-	public function testOwnersCannotDeleteTheirSite(): void
+	public function testOwnersCanDeleteTheirSiteButNotPublishIt(): void
 	{
-		$siteId = (int) $this->createSite(['created_by' => $this->owner])->getId();
+		$siteId = $this->site();
 
 		$this->loginAs($this->owner);
-		$this->expectException(AccessDenied::class);
+		$this->runAclCheck(Sites::class, 'remove', ['view' => 'sites', 'id' => $siteId]);
 
+		foreach (['publish', 'unpublish'] as $task)
+		{
+			try
+			{
+				$this->runAclCheck(Sites::class, $task, ['view' => 'sites', 'id' => $siteId]);
+				$this->fail("An owner must not be able to $task their site");
+			}
+			catch (AccessDenied)
+			{
+				$this->addToAssertionCount(1);
+			}
+		}
+
+		$this->loginAs($this->runner);
+		$this->runAclCheck(Sites::class, 'publish', ['view' => 'sites', 'id' => $siteId]);
+
+		$this->loginAs($this->administrator);
+		$this->expectException(AccessDenied::class);
 		$this->runAclCheck(Sites::class, 'remove', ['view' => 'sites', 'id' => $siteId]);
 	}
 
@@ -192,7 +218,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 	/**
 	 * @dataProvider cmsProvider
 	 */
-	public function testCoreUpdatesPageNeedsExecute(string $cmsType, string $taskType): void
+	public function testCoreUpdatesPageNeedsManage(string $cmsType, string $taskType): void
 	{
 		$siteId = $this->site(['cmsType' => $cmsType]);
 		$input  = ['view' => 'coreupdates', 'eid' => [$siteId]];
@@ -211,7 +237,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		$this->assertSame(1, $this->countTasks($siteId, $taskType));
 	}
 
-	public function testCancellingCoreUpdatesNeedsExecute(): void
+	public function testCancellingCoreUpdatesNeedsManage(): void
 	{
 		$siteId = $this->site(['cmsType' => 'joomla']);
 		$input  = ['view' => 'coreupdates', 'eid' => [$siteId]];
@@ -228,7 +254,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		$this->assertSame(0, $this->countTasks($siteId, 'joomlaupdate', true), 'Cancelled');
 	}
 
-	public function testExtensionUpdatesPageNeedsExecute(): void
+	public function testExtensionUpdatesPageNeedsManage(): void
 	{
 		$siteId = $this->site(['cmsType' => 'joomla']);
 		$input  = ['view' => 'extupdates', 'eid' => [$siteId . '_123']];
@@ -266,7 +292,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		}
 	}
 
-	public function testButtonsAreShownToThoseWithExecuteOnly(): void
+	public function testButtonsAreShownToThoseWhoCanManage(): void
 	{
 		$siteId  = $this->site(
 			[
@@ -288,7 +314,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 
 		foreach ($markers as $marker)
 		{
-			$this->assertStringContainsString($marker, $html, 'Execute');
+			$this->assertStringContainsString($marker, $html, 'Manager');
 		}
 
 		$this->loginAs($this->administrator);
@@ -296,7 +322,7 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 
 		foreach ($markers as $marker)
 		{
-			$this->assertStringNotContainsString($marker, $html, 'Administration only');
+			$this->assertStringNotContainsString($marker, $html, 'Viewer only');
 		}
 	}
 
@@ -331,15 +357,11 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 	}
 
 	/**
-	 * A site both groups have privileges on, created by the Edit Own user.
+	 * A site both groups are attached to, owned by the Self-serve user.
 	 */
 	private function site(array $config = []): int
 	{
-		$config['config']['groups'] = [$this->runGroup, $this->adminGroup];
-
-		return (int) $this->createSite(
-			['created_by' => $this->owner, 'config' => json_encode($config)]
-		)->getId();
+		return (int) $this->makeAccessSite($this->owner, [$this->runGroup, $this->adminGroup], $config)->getId();
 	}
 
 	private function createTask(int $siteId, string $type): int
@@ -373,21 +395,6 @@ class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
 		}
 
 		return (int) $db->setQuery($query)->loadResult();
-	}
-
-	private function createGroup(array $privileges): int
-	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
-
-		return (int) $db->insertid();
 	}
 
 	private function makeInMemoryQueueFactory(): object

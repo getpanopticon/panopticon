@@ -48,9 +48,11 @@ class GroupList extends AbstractCommand
 			->get(true)
 			->map(
 				fn(Groups $x) => [
-					'id'         => $x->id,
-					'title'      => $x->title,
-					'privileges' => implode(', ', $x->getPrivileges()),
+					'id'          => $x->id,
+					'title'       => $x->title,
+					'role'        => $x->getRole()->value,
+					'all_sites'   => $x->appliesToAllSites() ? 'yes' : 'no',
+					'site_emails' => $x->receivesSiteEmails() ? 'yes' : 'no',
 				]
 			);
 

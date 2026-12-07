@@ -16,9 +16,9 @@ use Akeeba\Panopticon\Library\SiteInfo\SiteSecretsFilter;
 /**
  * API handler for GET /v1/site/:id — get full site details.
  *
- * Requires the `view` privilege on the site, or being its creator.
+ * Requires view access to the site (Superuser, a group of the site, or being its Self-serve owner).
  *
- * NOTE on the `config` field: those with the `admin` privilege on the site get the full site configuration Registry
+ * NOTE on the `config` field: those who may manage the site (Superusers, its Managers, its Self-serve owner) get the full site configuration Registry
  * verbatim — including download keys, basic-auth credentials and any other secrets stored against the site (master
  * plan decision #8). Everyone else only gets the parts listed in {@see SiteSecretsFilter}. Keep
  * assets/api/docs/sites.md in step with this.
@@ -34,7 +34,7 @@ class Get extends AbstractApiHandler
 		$site = $this->getReadableSite($id);
 
 		$config  = $site->getConfig();
-		$isAdmin = $this->container->userManager->getUser()->authorise('panopticon.admin', $site);
+		$isAdmin = $this->container->userManager->getUser()->canManageSite($site);
 
 		$toIso = function ($value): ?string
 		{

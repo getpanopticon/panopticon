@@ -132,15 +132,17 @@ $updateTime = sprintf(
     </div>
 </div>
 
-<?php /** @var \Akeeba\Panopticon\Model\Sysconfig $sysCfgModel */
-$sysCfgModel = $this->getModel('Sysconfig'); ?>
+<?php
+// Superusers see every group. Everyone else sees only the groups of this site: not the names of other groups.
+$logGroupOptions = $this->item->getGroupsForSelect(includeEmpty: false);
+?>
 <div class="row mb-3">
     <label for="config_core_update_email_log_groups" class="col-sm-3 col-form-label">
         @lang('PANOPTICON_SITES_FIELD_CONFIG_CORE_UPDATE_EMAIL_LOG_GROUPS')
     </label>
     <div class="col-sm-9">
         {{ $this->container->html->select->genericList(
-            data: $sysCfgModel->getGroupsForSelect(includeEmpty: false),
+            data: $logGroupOptions,
             name: 'config[config.core_update.email_log_groups][]',
             attribs: [
                 'class' => 'form-select js-choice',

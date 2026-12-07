@@ -86,15 +86,15 @@ if (empty($forbiddenRanges))
             <div class="col-sm-9">
                 {{ $this->container->html->select->genericList(
                     data: [
-                        'own'   => $this->getLanguage()->text('PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_OWN'),
-                        'admin' => $this->getLanguage()->text('PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_ADMIN'),
-                        'super' => $this->getLanguage()->text('PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SUPER'),
+                        'super'     => $this->getLanguage()->text('PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SUPER'),
+                        'manager'   => $this->getLanguage()->text('PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_MANAGER'),
+                        'selfserve' => $this->getLanguage()->text('PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SELFSERVE'),
                     ],
                     name: 'options[connection_doctor_access]',
                     attribs: [
                         'class' => 'form-select',
                     ],
-                    selected: $config->get('connection_doctor_access', 'own')
+                    selected: \Akeeba\Panopticon\Library\Permissions\AccessPolicy::normaliseConnectionDoctorMode($config->get('connection_doctor_access', 'manager'))
                 ) }}
 
                 <div class="form-text">

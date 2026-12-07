@@ -12,57 +12,95 @@ namespace Akeeba\Panopticon\Tests\Integration\Library\Notification;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Notification\RecipientResolver;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use Awf\Registry\Registry;
-use Awf\User\User;
 
 /**
- * Tests for RecipientResolver::resolveUserIds() — the shared recipient-resolution logic used by
- * both Web Push and any onNotificationSend plugin.
+ * Tests for RecipientResolver::resolveUserIds() — the shared recipient-resolution logic used by email, Web Push and any
+ * onNotificationSend plugin.
+ *
+ * The test database may hold users from other tests, so assertions look at the users this test created.
  *
  * @since 2.3.0
  */
 class RecipientResolverTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
+	private mixed $originalSuperuserSiteEmails = null;
+
+	protected function setUp(): void
+	{
+		parent::setUp();
+
+		$this->originalSuperuserSiteEmails = $this->container->appConfig->get('superuser_site_emails', true);
+	}
+
+	protected function tearDown(): void
+	{
+		$this->container->appConfig->set('superuser_site_emails', $this->originalSuperuserSiteEmails);
+
+		parent::tearDown();
+	}
+
+	private function id(object $user): int
+	{
+		return (int) $user->getId();
+	}
+
+	/**
+	 * @param   int[]  $ids
+	 * @param   int[]  $mine
+	 *
+	 * @return  int[]
+	 */
+	private function onlyMine(array $ids, array $mine): array
+	{
+		$result = array_values(array_intersect($ids, $mine));
+		sort($result);
+
+		return $result;
+	}
+
+	private function resolve(array $data, ?int $siteId, array $mine): array
+	{
+		return $this->onlyMine((new RecipientResolver())->resolveUserIds(new Registry($data), $siteId), $mine);
+	}
+
 	public function testRecipientIdOverrideTakesPrecedence(): void
 	{
 		$data = new Registry();
 		$data->set('recipient_id', 42);
-		// A permission that would otherwise match nobody in the DB, to prove it's ignored.
-		$data->set('permissions', ['panopticon.nonexistent']);
+		$data->set('audience', 'superusers');
 
-		$userIds = (new RecipientResolver())->resolveUserIds($data, null);
-
-		$this->assertSame([42], $userIds);
+		$this->assertSame([42], (new RecipientResolver())->resolveUserIds($data, null));
 	}
 
-	public function testResolvesUsersByPermission(): void
+	public function testSuperusersAudienceIgnoresTheSwitch(): void
 	{
-		$user = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
+		$super = $this->id($this->makeAccessUser('super'));
+		$plain = $this->id($this->makeAccessUser('plain'));
+		$mine  = [$super, $plain];
 
-		$data = new Registry();
-		$data->set('permissions', ['panopticon.super']);
+		foreach ([true, false] as $switch)
+		{
+			$this->container->appConfig->set('superuser_site_emails', $switch);
 
-		$userIds = (new RecipientResolver())->resolveUserIds($data, null);
-
-		$this->assertContains((int) $user->getId(), $userIds);
+			$this->assertSame([$super], $this->resolve(['audience' => 'superusers'], null, $mine), 'Switch ' . (int) $switch);
+		}
 	}
 
-	public function testOnlyMailGroupsRestrictsToGivenGroups(): void
+	public function testSiteAudienceFollowsTheSwitchForSuperusers(): void
 	{
-		$groupId = random_int(100000, 999999);
+		$super = $this->id($this->makeAccessUser('super'));
+		$site  = $this->makeAccessSite(null);
 
-		$user = $this->createUser(['parameters' => ['usergroups' => [$groupId]]]);
+		$this->container->appConfig->set('superuser_site_emails', true);
+		$this->assertSame([$super], $this->resolve(['audience' => 'site'], (int) $site->getId(), [$super]));
 
-		$data = new Registry();
-		// only_email_groups=true means permissions are ignored entirely; only email_groups count.
-		$data->set('permissions', ['panopticon.nonexistent']);
-		$data->set('email_groups', [$groupId]);
-		$data->set('only_email_groups', true);
-
-		$userIds = (new RecipientResolver())->resolveUserIds($data, null);
-
-		$this->assertContains((int) $user->getId(), $userIds);
+		$this->container->appConfig->set('superuser_site_emails', false);
+		$this->assertSame([], $this->resolve(['audience' => 'site'], (int) $site->getId(), [$super]));
 	}
 
 	public static function groupIdStorageProvider(): array
@@ -76,62 +114,89 @@ class RecipientResolverTest extends AbstractControllerIntegrationTestCase
 	/**
 	 * @dataProvider groupIdStorageProvider
 	 */
-	public function testGroupedSiteResolvesSuperUsersAndGroupAdministrators(bool $asString): void
+	public function testSiteAudienceIsTheGroupsOfTheSiteAndTheSelfServeOwner(bool $asString): void
 	{
-		$adminGroup = $this->createGroup(['panopticon.view', 'panopticon.admin']);
-		$viewGroup  = $this->createGroup(['panopticon.view']);
-		$cast       = fn(int $id) => $asString ? (string) $id : $id;
+		$cast = fn(int $id) => $asString ? (string) $id : $id;
 
-		$super  = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$admin  = $this->createUser(['parameters' => ['usergroups' => [$cast($adminGroup)]]]);
-		$viewer = $this->createUser(['parameters' => ['usergroups' => [$cast($viewGroup)]]]);
-		$site   = $this->createSite(
-			['config' => json_encode(['config' => ['groups' => [$cast($adminGroup), $cast($viewGroup)]]])]
+		$managerGroup   = $this->makeGroup('manager');
+		$viewerGroup    = $this->makeGroup('viewer');
+		$viewerEmails   = $this->makeGroup('viewer', false, true);
+		$noneEmails     = $this->makeGroup('none', false, true);
+		$allSitesViewer = $this->makeGroup('viewer', true, true);
+		$foreignManager = $this->makeGroup('manager');
+
+		$u = [
+			'manager'    => $this->makeAccessUser('plain', [$cast($managerGroup)]),
+			'viewer'     => $this->makeAccessUser('plain', [$cast($viewerGroup)]),
+			'viewerMail' => $this->makeAccessUser('plain', [$cast($viewerEmails)]),
+			'none'       => $this->makeAccessUser('plain', [$cast($noneEmails)]),
+			'allSites'   => $this->makeAccessUser('plain', [$cast($allSitesViewer)]),
+			'foreign'    => $this->makeAccessUser('plain', [$cast($foreignManager)]),
+			'selfserve'  => $this->makeAccessUser('selfserve'),
+			'plainOwner' => $this->makeAccessUser('plain'),
+			'super'      => $this->makeAccessUser('super'),
+		];
+		$mine = array_map($this->id(...), $u);
+		$ids  = fn(string ...$names) => $this->onlyMine(array_map(fn($n) => $this->id($u[$n]), $names), $mine);
+
+		$groups = [$cast($managerGroup), $cast($viewerGroup), $cast($viewerEmails), $cast($noneEmails)];
+
+		$withOwner  = $this->makeAccessSite($this->id($u['selfserve']), $groups);
+		$plainOwner = $this->makeAccessSite($this->id($u['plainOwner']), $groups);
+
+		$this->container->appConfig->set('superuser_site_emails', true);
+
+		$this->assertSame(
+			$ids('manager', 'viewerMail', 'allSites', 'selfserve', 'super'),
+			$this->resolve(['audience' => 'site'], (int) $withOwner->getId(), $mine),
+			'Self-serve owner'
+		);
+		$this->assertSame(
+			$ids('manager', 'viewerMail', 'allSites', 'super'),
+			$this->resolve(['audience' => 'site'], (int) $plainOwner->getId(), $mine),
+			'Owner without the flag'
 		);
 
-		$data = new Registry();
-		$data->set('permissions', ['panopticon.super', 'panopticon.admin', 'panopticon.editown']);
+		$this->container->appConfig->set('superuser_site_emails', false);
 
-		$userIds = (new RecipientResolver())->resolveUserIds($data, (int) $site->getId());
-
-		$this->assertContains((int) $super->getId(), $userIds, 'Super User');
-		$this->assertContains((int) $admin->getId(), $userIds, 'Group administrator');
-		$this->assertNotContains((int) $viewer->getId(), $userIds, 'View-only member');
+		$this->assertSame(
+			$ids('manager', 'viewerMail', 'allSites'),
+			$this->resolve(['audience' => 'site'], (int) $plainOwner->getId(), $mine),
+			'Superusers switched off'
+		);
 	}
 
-	/**
-	 * Edit Own reaches only the person who created the site, whether it comes from the user account or from a group.
-	 */
-	public function testEditOwnOnlyReachesTheOwnerOfTheSite(): void
+	public function testEmailGroupsAddToTheAudience(): void
 	{
-		// The Groups page no longer offers Edit Own, but stored data may still grant it.
-		$group = $this->createGroup(['panopticon.editown']);
+		$extraGroup = $this->makeGroup('none');
+		$member     = $this->id($this->makeAccessUser('plain', [(string) $extraGroup]));
+		$super      = $this->id($this->makeAccessUser('super'));
+		$site       = $this->makeAccessSite(null);
+		$mine       = [$member, $super];
 
-		$globalOwner = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$groupOwner  = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
-		$plainOwner  = $this->createUser();
-		$globalOther = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$groupOther  = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
+		$this->container->appConfig->set('superuser_site_emails', true);
 
-		$data = new Registry();
-		$data->set('permissions', ['panopticon.editown']);
+		$this->assertSame(
+			$this->onlyMine([$member, $super], $mine),
+			$this->resolve(['audience' => 'site', 'email_groups' => [$extraGroup]], (int) $site->getId(), $mine)
+		);
+	}
 
-		$resolve = function (User $owner) use ($group, $data): array
-		{
-			$site = $this->createSite(
-				[
-					'created_by' => (int) $owner->getId(),
-					'config'     => json_encode(['config' => ['groups' => [$group]]]),
-				]
-			);
+	public function testOnlyEmailGroupsIgnoresTheAudience(): void
+	{
+		$extraGroup = $this->makeGroup('none');
+		$member     = $this->id($this->makeAccessUser('plain', [$extraGroup]));
+		$super      = $this->id($this->makeAccessUser('super'));
+		$site       = $this->makeAccessSite(null);
 
-			return (new RecipientResolver())->resolveUserIds($data, (int) $site->getId());
-		};
-
-		$this->assertSame([(int) $globalOwner->getId()], $resolve($globalOwner), 'Owner, user account privilege');
-		$this->assertSame([(int) $groupOwner->getId()], $resolve($groupOwner), 'Owner, group privilege');
-		$this->assertSame([], $resolve($plainOwner), 'Owner without Edit Own');
-		$this->assertSame([], (new RecipientResolver())->resolveUserIds($data, null), 'No site');
+		$this->assertSame(
+			[$member],
+			$this->resolve(
+				['audience' => 'site', 'email_groups' => [$extraGroup], 'only_email_groups' => true],
+				(int) $site->getId(),
+				[$member, $super]
+			)
+		);
 	}
 
 	/**
@@ -139,38 +204,75 @@ class RecipientResolverTest extends AbstractControllerIntegrationTestCase
 	 */
 	public function testNothingToMatchYieldsNoRecipients(): void
 	{
-		$group = $this->createGroup(['panopticon.admin']);
-		$this->createUser(['parameters' => ['usergroups' => [$group]]]);
-		$site = $this->createSite(['config' => json_encode(['config' => ['groups' => [$group]]])]);
+		$group = $this->makeGroup('manager');
+		$this->makeAccessUser('plain', [$group]);
+		$this->container->appConfig->set('superuser_site_emails', false);
 
 		$resolver = new RecipientResolver();
 
-		$this->assertSame([], $resolver->resolveUserIds(new Registry(), (int) $site->getId()), 'Grouped site');
-		$this->assertSame([], $resolver->resolveUserIds(new Registry(), null), 'No site');
+		$this->assertSame([], $resolver->resolveUserIds(new Registry(['only_email_groups' => true]), null));
+		$this->assertSame([], $resolver->resolveUserIds(new Registry(['audience' => 'site']), null));
 	}
 
-	public function testNoMatchYieldsEmptyArray(): void
+	/**
+	 * Mail queued by 2.5.x has a `permissions` list and no `audience`. It must still go to the right people, and
+	 * never to more people than before.
+	 */
+	public function testLegacyQueueItems(): void
 	{
-		$data = new Registry();
-		$data->set('permissions', ['panopticon.nonexistent']);
+		$group   = $this->makeGroup('manager');
+		$manager = $this->id($this->makeAccessUser('plain', [$group]));
+		$super   = $this->id($this->makeAccessUser('super'));
+		$mine    = [$manager, $super];
+		$site    = $this->makeAccessSite(null, [$group]);
 
-		$userIds = (new RecipientResolver())->resolveUserIds($data, null);
+		$this->container->appConfig->set('superuser_site_emails', true);
 
-		$this->assertSame([], $userIds);
+		$legacy = ['permissions' => ['panopticon.super', 'panopticon.admin', 'panopticon.editown']];
+
+		$this->assertSame(
+			$this->onlyMine([$manager, $super], $mine),
+			$this->resolve($legacy, (int) $site->getId(), $mine),
+			'With a site'
+		);
+		$this->assertSame([$super], $this->resolve($legacy, null, $mine), 'Without a site: Superusers only');
 	}
 
-	private function createGroup(array $privileges): int
+	/**
+	 * In 2.5.x an empty or missing permissions list matched nobody. It still must.
+	 */
+	public function testItemsWithoutAnAudienceReachNobodyButTheMailGroups(): void
 	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
+		$group   = $this->makeGroup('manager');
+		$manager = $this->id($this->makeAccessUser('plain', [$group]));
+		$super   = $this->id($this->makeAccessUser('super'));
+		$mine    = [$manager, $super];
+		$siteId  = (int) $this->makeAccessSite(null, [$group])->getId();
 
-		return (int) $db->insertid();
+		$this->container->appConfig->set('superuser_site_emails', true);
+
+		$this->assertSame([], $this->resolve([], $siteId, $mine), 'Neither key, with a site');
+		$this->assertSame([], $this->resolve([], null, $mine), 'Neither key, no site');
+		$this->assertSame([], $this->resolve(['permissions' => []], $siteId, $mine), 'Empty list, with a site');
+		$this->assertSame([], $this->resolve(['audience' => 'everyone'], $siteId, $mine), 'Unknown audience');
+		$this->assertSame(
+			[$manager],
+			$this->resolve(['email_groups' => [$group]], $siteId, $mine),
+			'The mail groups still count'
+		);
+	}
+
+	public function testGetAudienceMapsLegacyData(): void
+	{
+		$resolver = new RecipientResolver();
+
+		$this->assertSame('site', $resolver->getAudience(new Registry(['audience' => 'site']), null));
+		$this->assertSame('superusers', $resolver->getAudience(new Registry(['audience' => 'superusers']), 5));
+		$this->assertSame('site', $resolver->getAudience(new Registry(['permissions' => ['panopticon.super']]), 5));
+		$this->assertSame('superusers', $resolver->getAudience(new Registry(['permissions' => ['panopticon.super']]), null));
+		$this->assertSame('superusers', $resolver->getAudience(new Registry(['permissions' => ['panopticon.super']]), 0));
+		$this->assertNull($resolver->getAudience(new Registry(), 5));
+		$this->assertNull($resolver->getAudience(new Registry(['permissions' => []]), 5));
+		$this->assertNull($resolver->getAudience(new Registry(['audience' => 'x', 'permissions' => ['panopticon.super']]), 5));
 	}
 }

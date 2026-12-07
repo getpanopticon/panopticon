@@ -98,8 +98,8 @@ sub-object with raw values.
 
 ### Authentication & ACL
 
-Requires the `sites:read` scope and either `panopticon.view` on the addressed site, or being its
-creator (same gate as `GET /api/v1/site/:id`).
+Requires the `sites:read` scope and and view access to the addressed site (Superuser, a Viewer or Manager group which covers the site, or its Self-serve
+owner; the same gate as `GET /api/v1/site/:id`).
 
 ### Success — `200 OK`
 
@@ -426,7 +426,7 @@ automation:
 ### Tips
 
 - **Token scope:** Create a dedicated API token with the `sites:read` scope. The `GET /api/v1/stats`
-  endpoint additionally requires the token's user to have `panopticon.super` privilege.
+  endpoint additionally requires the token's user to be a Superuser.
 - **Polling interval:** `scan_interval: 300` (5 minutes) is a good starting point. Panopticon
   refreshes site data on its own schedule; polling more frequently than every 2 minutes is unlikely
   to reveal new information.

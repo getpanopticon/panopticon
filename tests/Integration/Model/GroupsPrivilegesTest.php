@@ -15,12 +15,12 @@ use Akeeba\Panopticon\Model\Groups;
 use Akeeba\Panopticon\Tests\AbstractIntegrationTestCase;
 
 /**
- * Tests that a group's `privileges` column is always read back as a list, whatever shape it has on disk.
+ * Tests that Groups::normalisePrivileges() (which only the upgrade migration uses) always reads a group's `privileges` column as a list, whatever shape it has on disk.
  *
  * The column could legitimately contain a JSON *object* instead of a JSON array: the default "Users" group used to be
- * seeded with `{}`, and Groups::setPrivileges() used to emit an object whenever it filtered out a privilege which was
+ * seeded with `{}`, and the removed Groups::setPrivileges() used to emit an object whenever it filtered out a privilege which was
  * not the last one in the list, because array_filter() preserves keys. Every consumer then blew up — the group edit
- * page with a TypeError out of getPrivileges(), and the ACL checks with in_array() being handed an stdClass.
+ * page with a TypeError out of the old getPrivileges(), and the ACL checks with in_array() being handed an stdClass.
  *
  * The last test here doubles as a regression guard for the schema migration which normalises those rows.
  *
@@ -32,7 +32,7 @@ class GroupsPrivilegesTest extends AbstractIntegrationTestCase
 	{
 		$group = $this->makeGroupWithRawPrivileges('Legacy Empty Object', '{}');
 
-		$this->assertSame([], $group->getPrivileges());
+		$this->assertSame([], Groups::normalisePrivileges($group->privileges));
 	}
 
 	public function testAJsonObjectWithGapsInItsKeysIsReadBackAsAList(): void
@@ -42,14 +42,14 @@ class GroupsPrivilegesTest extends AbstractIntegrationTestCase
 			'{"0": "panopticon.view", "2": "panopticon.admin"}'
 		);
 
-		$this->assertSame(['panopticon.view', 'panopticon.admin'], $group->getPrivileges());
+		$this->assertSame(['panopticon.view', 'panopticon.admin'], Groups::normalisePrivileges($group->privileges));
 	}
 
 	public function testANullPrivilegesColumnIsReadBackAsAnEmptyList(): void
 	{
 		$group = $this->makeGroupWithRawPrivileges('No Privileges At All', null);
 
-		$this->assertSame([], $group->getPrivileges());
+		$this->assertSame([], Groups::normalisePrivileges($group->privileges));
 	}
 
 	public function testAJsonArrayIsReadBackVerbatim(): void
@@ -58,24 +58,7 @@ class GroupsPrivilegesTest extends AbstractIntegrationTestCase
 			'Modern Group', '["panopticon.view", "panopticon.admin"]'
 		);
 
-		$this->assertSame(['panopticon.view', 'panopticon.admin'], $group->getPrivileges());
-	}
-
-	/**
-	 * Dropping a privilege which is not the last one in the list must still store a JSON array.
-	 */
-	public function testSetPrivilegesStoresAJsonArrayEvenWhenItFiltersOutAPrivilege(): void
-	{
-		$group = new Groups($this->container);
-		$group->bind(['title' => 'Filtered Privileges']);
-		$group->setPrivileges(['panopticon.view', 'panopticon.super', 'panopticon.admin']);
-		$group->save();
-
-		$reloaded = new Groups($this->container);
-		$reloaded->findOrFail($group->getId());
-
-		$this->assertSame(['panopticon.view', 'panopticon.admin'], $reloaded->getPrivileges());
-		$this->assertSame('[', substr(trim((string) $reloaded->privileges), 0, 1));
+		$this->assertSame(['panopticon.view', 'panopticon.admin'], Groups::normalisePrivileges($group->privileges));
 	}
 
 	/**

@@ -17,13 +17,39 @@ class UserPrivileges extends Privilege
 	{
 		$this->name       = 'panopticon';
 		$this->privileges = [
-			'super'   => false,
-			'admin'   => false,
-			'run'     => false,
-			'view'    => false,
-			'addown'  => false,
-			'editown' => false,
+			'super'     => false,
+			'selfserve' => false,
 		];
 	}
 
+	/**
+	 * Unknown names (e.g. the privileges removed in 2.6.0) get the default value and are never remembered. The base
+	 * class would add them to the list, and onBeforeSave() would write them back to the user's parameters.
+	 *
+	 * @inheritDoc
+	 */
+	public function getPrivilege($privilege, $default = false)
+	{
+		if (!array_key_exists($privilege, $this->privileges))
+		{
+			return $default;
+		}
+
+		return $this->privileges[$privilege];
+	}
+
+	/**
+	 * Unknown names are ignored.
+	 *
+	 * @inheritDoc
+	 */
+	public function setPrivilege($privilege, $value)
+	{
+		if (!array_key_exists($privilege, $this->privileges))
+		{
+			return;
+		}
+
+		$this->privileges[$privilege] = $value;
+	}
 }

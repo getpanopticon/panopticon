@@ -357,7 +357,7 @@ class AkeebaBackup extends AbstractCallback
 			$data = new Registry();
 			$data->set('template', $type);
 			$data->set('email_variables', $vars);
-			$data->set('permissions', ['panopticon.admin', 'panopticon.editown']);
+			$data->set('audience', 'site');
 	
 			$this->logger->debug("Sending email $type ($whichType)", $data->toArray());
 	

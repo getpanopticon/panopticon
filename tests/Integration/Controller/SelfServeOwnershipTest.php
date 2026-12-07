@@ -20,14 +20,17 @@ use Akeeba\Panopticon\Controller\Sites;
 use Akeeba\Panopticon\Controller\Updatesummarytasks;
 use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Model\Site;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Awf\User\User;
 
 /**
- * Edit Own means: I hold the privilege AND I am the user who created the site. Holding it must not open anyone else's
- * site.
+ * Self-serve means: I hold the flag AND I am the user who created the site. Holding the flag must not open anyone
+ * else's site; owning the site without the flag opens nothing.
  */
-class EditOwnOwnershipTest extends AbstractControllerIntegrationTestCase
+class SelfServeOwnershipTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private User $owner;
 
 	private User $other;
@@ -38,42 +41,20 @@ class EditOwnOwnershipTest extends AbstractControllerIntegrationTestCase
 	{
 		parent::setUp();
 
-		$this->owner  = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$this->other  = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$this->siteId = (int) $this->createSite(['created_by' => (int) $this->owner->getId()])->getId();
+		$this->owner  = $this->makeAccessUser('selfserve');
+		$this->other  = $this->makeAccessUser('selfserve');
+		$this->siteId = (int) $this->makeAccessSite((int) $this->owner->getId())->getId();
 	}
 
-	public function testEditOwnIsGrantedOnOwnSitesOnly(): void
+	public function testOwnershipWithoutTheFlagGivesNothing(): void
 	{
-		$plain = $this->createUser();
-		$super = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$plainSite = (int) $this->createSite(['created_by' => (int) $plain->getId()])->getId();
+		$plain     = $this->makeAccessUser('plain');
+		$plainSite = $this->makeAccessSite((int) $plain->getId());
 
-		$this->assertTrue($this->owner->authorise('panopticon.editown', $this->siteId), 'Owner');
-		$this->assertTrue($this->owner->authorise('panopticon.editown', $this->site()), 'Owner, site object');
-		$this->assertFalse($this->other->authorise('panopticon.editown', $this->siteId), 'Someone else');
-		$this->assertFalse($this->other->authorise('panopticon.editown', $this->site()), 'Someone else, site object');
-		$this->assertFalse($plain->authorise('panopticon.editown', $plainSite), 'Owner without the privilege');
-		$this->assertTrue($super->authorise('panopticon.editown', $this->siteId), 'Super User');
-	}
-
-	/**
-	 * The Groups page no longer offers Edit Own, but stored data may still grant it.
-	 */
-	public function testEditOwnFromAGroupIsGrantedOnOwnSitesOnly(): void
-	{
-		$group  = $this->createGroup(['panopticon.editown']);
-		$owner  = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
-		$other  = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
-		$siteId = (int) $this->createSite(
-			[
-				'created_by' => (int) $owner->getId(),
-				'config'     => json_encode(['config' => ['groups' => [$group]]]),
-			]
-		)->getId();
-
-		$this->assertTrue($owner->authorise('panopticon.editown', $siteId), 'Owner');
-		$this->assertFalse($other->authorise('panopticon.editown', $siteId), 'Someone else in the group');
+		$this->assertFalse($plain->canManageSite($plainSite), 'Owner without the flag');
+		$this->assertFalse($plain->canViewSite($plainSite), 'Owner without the flag, view');
+		$this->assertTrue($this->owner->canManageSite($this->siteId), 'Owner with the flag');
+		$this->assertFalse($this->other->canManageSite($this->siteId), 'Someone else with the flag');
 	}
 
 	public function testSiteCanBeEditedByItsOwnerOnly(): void
@@ -143,18 +124,17 @@ class EditOwnOwnershipTest extends AbstractControllerIntegrationTestCase
 		}
 	}
 
-	public function testAddOwnAndEditOwnStillAllowCreatingASite(): void
+	public function testSelfServeAllowsCreatingASiteAndPlainUsersCannot(): void
 	{
-		$user = $this->createUser(
-			['parameters' => ['acl.panopticon.addown' => 1, 'acl.panopticon.editown' => 1]]
-		);
-		$this->loginAs((int) $user->getId());
-
 		$method = new \ReflectionMethod(Sites::class, 'canAddEditOrSave');
 		$method->setAccessible(true);
 		$newSite = $this->container->mvcFactory->makeTempModel('Site');
 
+		$this->loginAs((int) $this->owner->getId());
 		$this->assertTrue($method->invoke(new Sites($this->container), $newSite, true));
+
+		$this->loginAs((int) $this->makeAccessUser('plain')->getId());
+		$this->assertFalse($method->invoke(new Sites($this->container), $newSite, true));
 	}
 
 	public function testSiteEditFormIsForTheOwnerOnly(): void
@@ -172,18 +152,9 @@ class EditOwnOwnershipTest extends AbstractControllerIntegrationTestCase
 	/**
 	 * Cancelling changes nothing; it must not require owning the site.
 	 */
-	public function testAdministratorCanCancelEditingAnothersSite(): void
+	public function testSuperuserCanCancelEditingAnothersSite(): void
 	{
-		$user = $this->createUser(
-			[
-				'parameters' => [
-					'acl.panopticon.admin'   => 1,
-					'acl.panopticon.view'    => 1,
-					'acl.panopticon.addown'  => 1,
-					'acl.panopticon.editown' => 1,
-				],
-			]
-		);
+		$user = $this->makeAccessUser('super');
 		$this->loginAs((int) $user->getId());
 
 		$this->runAclCheck(Sites::class, 'cancel', ['view' => 'sites', 'id' => $this->siteId]);
@@ -245,21 +216,6 @@ class EditOwnOwnershipTest extends AbstractControllerIntegrationTestCase
 			'last_exit_code'  => 0,
 		];
 		$db->insertObject('#__tasks', $task);
-
-		return (int) $db->insertid();
-	}
-
-	private function createGroup(array $privileges): int
-	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
 
 		return (int) $db->insertid();
 	}

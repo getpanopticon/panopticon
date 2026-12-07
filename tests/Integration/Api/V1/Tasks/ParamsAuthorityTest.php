@@ -13,15 +13,19 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Api\V1\Task\Add;
 use Akeeba\Panopticon\Controller\Api\V1\Task\Modify;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Model\Site;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Api\AbstractApiIntegrationTestCase;
 
 /**
- * A non-super user who administers one site must not be able to point a task's `params.sites` at other sites, nor
+ * A non-super user who manages one site must not be able to point a task's `params.sites` at other sites, nor
  * impersonate another user through `params.initiating_user` (gh-1089 follow-up).
  */
 class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private int $groupId;
 
 	private int $ownSiteId;
@@ -39,13 +43,7 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 		$db = $this->container->db;
 		$db->setQuery($db->getQuery(true)->delete($db->quoteName('#__tasks')))->execute();
 
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values($db->quote('Site admins') . ', ' . $db->quote('["panopticon.view","panopticon.admin","panopticon.run"]'))
-		)->execute();
-		$this->groupId = (int) $db->insertid();
+		$this->groupId = $this->makeGroup(SiteRole::MANAGER);
 
 		$super         = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
 		$this->adminId = (int) $this->createUser(['parameters' => ['usergroups' => [$this->groupId]]])->getId();
@@ -220,12 +218,43 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 		return (int) $this->invokeHandler(Add::class)['body']['data']['id'];
 	}
 
-	public function testAddRejectsSitesTheUserDoesNotAdminister(): void
+	public function testAddRejectsSitesTheUserDoesNotManage(): void
 	{
 		$response = $this->add(['sites' => [$this->ownSiteId, $this->otherSiteId]]);
 
 		$this->assertSame(403, $response['status']);
 		$this->assertSame('auth.forbidden', $response['body']['code']);
+	}
+
+	/**
+	 * A Viewer of a site may not make a task which acts on it.
+	 */
+	public function testAViewerCannotTargetTheirSite(): void
+	{
+		$viewerGroup = $this->makeGroup(SiteRole::VIEWER);
+		$siteId      = $this->makeSite($this->otherUserId, [$viewerGroup]);
+		$viewerId    = (int) $this->makeAccessUser('plain', [$viewerGroup])->getId();
+
+		$this->loginAs($viewerId);
+		$this->setJsonRequestBody(
+			['site_id' => $siteId, 'type' => 'extensioninstall', 'cron_expression' => '@daily', 'params' => ['sites' => [$siteId]]]
+		);
+
+		$this->assertSame(403, $this->invokeHandler(Add::class)['status']);
+
+		// Nor may a Manager of one site use a site they only view
+		$mixedId = (int) $this->makeAccessUser('plain', [$viewerGroup, $this->groupId])->getId();
+		$this->loginAs($mixedId);
+		$this->setJsonRequestBody(
+			[
+				'site_id'         => $this->ownSiteId,
+				'type'            => 'extensioninstall',
+				'cron_expression' => '@daily',
+				'params'          => ['sites' => [$this->ownSiteId, $siteId]],
+			]
+		);
+
+		$this->assertSame(403, $this->invokeHandler(Add::class)['status']);
 	}
 
 	public function testAddRejectsSitesGivenAsJsonString(): void
@@ -266,7 +295,7 @@ class ParamsAuthorityTest extends AbstractApiIntegrationTestCase
 		$this->assertSame($this->adminId, (int) $stored['initiating_user']);
 	}
 
-	public function testModifyRejectsSitesTheUserDoesNotAdminister(): void
+	public function testModifyRejectsSitesTheUserDoesNotManage(): void
 	{
 		$created = $this->add(['sites' => [$this->ownSiteId]]);
 		$id      = (int) $created['body']['data']['id'];

@@ -39,15 +39,20 @@ if (!is_array($context) || empty($context)) return;
 
 @if (!empty($exception = ($context['exception'] ?? null)))
     <?php $exception = is_array($exception) ? $exception : (array) $exception ?>
-    <details>
-        <summary>
-            <code>#{{{ $exception['code'] ?? 0 }}}.</code> {{{ $exception['message'] ?? '' }}}
-        </summary>
-        <pre>
-                {{{ $exception['file'] ?? '???' }}}:{{{ $exception['line'] ?? '???' }}}
-            {{{ $exception['trace'] }}}
-            </pre>
-    </details>
+    @if ($this->container->userManager->getUser()->isSuperUser())
+        <details>
+            <summary>
+                <code>#{{{ $exception['code'] ?? 0 }}}.</code> {{{ $exception['message'] ?? '' }}}
+            </summary>
+            <pre>
+                    {{{ $exception['file'] ?? '???' }}}:{{{ $exception['line'] ?? '???' }}}
+                {{{ $exception['trace'] ?? '' }}}
+                </pre>
+        </details>
+    @else
+        {{-- File names, line numbers and stack traces disclose server paths and arguments: Superusers only --}}
+        <code>#{{{ $exception['code'] ?? 0 }}}.</code> {{{ $exception['message'] ?? '' }}}
+    @endif
 @else
     <table class="table">
         <tbody>

@@ -86,7 +86,7 @@ class StatusTest extends AbstractApiIntegrationTestCase
 		$this->loginAs((int) $owner->getId());
 		$site = $this->makeSite();
 
-		// A non-super user with no panopticon.view ACL on that site should get 403.
+		// A non-super user with no access to that site should get 403.
 		$intruder = $this->createUser();
 		$this->loginAs((int) $intruder->getId());
 

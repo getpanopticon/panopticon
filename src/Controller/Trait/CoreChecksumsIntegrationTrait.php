@@ -41,7 +41,7 @@ trait CoreChecksumsIntegrationTrait
 
 		$model->findOrFail($id);
 
-		if (!$user->authorise('panopticon.run', $model))
+		if (!$user->canManageSite($model))
 		{
 			return false;
 		}

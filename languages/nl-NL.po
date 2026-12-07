@@ -365,58 +365,18 @@ msgstr "Super gebruiker"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_SUPER_HELP"
-msgid "Gives access to application-level configuration and automatically grants all other permissions on all sites."
-msgstr "Geeft toegang tot configuratie op applicatie-niveau en geeft automatisch alle andere toestemmingen op alle websites."
+msgid "Can do everything: change Panopticon\'s configuration, manage users and groups, and see and manage every site."
+msgstr "Kan alles: de configuratie van Panopticon wijzigen, gebruikers en groepen beheren en elke site zien en beheren."
 
 #, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_VIEW"
-msgid "View"
-msgstr "Bekijk"
+msgctxt "PANOPTICON_PRIVILEGE_SELFSERVE"
+msgid "Self-serve"
+msgstr "Zelfbediening"
 
 #, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_VIEW_HELP"
-msgid "Allows viewing site overview pages."
-msgstr "Toestaan om het website overzicht te bekijken."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADMIN"
-msgid "Administration"
-msgstr "Administratie"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADMIN_HELP"
-msgid "Allows (re)configuring any sites."
-msgstr "Toestaan om (her)configureren van alle websites."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_RUN"
-msgid "Execute"
-msgstr "Uitvoeren"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_RUN_HELP"
-msgid "Allows scheduling updates, taking backups, etc."
-msgstr "Staan toe om updates te maken, back-ups, enzovoort."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADDOWN"
-msgid "Add Own"
-msgstr "Eigen Toevoegen"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADDOWN_HELP"
-msgid "Allows adding new sites, owned by the user. The user can always view them. To edit them they additionally need either the Administration or the Self-Manage privilege."
-msgstr "Staat het toevoegen van nieuwe sites toe, die eigendom zijn van de gebruiker. De gebruiker kan ze altijd bekijken. Om ze te bewerken is daarnaast het privilege Administratie of het privilege Zelfbeheer nodig."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_EDITOWN"
-msgid "Self-Manage"
-msgstr "Zelfbeheer"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_EDITOWN_HELP"
-msgid "Applies only to the sites the user created. Allows viewing and editing them, and executing actions on them such as updates, backups and scans. It does not allow deleting, publishing or unpublishing them."
-msgstr "Geldt alleen voor de sites die de gebruiker heeft aangemaakt. Staat toe ze te bekijken en te bewerken, en er acties op uit te voeren zoals updates, back-ups en scans. Verwijderen, publiceren of depubliceren is niet toegestaan."
+msgctxt "PANOPTICON_PRIVILEGE_SELFSERVE_HELP"
+msgid "Can add sites, and manages the sites they added, except for publishing and unpublishing them. Adding a site gives no access to it without this flag. Access to all other sites comes from the user\'s groups."
+msgstr "Kan sites toevoegen en beheert de sites die hij heeft toegevoegd, behalve ze publiceren en depubliceren. Zonder deze markering geeft het toevoegen van een site geen toegang ertoe. Toegang tot alle andere sites komt van de groepen van de gebruiker."
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_FIELD_CREATED_ON"
@@ -3585,8 +3545,8 @@ msgstr "Eigenaarschap Website"
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_SITE_OWNERSHIP_NON_SUPER"
-msgid "If you need the site ownership information modified please contact a user with administration or superuser privileges."
-msgstr "Als je de eigendomsgegevens nodig hebt, neem dan contact op met een gebruiker met administratie of superieure privileges."
+msgid "If you need the site ownership information modified please contact a Superuser."
+msgstr "Als je de eigendomsgegevens van de site wilt laten wijzigen, neem dan contact op met een Superbeheerder."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_GROUPS_INFO"
@@ -6498,24 +6458,24 @@ msgid "Connection Doctor access"
 msgstr "Toegang tot Connectie dokter"
 
 #, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_OWN"
-msgid "Create / Edit Own Site"
-msgstr "Eigen site aanmaken / bewerken"
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_MANAGER"
+msgid "Superusers and Managers"
+msgstr "Superbeheerders en Managers"
 
 #, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_ADMIN"
-msgid "Global Create / Edit Sites"
-msgstr "Globaal sites aanmaken / bewerken"
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SELFSERVE"
+msgid "Superusers, Managers and Self-serve users"
+msgstr "Superbeheerders, Managers en gebruikers met Zelfbediening"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SUPER"
-msgid "Super Users only"
+msgid "Superusers only"
 msgstr "Alleen superbeheerders"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_HELP"
-msgid "Who is allowed to run the Connection Doctor? The Connection Doctor shows you the raw response received from the site, which is what makes it useful for diagnosing a site whose API has been broken by a third party plugin. It also means whoever runs it can read the response from any URL they are able to enter.<br><br><strong>Create / Edit Own Site</strong> is the default and how Panopticon has always worked: anyone who can add or edit a site can run the Connection Doctor on it.<br><br>Choose <strong>Global Create / Edit Sites</strong> or <strong>Super Users only</strong> if you let people you do not fully trust add their own sites. Self-service users will then be unable to diagnose their own connection problems, and you become responsible for supporting them."
-msgstr "Wie mag de Connectie dokter uitvoeren? De Connectie dokter toont het ruwe antwoord dat van de site is ontvangen, en dat maakt hem nuttig voor het diagnosticeren van een site waarvan de API is verstoord door een plug-in van een derde partij. Het betekent ook dat wie hem uitvoert het antwoord kan lezen van elke URL die hij of zij kan invoeren.<br><br><strong>Eigen site aanmaken / bewerken</strong> is de standaardinstelling en de manier waarop Panopticon altijd heeft gewerkt: iedereen die een site kan toevoegen of bewerken, kan de Connectie dokter erop uitvoeren.<br><br>Kies <strong>Globaal sites aanmaken / bewerken</strong> of <strong>Alleen superbeheerders</strong> als u mensen die u niet volledig vertrouwt hun eigen sites laat toevoegen. Self-servicegebruikers kunnen dan hun eigen verbindingsproblemen niet diagnosticeren, en u wordt verantwoordelijk voor hun ondersteuning."
+msgid "Who is allowed to run the Connection Doctor? The Connection Doctor shows you the raw response received from the site, which is what makes it useful for diagnosing a site whose API has been broken by a third party plugin. It also means whoever runs it can read the response from any URL they are able to enter.<br><br><strong>Superusers and Managers</strong> is the default: Superusers, and the Managers of a site (through a group), can run the Connection Doctor on it.<br><br><strong>Superusers, Managers and Self-serve users</strong> also lets Self-serve users diagnose the connection problems of the sites they own, and of the site they are adding. Choose it only if you trust them.<br><br><strong>Superusers only</strong> is the strictest choice. Choose it if you let people you do not fully trust manage sites. They will then be unable to diagnose their own connection problems, and you become responsible for supporting them."
+msgstr "Wie mag de Connectie dokter uitvoeren? De Connectie dokter toont het ruwe antwoord dat van de site is ontvangen, en dat maakt hem nuttig voor het diagnosticeren van een site waarvan de API is verstoord door een plug-in van een derde partij. Het betekent ook dat wie hem uitvoert het antwoord van elke URL kan lezen die hij kan invoeren.<br><br><strong>Superbeheerders en Managers</strong> is de standaard: Superbeheerders en de Managers van een site (via een groep) kunnen de Connectie dokter erop uitvoeren.<br><br><strong>Superbeheerders, Managers en gebruikers met Zelfbediening</strong> laat ook gebruikers met Zelfbediening de verbindingsproblemen diagnosticeren van de sites die zij bezitten en van de site die zij toevoegen. Kies dit alleen als u hen vertrouwt.<br><br><strong>Alleen superbeheerders</strong> is de strengste keuze. Kies dit als u mensen die u niet volledig vertrouwt sites laat beheren. Zij kunnen dan hun eigen verbindingsproblemen niet diagnosticeren en u bent verantwoordelijk voor hun ondersteuning."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES"
@@ -6931,6 +6891,16 @@ msgstr "Directe E-mail Verzending"
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_IMMEDIATE_EMAIL_HELP"
 msgid "Enable to sends emails right when they are generated. Disable to enqueue emails for batch sending at a later time. If you have dozens to hundreds of recipients for every email you should disable this option to prevent timeouts."
 msgstr "Inschakelen om e-mails direct te verzenden wanneer ze worden gegenereerd. Uitschakelen om e-mails in een wachtrij te plaatsen voor verzending op een later tijdstip. Als je tientallen tot honderden ontvangers hebt voor elke e-mail, moet je deze optie uitschakelen om time-outs te voorkomen."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS"
+msgid "Superusers receive site emails"
+msgstr "Superbeheerders ontvangen e-mails over sites"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS_HELP"
+msgid "Enable (recommended for most installations) to send every email about a site to the Superusers, as well as to the people who look after that site. Disable on a self-service monitoring service, where the Superuser runs the service, not the customers' sites, and would otherwise receive every email about every customer's site. Emails about Panopticon itself, such as a new Panopticon version or a registration awaiting approval, always go to all Superusers."
+msgstr "Schakel in (aanbevolen voor de meeste installaties) om elke e-mail over een site ook naar de superbeheerders te sturen, naast de mensen die voor die site zorgen. Schakel uit bij een zelfbedieningsmonitoringdienst, waar de superbeheerder de dienst beheert en niet de sites van de klanten, en anders elke e-mail over elke site van elke klant zou ontvangen. E-mails over Panopticon zelf, zoals een nieuwe versie van Panopticon of een registratie die op goedkeuring wacht, gaan altijd naar alle superbeheerders."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
@@ -7484,8 +7454,8 @@ msgstr "MFA verplichten voor superbeheerders"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_ADMIN"
-msgid "Force MFA for Administrators"
-msgstr "MFA verplichten voor beheerders"
+msgid "Force MFA for Managers"
+msgstr "MFA verplichten voor Managers"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_FORCE_GROUPS"
@@ -8018,6 +7988,71 @@ msgid "Group Name"
 msgstr "Naam Groep"
 
 #, phpformat
+msgctxt "PANOPTICON_GROUPS_TABLE_HEAD_ACCESS"
+msgid "Access"
+msgstr "Toegang"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_LBL_ALL_SITES"
+msgid "All sites"
+msgstr "Alle sites"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_NONE"
+msgid "No access"
+msgstr "Geen toegang"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_VIEWER"
+msgid "Viewer"
+msgstr "Kijker"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_MANAGER"
+msgid "Manager"
+msgstr "Manager"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE"
+msgid "Role"
+msgstr "Rol"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_NONE"
+msgid "<strong>No access</strong>: the group organises sites and selects email recipients, API token limits and MCP tool restrictions, without giving access to any site."
+msgstr "<strong>Geen toegang</strong>: de groep ordent sites en bepaalt e-mailontvangers, limieten voor API-tokens en beperkingen voor MCP-tools, zonder toegang tot sites te geven."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_VIEWER"
+msgid "<strong>Viewer</strong>: members see the group\'s sites, their extensions and their Site Reports, and can reload their information."
+msgstr "<strong>Kijker</strong>: leden zien de sites van de groep, hun extensies en hun Site Rapportages, en kunnen hun informatie opnieuw laden."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_MANAGER"
+msgid "<strong>Manager</strong>: members can also edit, update, back up and scan the group\'s sites, schedule tasks for them, install extensions, delete them, and publish or unpublish them."
+msgstr "<strong>Manager</strong>: leden kunnen ook de sites van de groep bewerken, updaten, back-uppen en scannen, er taken voor plannen, extensies installeren, ze verwijderen, en ze publiceren of depubliceren."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ALL_SITES"
+msgid "Applies to all sites"
+msgstr "Geldt voor alle sites"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ALL_SITES_HELP"
+msgid "Members have the group\'s role on every site, current and future, without being Superusers. When this is off, the role applies only to the sites which belong to this group."
+msgstr "Leden hebben de rol van de groep op elke site, huidige en toekomstige, zonder Superbeheerder te zijn. Als dit uit staat, geldt de rol alleen voor de sites die bij deze groep horen."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_SITE_EMAILS"
+msgid "Members receive emails about the group\'s sites"
+msgstr "Leden ontvangen e-mails over de sites van de groep"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_SITE_EMAILS_HELP"
+msgid "Members get the notifications about the sites the group gives them access to. Not available for the role No access. For a new group this follows the role (on for Manager, off for Viewer) until you change it."
+msgstr "Leden krijgen de meldingen over de sites waartoe de groep hun toegang geeft. Niet beschikbaar voor de rol Geen toegang. Bij een nieuwe groep volgt dit de rol (aan voor Manager, uit voor Kijker) totdat u het wijzigt."
+
+#, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_TITLE"
 msgid "Group Name"
 msgstr "Naam Groep"
@@ -8128,19 +8163,9 @@ msgid "White"
 msgstr "Wit"
 
 #, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS"
-msgid "Permissions"
-msgstr "Rechten"
-
-#, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS_GROUPS"
 msgid "Permissions &amp; Groups"
 msgstr "Rechten &amp; Groepen"
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS_HELP"
-msgid "These privileges will be given to a user belonging to this group for any site which belongs to this group. To let the user see a site\'s overview you need to give them the View privilege."
-msgstr "Deze privileges worden gegeven aan een gebruiker die tot deze groep behoort voor elke site die tot deze groep behoort. Om de gebruiker het overzicht van een site te laten zien, moet je hem het privilege Bekijken geven."
 
 #, phpformat
 msgctxt "PANOPTICON_GROUP_ERR_TITLE_EMPTY"
@@ -8306,6 +8331,11 @@ msgstr "Rechten"
 msgctxt "PANOPTICON_USERS_LBL_FIELD_GROUPS"
 msgid "Groups"
 msgstr "Groepen"
+
+#, phpformat
+msgctxt "PANOPTICON_USERS_LBL_FIELD_GROUPS_HELP"
+msgid "Access to sites comes from the role of the groups the user belongs to. A group whose role is No access does not give access to any site."
+msgstr "Toegang tot sites komt van de rol van de groepen waartoe de gebruiker behoort. Een groep met de rol Geen toegang geeft geen toegang tot sites."
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_EDIT_PROFILE"
@@ -11102,9 +11132,10 @@ msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_SUPERUSER"
 msgid "Force passkey login for Superusers"
 msgstr "Passkey-aanmelding verplichten voor superbeheerders"
 
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_ADMIN"
-msgid "Force passkey login for Administrators"
-msgstr "Passkey-aanmelding verplichten voor beheerders"
+msgid "Force passkey login for Managers"
+msgstr "Passkey-aanmelding verplichten voor Managers"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET"
 msgid "Allow self-service password reset"
@@ -11134,17 +11165,18 @@ msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_SUPERUSER"
 msgid "Password reset allowed for Superusers"
 msgstr "Wachtwoordherstel toegestaan voor superbeheerders"
 
+#, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_ADMIN"
-msgid "Password reset allowed for Administrators"
-msgstr "Wachtwoordherstel toegestaan voor beheerders"
+msgid "Password reset allowed for Managers"
+msgstr "Wachtwoordherstel toegestaan voor Managers"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS"
 msgid "Password reset allowed for these groups"
 msgstr "Wachtwoordherstel toegestaan voor deze groepen"
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
-msgid "Leaving empty will allow users in any user group to reset their password. Superuser and administrator restrictions take precedence over this option."
-msgstr "Als u dit leeg laat, kunnen gebruikers in elke gebruikersgroep hun wachtwoord herstellen. Beperkingen voor superbeheerders en beheerders hebben voorrang op deze optie."
+msgid "Leaving empty will allow users in any user group to reset their password. Superuser and Manager restrictions take precedence over this option."
+msgstr "Als u dit leeg laat, kunnen gebruikers in elke gebruikersgroep hun wachtwoord herstellen. Beperkingen voor superbeheerders en Managers hebben voorrang op deze optie."
 
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION"
 msgid "User registration"
@@ -12932,3 +12964,123 @@ msgstr "Geldt alleen voor Joomla!-extensies. Installeert automatisch een extensi
 msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
 msgid "Security Override"
 msgstr "Beveiligingsoverschrijving"
+
+#, phpformat
+msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_VIEWERS"
+msgid "All sites – viewers"
+msgstr "Alle sites – kijkers"
+
+#, phpformat
+msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_MANAGERS"
+msgid "All sites – managers"
+msgstr "Alle sites – managers"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_HEAD"
+msgid "Panopticon 2.6.0 changed how permissions work"
+msgstr "Panopticon 2.6.0 heeft de werking van de machtigingen gewijzigd"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BODY"
+msgid "Panopticon 2.6.0 replaced its permissions with Superuser, Self-serve, and Viewer or Manager groups, and converted your users and groups automatically. The users and groups below ended up with different access than before. Read <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> to learn more."
+msgstr "Panopticon 2.6.0 heeft zijn machtigingen vervangen door Superbeheerder, Zelfbediening en groepen van Kijkers of Managers, en heeft uw gebruikers en groepen automatisch omgezet. De onderstaande gebruikers en groepen hebben nu andere toegang dan voorheen. Lees <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> voor meer informatie."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_REPORTS"
+msgid "Viewers now also see the Site Reports of their sites."
+msgstr "Kijkers zien nu ook de Siterapporten van hun sites."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_USERS_HEAD"
+msgid "Users whose access changed"
+msgstr "Gebruikers van wie de toegang is gewijzigd"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_GROUPS_HEAD"
+msgid "Groups whose meaning changed"
+msgstr "Groepen waarvan de betekenis is gewijzigd"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_USER"
+msgid "User"
+msgstr "Gebruiker"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_GROUP"
+msgid "Group"
+msgstr "Groep"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_BEFORE"
+msgid "Before"
+msgstr "Voorheen"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_NOW"
+msgid "Now"
+msgstr "Nu"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_TODO"
+msgid "What to do"
+msgstr "Wat te doen"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADMIN"
+msgid "Administration"
+msgstr "Beheer"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_VIEW"
+msgid "View"
+msgstr "Bekijken"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_RUN"
+msgid "Execute"
+msgstr "Uitvoeren"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADDOWN"
+msgid "Add Own"
+msgstr "Eigen toevoegen"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_EDITOWN"
+msgid "Edit Own"
+msgstr "Eigen bewerken"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOTHING"
+msgid "Nothing"
+msgstr "Niets"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOW_GROUPS"
+msgid "Groups: %s"
+msgstr "Groepen: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADDOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Heeft geen toegang tot de sites die hij heeft toegevoegd. Geef hem Zelfbediening, of voeg hem toe aan een groep voor die sites."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_EDITOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Heeft geen toegang tot de sites die hij heeft toegevoegd. Geef hem Zelfbediening, of voeg hem toe aan een groep voor die sites."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADMIN_NO_ADD"
+msgid "Manages all sites, but can no longer add sites or change sites' groups. Make them Self-serve if they should add sites."
+msgstr "Beheert alle sites, maar kan geen sites meer toevoegen of de groepen van sites wijzigen. Geef hem Zelfbediening als hij sites moet toevoegen."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_GROUP_WIDENED"
+msgid "Their group now gives Manager access to its sites."
+msgstr "Zijn groep geeft nu Manager-toegang tot de sites van die groep."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BTN_DISMISS"
+msgid "Dismiss"
+msgstr "Negeren"

@@ -32,7 +32,7 @@ class SuperUserDetectionTest extends AbstractIntegrationTestCase
 
 	public function testRegularUserIsNotDetected(): void
 	{
-		$user = $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]]);
+		$user = $this->createUser(['parameters' => ['acl.panopticon.selfserve' => 1]]);
 		$id   = (int) $user->getId();
 
 		$this->assertFalse(BootstrapUtilities::isSuperUser(fn() => $this->container->userManager->getUser($id), fn() => true));

@@ -130,7 +130,7 @@ additive within a major API version.
 
 | Code                    | HTTP | Meaning                                                                       |
 |-------------------------|------|-------------------------------------------------------------------------------|
-| `auth.forbidden`        | 403  | Authenticated, but lacks the required privilege (per-site ACL or super-user). |
+| `auth.forbidden`        | 403  | Authenticated, but lacks the required access (view or manage access to the site, or Superuser). |
 | `auth.invalid_token`    | 401  | Token missing, malformed, expired, disabled, or unknown.                      |
 | `auth.required`         | 401  | Authentication required (helper alias).                                       |
 
@@ -206,11 +206,12 @@ compute next/previous pages.
 
 ## Secrets and the `config` field
 
-If you have the `panopticon.admin` privilege on a site (Super Users have it on all sites), site responses include its
+If you may manage a site (you are a Superuser, a member of a Manager group which covers the site, or the Self-serve
+owner of the site), site responses include its
 **complete** configuration Registry — download keys, basic-auth credentials, custom HTTP headers, and every other
 secret the UI lets you set against a site.
 
-Everyone else who may read the site (`panopticon.view` on it, or being its creator) only gets non-secret information:
+Everyone else who may read the site (a Viewer group which covers it) only gets non-secret information:
 versions, update settings, server, certificate, domain and backup status, and the list of extensions without download
 keys. Credentials embedded in the site's URL are removed too.
 
@@ -218,7 +219,7 @@ Consequences:
 
 - Mint tokens **only** for automations you trust at the same level as the user account that
   owns the token.
-- Treat a leaked token of an administrator as a leak of the full configuration of every site they administer.
+- Treat a leaked token of an administrator as a leak of the full configuration of every site they manage.
 - The web UI shows a token's plain-text value every time you edit a token. We recommend that you
   store it in a secret manager / password manager, not in shell history or chat tools.
 

@@ -23,10 +23,13 @@ trait ACLTrait
 	 * - #      : Public access (even when logged out)
 	 * - ~      : Guest-only access (ONLY when logged out)
 	 * - *      : Any logged-in access, even without any other explicit privileges
-	 * - super  : Superusers
-	 * - admin  : Administrator access
-	 * - view   : View access
-	 * - run    : Execute access
+	 * - super    : Superusers. Always global.
+	 * - addsites : May add sites (Superusers and Self-serve users). Always global.
+	 * - view     : May view the site. Per site: only evaluated for the `sites` / `site` views, against every site ID of
+	 *              the request. Anywhere else, or without a site ID, it is denied (fail closed).
+	 * - manage   : May manage the site (edit, delete, update, back up, scan, schedule tasks, install extensions…). Per
+	 *              site, as `view`.
+	 * - publish  : May publish or unpublish the site. Per site, as `view`.
 	 */
 	protected array $aclChecks = [
 		'about'         => [
@@ -109,7 +112,8 @@ trait ACLTrait
 			'*' => ['super'],
 		],
 		'main'          => [
-			'*' => ['*'],
+			'dismisspermissionsnotice' => ['super'],
+			'*'                        => ['*'],
 		],
 		'mfamethod'     => [
 			'*' => ['*'],
@@ -161,21 +165,23 @@ trait ACLTrait
 			'default'                            => ['*'],
 			'browse'                             => ['*'],
 			'read'                               => ['*'],
-			// To add a new site you need to have the addown or admin privilege
-			'add'                                => ['addown', 'admin'],
-			// To edit the Download Key you need editown or admin (these are finely checked in the controller)
+			// To add a new site you need to be a Superuser or have the Self-serve flag
+			'add'                                => ['addsites'],
+			// To edit the Download Key you need to manage the site (this is finely checked in the controller)
 			'dlkey'                              => ['*'],
 			'savedlkey'                          => ['*'],
-			// To edit, apply, or save you need editown or admin (these are finely checked in the controller)
+			// To edit, apply, or save you need to manage the site, or to add sites for a new one (these are finely
+			// checked in the controller, against the real site)
 			'edit'                               => ['*'],
 			'apply'                              => ['*'],
 			'save'                               => ['*'],
+			// Only Superusers change a site's groups or owner, and Batch does exactly that (checked in the controller)
 			'batch'                              => ['*'],
 			// Cancelling changes nothing. With a site `id` every listed privilege would be required on that site.
 			'cancel'                             => ['*'],
 			// NOTE: task keys MUST be lower-case. hasAccess() lower-cases the incoming task before
 			// looking it up here, so a camelCase key can never match and silently falls through to
-			// the '*' => ['admin'] default, defeating the finer read/run grants below.
+			// the '*' => ['manage'] default, defeating the finer grants below.
 			// The connection doctor needs the same permissions as the `save` task.
 			'connectiondoctor'                   => ['*'],
 			// The Joomla Update Doctor is read-only diagnostics; same coarse gate as the connection doctor
@@ -183,37 +189,43 @@ trait ACLTrait
 			'updatedoctor'                       => ['*'],
 			// Enabling global Debug logging changes site-wide configuration; restrict to Super Users.
 			'setdebuglogging'                    => ['super'],
-			// Reloading a site's information requires the read (i.e. `view`) privilege on it (site is the
-			// `id` param). NOTE: `view` is the actual assignable "read" privilege — there is no
-			// `panopticon.read` privilege, so the previous ['read'] value could never be granted to a
-			// non-super user and (masked by the camelCase-key bug) fell back to ['admin'].
+			// Reloading a site's information, and its extensions' information, only needs to view it (site is the
+			// `id` param). It is not a privileged operation.
 			'refreshsiteinformation'             => ['view'],
 			'refreshextensionsinformation'       => ['view'],
 			'refreshsections'                    => ['view'],
-			// Actions which modify the site need the run privilege (site is the `id` param).
-			'fixjoomlacoreupdatesite'            => ['run'],
-			'schedulejoomlaupdate'               => ['run'],
-			'clearupdatescheduleerror'           => ['run'],
-			'clearextensionupdatesscheduleerror' => ['run'],
-			'unschedulejoomlaupdate'             => ['run'],
-			'schedulewordpressupdate'            => ['run'],
-			'unschedulewordpressupdate'          => ['run'],
-			'resetextensionupdate'               => ['run'],
-			'akeebabackupenqueue'                => ['run'],
-			'admintoolsenqueue'                  => ['run'],
-			'corechecksumsenqueue'               => ['run'],
+			// Actions which modify the site need to manage it (site is the `id` param).
+			'fixjoomlacoreupdatesite'            => ['manage'],
+			'schedulejoomlaupdate'               => ['manage'],
+			'clearupdatescheduleerror'           => ['manage'],
+			'clearextensionupdatesscheduleerror' => ['manage'],
+			'unschedulejoomlaupdate'             => ['manage'],
+			'schedulewordpressupdate'            => ['manage'],
+			'unschedulewordpressupdate'          => ['manage'],
+			'resetextensionupdate'               => ['manage'],
+			'akeebabackupenqueue'                => ['manage'],
+			'admintoolsenqueue'                  => ['manage'],
+			'corechecksumsenqueue'               => ['manage'],
 			// The extension/plugin update scheduling tasks identify the target site via `site_id`, not
 			// `id` (which holds an extension id / plugin slug), so the per-site ACL check below (keyed on
 			// `id`) would authorise the wrong object. Authority for these is enforced in-controller by
 			// Sites::canScheduleUpdateForSite() against the real target site.
 			'scheduleextensionupdate'            => ['*'],
 			'schedulepluginupdate'               => ['*'],
-			// Anything else (like publish / unpublish), we automatically restrict to the admin privilege
-			'*'                                  => ['admin'],
+			// Publishing and unpublishing are limited to Superusers and Managers of the site; Self-serve owners can't.
+			'publish'                            => ['publish'],
+			'unpublish'                          => ['publish'],
+			// Anything else (delete, backup delete / relink, Admin Tools actions…) needs managing the site
+			'*'                                  => ['manage'],
 		],
 		'reports'       => [
-			// The reports browser aggregates action reports across all sites with no per-user scoping.
-			'*' => ['super'],
+			// Anyone may open the reports browser: the model limits it to the reports of the sites the user can view.
+			// Reports without a site are visible to Superusers only. Anything else stays Superuser-only.
+			''        => ['*'],
+			'default' => ['*'],
+			'browse'  => ['*'],
+			'main'    => ['*'],
+			'*'       => ['super'],
 		],
 		'selfupdate'    => [
 			'resumetasks' => ['super'],
@@ -358,15 +370,35 @@ trait ACLTrait
 			return $this->hasAccessToSites($requiredPrivileges, $id);
 		}
 
-		// Global privileges for everything else
+		// Global privileges for everything else. A per-site privilege has no site here, so it is denied.
 		return array_reduce(
 			$requiredPrivileges,
-			fn(
-				$carry,
-				$privilege
-			) => $carry || ($privilege === '*') || $user->getPrivilege('panopticon.' . $privilege),
+			fn($carry, $privilege) => $carry || $this->hasGlobalPrivilege($user, (string) $privilege),
 			false
 		);
+	}
+
+	/**
+	 * Does the user have a privilege which is not about a particular site?
+	 *
+	 * @param   \Akeeba\Panopticon\Library\User\User  $user       The user to check
+	 * @param   string                                  $privilege  The ACL token, e.g. `super`
+	 *
+	 * @return  bool
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private function hasGlobalPrivilege(\Akeeba\Panopticon\Library\User\User $user, string $privilege): bool
+	{
+		return match ($privilege)
+		{
+			'*' => true,
+			// A public (`#`) task has no further requirement for guests (handled earlier). A logged-in user has
+			// always needed to be a Superuser for it, as the old Superuser privilege implied every other one.
+			'#', 'super' => $user->isSuperUser(),
+			'addsites' => $user->canAddSites(),
+			// view, manage, publish, and anything we do not know: fail closed
+			default => false,
+		};
 	}
 
 	/**
@@ -375,7 +407,7 @@ trait ACLTrait
 	 * DataController acts on `cid` in preference to `id`, and several tasks read `id` from the URL, which form data
 	 * overrides in the request as a whole. Checking just one of these is not enough.
 	 *
-	 * @param   array  $requiredPrivileges  Privileges, without the `panopticon.` prefix.
+	 * @param   array  $requiredPrivileges  ACL tokens, see the list at the top of this trait.
 	 * @param   int    $id                  The `id` of the request as a whole.
 	 *
 	 * @return  bool
@@ -410,7 +442,19 @@ trait ACLTrait
 		{
 			foreach ($requiredPrivileges as $privilege)
 			{
-				if (!in_array($privilege, ['*', '#']) && !$user->authorise('panopticon.' . $privilege, $siteId))
+				$allowed = match ($privilege)
+				{
+					'*', '#' => true,
+					'super' => $user->isSuperUser(),
+					'addsites' => $user->canAddSites(),
+					'view' => $user->canViewSite($siteId),
+					'manage' => $user->canManageSite($siteId),
+					'publish' => $user->canPublishSite($siteId),
+					// Unknown tokens fail closed
+					default => false,
+				};
+
+				if (!$allowed)
 				{
 					return false;
 				}

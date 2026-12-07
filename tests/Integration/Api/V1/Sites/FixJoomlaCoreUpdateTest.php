@@ -26,6 +26,8 @@ use Akeeba\Panopticon\Tests\Integration\Api\AbstractApiIntegrationTestCase;
  */
 class FixJoomlaCoreUpdateTest extends AbstractApiIntegrationTestCase
 {
+	use \Akeeba\Panopticon\Tests\Integration\AccessFixtures;
+
 	public function testUnauthorisedWithNoToken(): void
 	{
 		$response = $this->dispatchApi('V1\\Site\\FixJoomlaCoreUpdate', ['id' => 1]);
@@ -69,44 +71,23 @@ class FixJoomlaCoreUpdateTest extends AbstractApiIntegrationTestCase
 	}
 
 	/**
-	 * Fixing the core update site is part of core updates, which need the Execute privilege.
+	 * Fixing the core update site is part of core updates, which need Manager access to the site.
 	 *
 	 * A WordPress site is used so that a user who gets past the permission check is stopped before the connector call.
 	 */
-	public function testNeedsExecuteNotAdministration(): void
+	public function testNeedsManagerAccess(): void
 	{
-		$db = $this->container->db;
-
-		foreach (['panopticon.run' => 'site.wrong_cms', 'panopticon.admin' => 'auth.forbidden'] as $privilege => $code)
+		foreach (['viewer' => 'auth.forbidden', 'none' => 'auth.forbidden', 'manager' => 'site.wrong_cms'] as $role => $code)
 		{
-			$db->setQuery(
-				$db->getQuery(true)
-					->insert($db->quoteName('#__groups'))
-					->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-					->values(
-						$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode([$privilege]))
-					)
-			)->execute();
-			$group = (int) $db->insertid();
+			$group = $this->makeGroup($role);
+			$site  = $this->makeAccessSite(null, [$group], ['cmsType' => 'wordpress']);
+			$user  = $this->makeAccessUser('plain', [$group]);
 
-			$creator = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-			$this->loginAs((int) $creator->getId());
-
-			/** @var Site $site */
-			$site = $this->container->mvcFactory->makeTempModel('Site');
-			$site->save([
-				'name'    => 'Grouped WP site ' . $group,
-				'url'     => 'https://grouped-' . $group . '.test/wp-json',
-				'enabled' => 1,
-				'config'  => json_encode(['cmsType' => 'wordpress', 'config' => ['groups' => [$group]]]),
-			]);
-
-			$user = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
 			$this->loginAs((int) $user->getId());
 
 			$response = $this->invokeHandler(FixJoomlaCoreUpdate::class, ['id' => (int) $site->getId()]);
 
-			$this->assertSame($code, $response['body']['code'], $privilege);
+			$this->assertSame($code, $response['body']['code'], $role);
 		}
 	}
 

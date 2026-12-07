@@ -356,11 +356,7 @@ class JoomlaUpdateDirector extends AbstractCallback
 	}
 
 	private function sendEmail(
-		string $mailtemplate, Site $site, array $permissions = [
-		'panopticon.super',
-		'panopticon.admin',
-		'panopticon.editown',
-	]
+		string $mailtemplate, Site $site
 	): void
 	{
 		$this->logger->debug(
@@ -393,7 +389,7 @@ class JoomlaUpdateDirector extends AbstractCallback
 		$data = new Registry();
 		$data->set('template', $mailtemplate);
 		$data->set('email_variables', $variables);
-		$data->set('permissions', $permissions);
+		$data->set('audience', 'site');
 		$data->set('email_cc', $cc);
 
 

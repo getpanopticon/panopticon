@@ -549,6 +549,43 @@ class Site extends DataModel
 	}
 
 	/**
+	 * The groups which receive the log files, as a user is allowed to store them.
+	 *
+	 * Superusers may store any group. Everyone else may choose only among the groups of the site (the only ones the form
+	 * offers them), and what a Superuser stored beyond those is kept.
+	 *
+	 * @param   User   $user              The user who saves the site
+	 * @param   mixed  $posted            The groups they sent; NULL when they sent nothing
+	 * @param   array  $storedLogGroups   The groups stored before their data was applied
+	 * @param   array  $siteGroups        The groups of the site, before their data was applied
+	 *
+	 * @return  array|null  The groups to store; NULL when there is nothing to store (fall back to the global setting)
+	 */
+	public static function filterEmailLogGroupsFor(
+		User $user, mixed $posted, array $storedLogGroups, array $siteGroups
+	): ?array
+	{
+		$clean = fn(mixed $list): array => array_values(
+			array_unique(array_filter(ArrayHelper::toInteger(is_array($list) ? $list : (array) $list)))
+		);
+
+		$sentNothing = $posted === null;
+		$posted      = $sentNothing ? [] : $clean($posted);
+
+		if (!$user->canChangeSiteGroupsOrOwner())
+		{
+			$offered = $clean($siteGroups);
+			$posted  = array_values(array_unique(array_merge(
+				array_intersect($posted, $offered),
+				array_diff($clean($storedLogGroups), $offered)
+			)));
+		}
+
+		// Nothing sent, and nothing a Superuser stored which must be kept: no list
+		return $posted === [] && $sentNothing ? null : $posted;
+	}
+
+	/**
 	 * Apply an API payload to this model and save it.
 	 *
 	 * This is the DRY-equivalent of `Controller\Sites::applySave()` minus all HTTP coupling
@@ -575,19 +612,25 @@ class Site extends DataModel
 			throw new RuntimeException(implode('; ', $errors), 400);
 		}
 
-		// Publishing and unpublishing needs Administration; new sites are published.
+		$apiUser = $this->getContainer()->userManager->getUser();
+
+		// Publishing and unpublishing needs Manager access through a group; new sites are published. A site which does
+		// not exist yet has no groups, so only a Superuser may add one unpublished.
 		if (
 			array_key_exists('enabled', $payload)
 			&& (bool) $payload['enabled'] !== ($isAdd || (bool) $this->enabled)
-			&& !$this->getContainer()->userManager->getUser()->authorise('panopticon.admin', $this)
+			&& !($isAdd ? $apiUser->isSuperUser() : $apiUser->canPublishSite($this))
 		)
 		{
-			throw new RuntimeException('Only administrators may publish or unpublish a site.', 403);
+			throw new RuntimeException('Only Superusers and the site\'s Managers may publish or unpublish a site.', 403);
 		}
 
 		// Merge incoming config into the existing one (or an empty Registry on add).
 		$config = $isAdd ? new Registry() : $this->getConfig();
 		$groups = (array) ($config->get('config.groups', []) ?: []);
+
+		// What the site had stored as groups which receive the log files, before the payload is applied
+		$storedLogGroups = (array) ($config->get('config.core_update.email_log_groups', []) ?: []);
 
 		if (isset($payload['config']) && is_array($payload['config']))
 		{
@@ -602,7 +645,7 @@ class Site extends DataModel
 			$config->set('config.groups', array_map('intval', $payload['groups']));
 		}
 
-		if (!$this->getContainer()->userManager->getUser()->getPrivilege('panopticon.admin'))
+		if (!$apiUser->canChangeSiteGroupsOrOwner())
 		{
 			// Sending back the groups as they are is fine; changing them is not
 			$normalise = function (mixed $list): array {
@@ -620,8 +663,18 @@ class Site extends DataModel
 
 			if ($changed)
 			{
-				throw new RuntimeException('Only administrators may change the groups of a site.', 403);
+				throw new RuntimeException('Only Superusers may change the groups of a site.', 403);
 			}
+		}
+
+		// Same rule as the site form, however the payload names the key (flat, or inside a node it replaces)
+		$logGroups = self::filterEmailLogGroupsFor(
+			$apiUser, $config->get('config.core_update.email_log_groups'), $storedLogGroups, $groups
+		);
+
+		if ($logGroups !== null || $config->get('config.core_update.email_log_groups') !== null)
+		{
+			$config->set('config.core_update.email_log_groups', $logGroups);
 		}
 
 		$data = [];
@@ -848,10 +901,10 @@ class Site extends DataModel
 		$user        ??= $this->container->userManager->getUser();
 		$groupFilter = [];
 
-		// If it's not a Super User I need to filter which user groups I am going to present.
-		if (!$user->getPrivilege('panopticon.super'))
+		// Only Superusers change a site's groups. Everyone else sees (in a disabled field) the groups the site has.
+		if (!$user->isSuperUser())
 		{
-			$groupFilter = array_keys($user->getGroupPrivileges());
+			$groupFilter = array_values(array_filter(array_map('intval', $this->getGroups())));
 
 			if (empty($groupFilter))
 			{
@@ -1497,7 +1550,7 @@ class Site extends DataModel
 	}
 
 	/**
-	 * Is the user allowed to edit this site?
+	 * Is the user allowed to edit this site, i.e. to manage it?
 	 *
 	 * @param   User|null  $user  The user to check if they're authorised to edit. NULL for current user.
 	 *
@@ -1509,8 +1562,7 @@ class Site extends DataModel
 		/** @var \Akeeba\Panopticon\Library\User\User $user */
 		$user ??= $this->container->userManager->getUser();
 
-		return $user->authorise('panopticon.admin', $this)
-		       || $user->authorise('panopticon.editown', $this);
+		return $user->canManageSite($this);
 	}
 
 	/**

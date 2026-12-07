@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\CliCommand\Attribute\ConfigAssertion;
 use Akeeba\Panopticon\Factory;
+use Akeeba\Panopticon\Model\Setup;
 use Awf\Database\Installer;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -54,6 +55,8 @@ class DatabaseUpdate extends AbstractCommand
 		try
 		{
 			$installer->updateSchema();
+
+			Setup::runPostSchemaMigrations($container);
 		}
 		catch (\Exception $e)
 		{

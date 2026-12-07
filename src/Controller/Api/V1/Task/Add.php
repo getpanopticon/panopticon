@@ -21,7 +21,7 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  * Create a new task. Body fields: site_id (nullable for system tasks), type, params,
  * cron_expression, enabled.
  *
- * ACL: super-user always; OR `panopticon.run` on the target `site_id` for site tasks.
+ * ACL: super-user always; OR Manager access to the target `site_id` for site tasks.
  * System tasks (`site_id` null/0) require super.
  *
  * @since  1.4.0
@@ -46,7 +46,7 @@ class Add extends AbstractApiHandler
 		}
 
 		$user    = $this->container->userManager->getUser();
-		$isSuper = (bool) $user->getPrivilege('panopticon.super');
+		$isSuper = $user->isSuperUser();
 
 		if (!$isSuper)
 		{
@@ -59,11 +59,11 @@ class Add extends AbstractApiHandler
 				);
 			}
 
-			if (!$user->authorise('panopticon.run', $siteId))
+			if (!$user->canManageSite($siteId))
 			{
 				$this->sendJsonError(
 					403,
-					'You do not have the Execute privilege on the target site.',
+					'You may not manage the target site.',
 					'auth.forbidden'
 				);
 			}

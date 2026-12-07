@@ -6,14 +6,14 @@ params must not trust them.
 ## The two layers (gh-1089)
 
 1. **Creation, JSON API:** `AbstractApiHandler::guardTaskParams()`, called by `Api\V1\Task\Add` and `Modify`. Non-super
-   users need `panopticon.run` on the task's site, and `panopticon.admin` or `panopticon.run` on every ID in `params.sites`, and `initiating_user` is overwritten with the caller's
-   ID. Super users are unrestricted.
-2. **Execution, in the task:** `ExtensionInstall` re-checks, per site, that `initiating_user` has `panopticon.admin` or
-   `panopticon.run` (the same rule as `Controller\Extensioninstall`, see `userMayInstallOnSite()`). A site that fails is
+   users must be able to manage (`canManageSite()`) the task's site and every ID in `params.sites`, and `initiating_user` is
+   overwritten with the caller's ID. Super users are unrestricted.
+2. **Execution, in the task:** `ExtensionInstall` re-checks, per site, that `initiating_user` may manage the site
+   (`canManageSite()`; the same rule as `Controller\Extensioninstall`, see `userMayInstallOnSite()`, which uses the access policy). A site that fails is
    marked `failed` in the results and skipped. An `initiating_user` of 0 or missing is a system task and is trusted.
 
 **Why:** the API used to store `params` as NULL, so they never took effect. Fixing that made API-supplied `sites`, `url`
-and `initiating_user` live and opened a privilege escalation for non-super site admins. The task-level re-check is what
+and `initiating_user` live and opened a privilege escalation for non-super site managers. The task-level re-check is what
 still protects you if some creation route skips the guard.
 
 **How to apply:** when adding a task type that takes site IDs or a user from its params, put a per-site check like
@@ -40,4 +40,4 @@ Panopticon itself. Add a new type to that list only if it cannot reach beyond `s
 ## Tests
 
 `tests/Integration/Api/V1/Tasks/ParamsAuthorityTest.php` and `tests/Integration/Task/ExtensionInstallAuthorityTest.php`
-build a real non-super site admin through a group privilege and two sites. Copy their fixtures.
+build a real non-super site Manager through a group with the Manager role and two sites (`tests/Integration/AccessFixtures.php`). Copy their fixtures.

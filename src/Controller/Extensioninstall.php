@@ -99,11 +99,8 @@ class Extensioninstall extends Controller
 				continue;
 			}
 
-			// Check per-site admin or run privilege
-			if (
-				!$user->authorise('panopticon.admin', $site)
-				&& !$user->authorise('panopticon.run', $site)
-			)
+			// Installing extensions needs managing the site
+			if (!$user->canManageSite($site))
 			{
 				continue;
 			}

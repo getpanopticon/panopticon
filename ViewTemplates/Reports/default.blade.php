@@ -197,10 +197,10 @@ JS;
                     </div>
                     <div class="d-flex flex-column">
                         <div class="text-secondary small fw-medium">
-                            {{ $item->created_by->getName() }}
+                            {{{ $item->created_by->getName() }}}
                         </div>
                         <div class="text-success small font-monospace">
-                            {{ $item->created_by->getUsername() }}
+                            {{{ $item->created_by->getUsername() }}}
                         </div>
                     </div>
                 @endif

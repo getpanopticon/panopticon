@@ -82,6 +82,11 @@ test.describe("site page actions", () => {
 			document.querySelector("main").appendChild(a);
 		});
 
+		// Since 2.6.0 the access policy refuses a site which does not exist, even to a Superuser, before the controller
+		// looks it up: the answer is HTTP 500 (AccessDenied) with the error message the toast shows.
+		watch.expect(/HTTP 500: .*task=akeebaBackupRelink/);
+		watch.expect(/console\.error: Failed to load resource: the server responded with a status of 500/);
+
 		await page.locator("#e2eFailingAction").click();
 
 		const toast = page.locator(`${TOAST}.text-bg-danger`);

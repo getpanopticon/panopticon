@@ -7,6 +7,7 @@
 
 namespace Akeeba\Panopticon\View\Main;
 
+use Akeeba\Panopticon\Library\Permissions\LegacyPermissionsMigration;
 use Akeeba\Panopticon\Library\SelfUpdate\UpdateInformation;
 use Akeeba\Panopticon\Library\SelfUpdate\VersionInformation;
 use Akeeba\Panopticon\Library\SoftwareVersions\PhpVersion;
@@ -116,6 +117,83 @@ class Html extends \Awf\Mvc\DataView\Html
 	 */
 	public ?object $phpVersionInfo = null;
 
+	/**
+	 * The record of the 2.6.0 permissions upgrade, when the upgrade notice must be shown (Superusers only).
+	 *
+	 * @var   array|null
+	 * @since __DEPLOY_VERSION__
+	 */
+	public ?array $permissionsNotice = null;
+
+	/**
+	 * Group titles by group ID, for the upgrade notice.
+	 *
+	 * @var   array<int, string>
+	 * @since __DEPLOY_VERSION__
+	 */
+	public array $permissionsNoticeGroupTitles = [];
+
+	/**
+	 * The IDs of the users listed in the upgrade notice who still exist.
+	 *
+	 * @var   int[]
+	 * @since __DEPLOY_VERSION__
+	 */
+	public array $permissionsNoticeExistingUsers = [];
+
+	/**
+	 * Loads the 2.6.0 permissions upgrade notice. Only Superusers get it.
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function preparePermissionsNotice(): void
+	{
+		$this->permissionsNotice            = null;
+		$this->permissionsNoticeGroupTitles = [];
+		$this->permissionsNoticeExistingUsers = [];
+
+		if (!$this->getContainer()->userManager->getUser()->isSuperUser())
+		{
+			return;
+		}
+
+		$notice = (new LegacyPermissionsMigration($this->getContainer()))->getPendingNotice();
+
+		if ($notice === null)
+		{
+			return;
+		}
+
+		$db     = $this->getContainer()->db;
+		$query  = $db->getQuery(true)
+			->select($db->quoteName(['id', 'title']))
+			->from($db->quoteName('#__groups'));
+		$titles = [];
+
+		foreach ($db->setQuery($query)->loadObjectList() ?: [] as $group)
+		{
+			$titles[(int) $group->id] = (string) $group->title;
+		}
+
+		$ids = array_values(array_filter(
+			array_map(fn($u) => (int) ($u['id'] ?? 0), $notice['users'] ?? [])
+		));
+
+		if ($ids)
+		{
+			$query = $db->getQuery(true)
+				->select($db->quoteName('id'))
+				->from($db->quoteName('#__users'))
+				->where($db->quoteName('id') . ' IN (' . implode(',', array_map('intval', $ids)) . ')');
+
+			$this->permissionsNoticeExistingUsers = array_map('intval', $db->setQuery($query)->loadColumn() ?: []);
+		}
+
+		$this->permissionsNotice            = $notice;
+		$this->permissionsNoticeGroupTitles = $titles;
+	}
+
 	protected function onBeforeMain()
 	{
 		$isDashboard = $this->getLayout() === 'dashboard';
@@ -130,8 +208,10 @@ class Html extends \Awf\Mvc\DataView\Html
 		// Groups map
 		/** @var Groups $groupsModel */
 		$groupsModel        = $this->getModel('groups');
-		$this->groupMap     = $groupsModel->getGroupMap();
-		$this->groupColours = $groupsModel->getGroupColours();
+		// Only the groups of the sites this user can see; a group title must not leak from a site they cannot view
+		$currentUser        = $this->container->userManager->getUser();
+		$this->groupMap     = $groupsModel->getGroupMap(true, $currentUser);
+		$this->groupColours = $groupsModel->getGroupColours(true, $currentUser);
 
 		// Create the lists object
 		$this->lists = new \stdClass();
@@ -185,10 +265,12 @@ class Html extends \Awf\Mvc\DataView\Html
 			);
 		}
 
+		// The 2.6.0 permissions upgrade notice (Superusers only)
+		$this->preparePermissionsNotice();
+
 		// Assign other information to the view
 		$this->user           = $this->getContainer()->userManager->getUser();
-		$this->canCreate      = $this->user->getPrivilege('panopticon.admin')
-		                        || $this->user->getPrivilege('panopticon.addown');
+		$this->canCreate      = $this->user->canAddSites();
 		$this->isFiltered     = array_reduce(
 			['search', 'coreUpdates', 'extUpdates', 'phpFamily', 'cmsFamily'],
 			fn(bool $carry, string $filterKey) => $carry || $model->getState($filterKey) !== null,

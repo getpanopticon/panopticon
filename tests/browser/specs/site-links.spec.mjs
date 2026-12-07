@@ -76,15 +76,15 @@ test.describe("site page links", () => {
 		const allowed = await page.goto(sitePath(joomla));
 		expect(allowed.status()).toBeLessThan(400);
 		await expect(page.locator("#siteSection-extensions")).toBeVisible();
-		// No edit button without the admin privilege.
+		// No edit button for a Viewer.
 		await expect(page.locator("main h3 a.btn:has(.fa-pencil-alt)")).toHaveCount(0);
 
 		await watch.check();
 		await context.close();
 	});
 
-	// Regression guard: the `read` task used to open any site's page to every logged-in user, whatever their privilege
-	// on that site.
+	// Regression guard: the `read` task used to open any site's page to every logged-in user, whatever their access
+	// to that site.
 	test("a viewer is refused the site page of a site outside their groups", async ({browser}) => {
 		const context = await browser.newContext({storageState: undefined, baseURL: process.env.BROWSERTEST_BASE_URL});
 		const page    = await context.newPage();

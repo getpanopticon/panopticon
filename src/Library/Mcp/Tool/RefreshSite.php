@@ -16,7 +16,7 @@ use Akeeba\Panopticon\Model\AuditLog;
 /**
  * MCP tool: refresh a site's information.
  *
- * Mirrors `POST /api/v1/site/:id/refresh` (scope `sites:refresh`, per-site `panopticon.view`). Synchronously
+ * Mirrors `POST /api/v1/site/:id/refresh` (scope `sites:refresh`, view access to the site). Synchronously
  * re-collects the site's update, extension and health information.
  *
  * @since  2.2.0

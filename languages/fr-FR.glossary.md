@@ -112,6 +112,12 @@ Database backup | Sauvegarde de la base de données |
 User | Utilisateur |
 Users | Utilisateurs |
 Superuser | Super-utilisateur |
+Viewer | Lecteur | Group role / user flag (2.6.0 permissions)
+Manager | Gestionnaire | Group role / user flag (2.6.0 permissions)
+Self-serve | Libre-service | Group role / user flag (2.6.0 permissions)
+Role | Rôle | Group role (2.6.0 permissions)
+No access | Aucun accès | Group role / user without access
+Access | Accès | Column of the groups list
 Username | Nom d'utilisateur |
 Password | Mot de passe |
 Login | Connexion |

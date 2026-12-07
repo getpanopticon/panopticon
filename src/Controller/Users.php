@@ -26,6 +26,14 @@ class Users extends DataController
 	use ACLTrait;
 	use SafeReturnUrlTrait;
 
+	/**
+	 * The only privilege flags the user form can set, without the `panopticon.` prefix. Anything else in the input
+	 * (the pre-2.6.0 `admin`, `view`, `run`, `addown`, `editown`, or junk) is ignored.
+	 *
+	 * @since __DEPLOY_VERSION__
+	 */
+	private const EDITABLE_FLAGS = ['super', 'selfserve'];
+
 	public function execute($task)
 	{
 		$this->guardReturnUrlInput();
@@ -542,7 +550,7 @@ class Users extends DataController
 			'password'    => $this->input->post->get('password', '', 'raw'),
 			'password2'   => $this->input->post->get('password2', '', 'raw'),
 			'groups'      => array_filter(ArrayHelper::toInteger($this->input->post->get('groups', [], 'raw'))),
-			'permissions' => array_keys($this->input->post->get('permissions', [], 'raw')),
+			'permissions' => $this->getPostedPermissions(),
 		];
 
 		$params = [
@@ -678,7 +686,8 @@ class Users extends DataController
 					);
 				}
 
-				foreach (['super', 'admin', 'view', 'run', 'addown', 'editown'] as $k)
+				// Exactly the two flags the form offers are reset, then applied from the whitelisted input
+				foreach (self::EDITABLE_FLAGS as $k)
 				{
 					$savedUser->setPrivilege('panopticon.' . $k, false);
 				}
@@ -749,6 +758,26 @@ class Users extends DataController
 		}
 
 		return $status;
+	}
+
+	/**
+	 * The privileges ticked in the form, restricted to the ones the form offers.
+	 *
+	 * @return  string[]  E.g. `['panopticon.super']`
+	 * @since   __DEPLOY_VERSION__
+	 */
+	private function getPostedPermissions(): array
+	{
+		$posted = $this->input->post->get('permissions', [], 'raw');
+
+		if (!is_array($posted))
+		{
+			return [];
+		}
+
+		$allowed = array_map(fn($k) => 'panopticon.' . $k, self::EDITABLE_FLAGS);
+
+		return array_values(array_intersect(array_map('strval', array_keys($posted)), $allowed));
 	}
 
 	/**

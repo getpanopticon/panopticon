@@ -226,7 +226,7 @@ class ExtensionInstall extends AbstractCallback
 				return false;
 			}
 
-			return $user->authorise('panopticon.admin', $site) || $user->authorise('panopticon.run', $site);
+			return $user->canManageSite($site);
 		}
 		catch (\Throwable)
 		{
@@ -629,7 +629,7 @@ class ExtensionInstall extends AbstractCallback
 		}
 		else
 		{
-			$data->set('permissions', ['panopticon.super', 'panopticon.admin']);
+			$data->set('audience', 'site');
 		}
 
 		$this->enqueueEmail($data, null, 'now');

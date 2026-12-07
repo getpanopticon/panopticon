@@ -211,8 +211,8 @@ class Users extends DataModel
 			return false;
 		}
 
-		// Check administrator restriction
-		if (!$appConfig->get('pwreset_admin', false) && $user->getPrivilege('panopticon.admin', false))
+		// Check Manager restriction (members of any Manager group, all-sites groups included)
+		if (!$appConfig->get('pwreset_admin', false) && $user->isInManagerGroup())
 		{
 			return false;
 		}
@@ -839,7 +839,7 @@ class Users extends DataModel
 			'SITEURL'   => Uri::base(),
 			'ADMIN_URL' => $adminUrl,
 		]);
-		$data->set('permissions', ['panopticon.super', 'panopticon.admin']);
+		$data->set('audience', 'superusers');
 
 		$this->enqueueEmail($data, null);
 	}

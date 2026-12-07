@@ -10,6 +10,8 @@ namespace Akeeba\Panopticon\View\Reports;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Exception\AccessDenied;
+
 class Raw extends Html
 {
 	protected function onBeforeMain(): bool
@@ -21,7 +23,19 @@ class Raw extends Html
 
 		$this->getContainer()->application->getDocument()->setMimeType('text/html');
 
-		$title = $this->getContainer()->mvcFactory->makeTempModel('Sites')->findOrFail($this->getModel()->getState('site_id', null))->name;
+		// This page prints one site. Refuse anything the user may not view, before loading or printing anything.
+		$siteId = (int) $this->getModel()->getState('site_id', 0);
+
+		if ($siteId <= 0 || !$this->getContainer()->userManager->getUser()->canViewSite($siteId))
+		{
+			throw new AccessDenied();
+		}
+
+		$title = htmlspecialchars(
+			(string) $this->getContainer()->mvcFactory->makeTempModel('Sites')->findOrFail($siteId)->name,
+			ENT_QUOTES | ENT_SUBSTITUTE,
+			'UTF-8'
+		);
 		$style = $this->getModel('Mailtemplates')->getCommonCss();
 		$this->viewOutput .= <<< HTML
 <html>

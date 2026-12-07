@@ -15,6 +15,7 @@ if (!$this->container->userManager->getUser()->getPrivilege('panopticon.super'))
 }
 ?>
 
+@include('Main/permissions_upgrade')
 @include('Main/heartbeat')
 @include('Main/cronfellbehind')
 @include('Main/php_warnings')

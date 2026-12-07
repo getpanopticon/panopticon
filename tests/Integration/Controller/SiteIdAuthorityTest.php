@@ -14,15 +14,19 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Controller\Sites;
 use Akeeba\Panopticon\Exception\AccessDenied;
 use Akeeba\Panopticon\Library\Http\HttpFactory;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use GuzzleHttp\Client;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 
 /**
- * A privilege on one site, held through its group, must never carry over to another site named in the same request.
+ * Managing one site, through its group, must never carry over to another site named in the same request.
  */
 class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private int $mine;
 
 	private int $alsoMine;
@@ -37,13 +41,12 @@ class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 
 		$this->stubTheRemoteSite();
 
-		$group = $this->createGroup(['panopticon.admin', 'panopticon.view', 'panopticon.run']);
-		$me    = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
-		$config = json_encode(['config' => ['groups' => [$group]]]);
+		$group = $this->makeGroup(SiteRole::MANAGER);
+		$me    = $this->makeAccessUser('plain', [$group]);
 
-		$this->mine     = (int) $this->createSite(['config' => $config])->getId();
-		$this->alsoMine = (int) $this->createSite(['config' => $config])->getId();
-		$this->theirs   = (int) $this->createSite()->getId();
+		$this->mine     = (int) $this->makeAccessSite(null, [$group])->getId();
+		$this->alsoMine = (int) $this->makeAccessSite(null, [$group])->getId();
+		$this->theirs   = (int) $this->makeAccessSite(null)->getId();
 
 		$this->loginAs((int) $me->getId());
 	}
@@ -134,7 +137,7 @@ class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 		$this->assertRowCount('#__sites', $this->mine, 1);
 	}
 
-	public function testAdministratorCanRemoveTheSelectedSitesTheyAdminister(): void
+	public function testManagerCanRemoveTheSelectedSitesTheyManage(): void
 	{
 		$this->runSites(
 			'remove', ['id' => $this->mine, 'cid' => [(string) $this->mine, (string) $this->alsoMine]]
@@ -217,9 +220,7 @@ class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 	 */
 	public function testCannotTakeOverAnotherSiteWhileAddingOne(string $task): void
 	{
-		$selfServe = $this->createUser(
-			['parameters' => ['acl.panopticon.addown' => 1, 'acl.panopticon.editown' => 1]]
-		);
+		$selfServe = $this->makeAccessUser('selfserve');
 		$this->loginAs((int) $selfServe->getId());
 
 		$before = $this->siteRow($this->theirs);
@@ -237,9 +238,7 @@ class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 	 */
 	public function testCannotTakeOverAnotherSiteWithoutCid(string $task): void
 	{
-		$selfServe = $this->createUser(
-			['parameters' => ['acl.panopticon.addown' => 1, 'acl.panopticon.editown' => 1]]
-		);
+		$selfServe = $this->makeAccessUser('selfserve');
 		$this->loginAs((int) $selfServe->getId());
 
 		$before = $this->siteRow($this->theirs);
@@ -283,9 +282,7 @@ class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 	 */
 	public function testAddingASiteStillWorks(string $task): void
 	{
-		$selfServe = $this->createUser(
-			['parameters' => ['acl.panopticon.addown' => 1, 'acl.panopticon.editown' => 1]]
-		);
+		$selfServe = $this->makeAccessUser('selfserve');
 		$this->loginAs((int) $selfServe->getId());
 
 		$before = $this->siteCount();
@@ -390,20 +387,5 @@ class SiteIdAuthorityTest extends AbstractControllerIntegrationTestCase
 	private function runSites(string $task, array $input): void
 	{
 		$this->dispatch(Sites::class, $task, $input + ['view' => 'sites']);
-	}
-
-	private function createGroup(array $privileges): int
-	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
-
-		return (int) $db->insertid();
 	}
 }

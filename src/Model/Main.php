@@ -12,6 +12,7 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Container;
 use Akeeba\Panopticon\Library\Cache\CallbackController;
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Library\SoftwareVersions\PhpVersion;
 use Awf\Date\Date;
 use Awf\Input\Input;
@@ -303,6 +304,14 @@ class Main extends Model
 			)
 			->from($db->quoteName('#__sites'))
 			->order($db->quoteName('name') . ' ASC, ' . $db->quoteName('id') . ' ASC');
+
+		// Only offer the sites the user may see (the CLI lists every site)
+		if (!defined('AKEEBA_CLI'))
+		{
+			$this->getContainer()->accessPolicy->scopeSites(
+				$query, $this->getContainer()->userManager->getUser(), SiteRole::VIEWER
+			);
+		}
 
 		$ret = $db->setQuery($query)->loadAssocList('id', 'name') ?: [];
 

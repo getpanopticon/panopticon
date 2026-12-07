@@ -74,7 +74,7 @@ class Backuptasks extends DataController
 
 		$user = $this->getContainer()->userManager->getUser();
 
-		if (!$user->authorise('panopticon.run', $this->site))
+		if (!$user->canManageSite($this->site))
 		{
 			throw new AccessDenied();
 		}

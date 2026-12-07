@@ -11,6 +11,7 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Application;
 use Akeeba\Panopticon\Controller\Trait\ACLTrait;
+use Akeeba\Panopticon\Library\Permissions\LegacyPermissionsMigration;
 use Akeeba\Panopticon\Library\Security\ReturnUrl;
 use Akeeba\Panopticon\Library\Task\TasksPausedTrait;
 use Akeeba\Panopticon\Model\Main as MainModel;
@@ -122,6 +123,21 @@ class Main extends Controller
 		}
 
 		return true;
+	}
+
+	/**
+	 * Dismisses the 2.6.0 permissions upgrade notice. Superusers only (see the ACL checks).
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function dismissPermissionsNotice(): void
+	{
+		$this->csrfProtection();
+
+		(new LegacyPermissionsMigration($this->container))->dismiss();
+
+		$this->setRedirect($this->container->router->route('index.php'));
 	}
 
 	public function sites()

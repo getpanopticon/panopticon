@@ -13,6 +13,8 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Sites;
 use Akeeba\Panopticon\Exception\AccessDenied;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use Awf\Input\Input;
 
@@ -22,6 +24,8 @@ use Awf\Input\Input;
  */
 class ReadAccessTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	/**
 	 * Run only the onBeforeRead() gate (not the page rendering) for the given site and current user.
 	 */
@@ -50,57 +54,89 @@ class ReadAccessTest extends AbstractControllerIntegrationTestCase
 
 	public function testUserWithoutPrivilegesIsDeniedReadingSomeoneElsesSite(): void
 	{
-		$site     = $this->createSite();
-		$intruder = $this->createUser();
-		$this->loginAs((int) $intruder->getId());
+		$site     = $this->makeAccessSite(null);
+		$intruder = $this->makeAccessUser('plain');
+		$this->accessLoginAs((int) $intruder->getId());
 
 		$this->expectException(AccessDenied::class);
 		$this->runReadGate((int) $site->getId());
 	}
 
-	public function testUserWithOnlyEditownIsDeniedReadingSomeoneElsesSite(): void
+	public function testSelfServeUserIsDeniedReadingSomeoneElsesSite(): void
 	{
-		$site = $this->createSite();
-		$user = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$this->loginAs((int) $user->getId());
+		$site = $this->makeAccessSite(null);
+		$user = $this->makeAccessUser('selfserve');
+		$this->accessLoginAs((int) $user->getId());
 
 		$this->expectException(AccessDenied::class);
 		$this->runReadGate((int) $site->getId());
 	}
 
-	public function testUserWithViewPrivilegeMayReadSite(): void
+	public function testMemberOfViewerGroupAttachedToSiteMayReadSite(): void
 	{
-		$site   = $this->createSite();
-		$reader = $this->createUser(['parameters' => ['acl.panopticon.view' => 1]]);
-		$this->loginAs((int) $reader->getId());
+		$group  = $this->makeGroup(SiteRole::VIEWER);
+		$site   = $this->makeAccessSite(null, [$group]);
+		$reader = $this->makeAccessUser('plain', [$group]);
+		$this->accessLoginAs((int) $reader->getId());
+
+		$this->assertTrue($this->runReadGate((int) $site->getId()));
+	}
+
+	public function testMemberOfViewerGroupNotAttachedToSiteIsDenied(): void
+	{
+		$group  = $this->makeGroup(SiteRole::VIEWER);
+		$site   = $this->makeAccessSite(null);
+		$reader = $this->makeAccessUser('plain', [$group]);
+		$this->accessLoginAs((int) $reader->getId());
+
+		$this->expectException(AccessDenied::class);
+		$this->runReadGate((int) $site->getId());
+	}
+
+	public function testMemberOfAllSitesViewerGroupMayReadAnySite(): void
+	{
+		$group  = $this->makeGroup(SiteRole::VIEWER, true);
+		$site   = $this->makeAccessSite(null);
+		$reader = $this->makeAccessUser('plain', [$group]);
+		$this->accessLoginAs((int) $reader->getId());
 
 		$this->assertTrue($this->runReadGate((int) $site->getId()));
 	}
 
 	public function testSuperUserMayReadAnySite(): void
 	{
-		$site  = $this->createSite();
-		$super = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$this->loginAs((int) $super->getId());
+		$site  = $this->makeAccessSite(null);
+		$super = $this->makeAccessUser('super');
+		$this->accessLoginAs((int) $super->getId());
 
 		$this->assertTrue($this->runReadGate((int) $site->getId()));
 	}
 
-	public function testCreatorMayReadOwnSiteWithoutViewPrivilege(): void
+	public function testSelfServeCreatorMayReadOwnSite(): void
 	{
-		// The Browse page lists a user's own sites even without `view`; opening them must work too.
-		$owner = $this->createUser();
-		$site  = $this->createSite(['created_by' => (int) $owner->getId()]);
-		$this->loginAs((int) $owner->getId());
+		$owner = $this->makeAccessUser('selfserve');
+		$site  = $this->makeAccessSite((int) $owner->getId());
+		$this->accessLoginAs((int) $owner->getId());
 
 		$this->assertTrue($this->runReadGate((int) $site->getId()));
+	}
+
+	public function testCreatorWithoutSelfServeFlagIsDeniedOwnSite(): void
+	{
+		// Creating a site gives nothing without the Self-serve flag (2.6.0).
+		$owner = $this->makeAccessUser('plain');
+		$site  = $this->makeAccessSite((int) $owner->getId());
+		$this->accessLoginAs((int) $owner->getId());
+
+		$this->expectException(AccessDenied::class);
+		$this->runReadGate((int) $site->getId());
 	}
 
 	public function testReadTaskDispatchDeniesUnprivilegedUserWith403(): void
 	{
-		$site     = $this->createSite();
-		$intruder = $this->createUser();
-		$this->loginAs((int) $intruder->getId());
+		$site     = $this->makeAccessSite(null);
+		$intruder = $this->makeAccessUser('plain');
+		$this->accessLoginAs((int) $intruder->getId());
 
 		try
 		{

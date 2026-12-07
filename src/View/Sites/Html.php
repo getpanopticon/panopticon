@@ -123,7 +123,7 @@ class Html extends DataViewHtml
 	 */
 	protected bool $canEdit = false;
 
-	/** @var bool Can the user schedule updates, take backups, run scans etc. on this site? */
+	/** @var bool Can the user manage this site: schedule updates, take backups, run scans etc.? */
 	protected bool $canRun = false;
 
 	/**
@@ -138,13 +138,9 @@ class Html extends DataViewHtml
 	protected function canUseConnectionDoctor(): bool
 	{
 		$user = $this->getContainer()->userManager->getUser();
+		$site = ($this->item ?? null) instanceof \Akeeba\Panopticon\Model\Site && $this->item->getId() ? $this->item : null;
 
-		return match ($this->getContainer()->appConfig->get('connection_doctor_access', 'own'))
-		{
-			'super' => (bool) $user->getPrivilege('panopticon.super'),
-			'admin' => $user->getPrivilege('panopticon.super') || $user->getPrivilege('panopticon.admin'),
-			default => true,
-		};
+		return $this->getContainer()->accessPolicy->canUseConnectionDoctor($user, $site);
 	}
 
 	protected ?DateTime $cronStuckTime = null;
@@ -269,7 +265,7 @@ class Html extends DataViewHtml
 		/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 		$this->item    = $this->getModel();
 		$this->canEdit = $this->item->canEdit();
-		$this->canRun  = $this->container->userManager->getUser()->authorise('panopticon.run', $this->item);
+		$this->canRun  = $this->container->userManager->getUser()->canManageSite($this->item);
 
 		$this->addWikiHelpButton();
 
@@ -301,19 +297,22 @@ class Html extends DataViewHtml
 		$result = $this->onBeforeBrowseCrud();
 
 		// Groups map
-		$this->groupMap     = $this->getModel('groups')->getGroupMap(false);
-		$this->groupColours = $this->getModel('groups')->getGroupColours(false);
+		// Only the groups of the sites this user can see; a group title must not leak from a site they cannot view
+		$currentUser        = $this->container->userManager->getUser();
+		$this->groupMap     = $this->getModel('groups')->getGroupMap(false, $currentUser);
+		$this->groupColours = $this->getModel('groups')->getGroupColours(false, $currentUser);
 
 		$user      = $this->container->userManager->getUser();
-		$canAdd    = $user->getPrivilege('panopticon.admin') || $user->getPrivilege('panopticon.addown');
-		$canEdit   = $user->getPrivilege('panopticon.admin') || $user->getPrivilege('panopticon.editown');
-		$canDelete = $user->getPrivilege('panopticon.admin') || $user->getPrivilege('panopticon.editown');
+		$canAdd    = $user->canAddSites();
+		// Whether they may edit or delete a particular site is checked when they do; here, whether they can at all
+		$canEdit   = $user->canManageAnySite();
+		$canDelete = $user->canManageAnySite();
 		$buttons   = [];
 		$buttons[] = $canAdd ? 'add' : null;
 		$buttons[] = $canEdit ? 'edit' : null;
 		$buttons[] = $canDelete ? 'delete' : null;
-        // Batch changes the sites' groups, which only global administrators may do
-        $buttons[] = $user->getPrivilege('panopticon.admin') ? 'batch' : null;
+        // Batch changes the sites' groups, which only Superusers may do
+        $buttons[] = $user->canChangeSiteGroupsOrOwner() ? 'batch' : null;
 
 		$this->container->application->getDocument()->getToolbar()->clearButtons();
 		$this->addButtons($buttons);
@@ -462,7 +461,7 @@ class Html extends DataViewHtml
 		/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 		$this->item             = $this->getModel();
 		$this->canEdit          = $this->item->canEdit();
-		$this->canRun           = $this->container->userManager->getUser()->authorise('panopticon.run', $this->item);
+		$this->canRun           = $this->container->userManager->getUser()->canManageSite($this->item);
 		$this->siteConfig       = $this->item->getConfig();
 		$this->connectorVersion = $this->siteConfig->get('core.panopticon.version');
 		$this->connectorAPI     = $this->siteConfig->get('core.panopticon.api');
@@ -748,7 +747,7 @@ class Html extends DataViewHtml
 				);
 			}
 
-			if ($this->getContainer()->userManager->getUser()->getPrivilege('panopticon.super', false))
+			if ($this->getContainer()->userManager->getUser()->isSuperUser())
 			{
 				$troubleshootDropdown->addButton(
 					new Button(

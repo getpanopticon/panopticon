@@ -38,7 +38,7 @@ class ExtensionsClear extends AbstractApiHandler
 	{
 		$this->requireScope(ApiScope::SitesExtensions);
 		$id   = $this->input->getInt('id', 0);
-		$site = $this->getSiteWithPermission($id, 'run');
+		$site = $this->getSiteWithPermission($id, 'manage');
 		$user = $this->container->userManager->getUser();
 
 		$cmsType = $site->cmsType();

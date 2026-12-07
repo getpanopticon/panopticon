@@ -17,7 +17,7 @@ use Akeeba\Panopticon\Library\Mcp\AbstractTool;
 /**
  * MCP tool: list a site's extensions (Joomla) or plugins/themes (WordPress).
  *
- * Mirrors `GET /api/v1/site/:id/extensions` (same `panopticon.view` or creator ACL).
+ * Mirrors `GET /api/v1/site/:id/extensions` (same view access).
  *
  * Stored download keys present in extension records are stripped before returning, to avoid leaking secrets into the
  * AI agent's context. Everything else needed to understand update state is preserved.

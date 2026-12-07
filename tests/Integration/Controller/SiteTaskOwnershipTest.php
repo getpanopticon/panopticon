@@ -17,6 +17,8 @@ use Akeeba\Panopticon\Controller\Checksumtasks;
 use Akeeba\Panopticon\Controller\Scannertasks;
 use Akeeba\Panopticon\Controller\Updatesummarytasks;
 use Akeeba\Panopticon\Exception\AccessDenied;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 
 /**
  * The per-site scheduled task pages authorise a site. Every task named in the request must belong to that site, and be
@@ -24,6 +26,8 @@ use Akeeba\Panopticon\Exception\AccessDenied;
  */
 class SiteTaskOwnershipTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private int $mySite;
 
 	private int $theirSite;
@@ -33,13 +37,11 @@ class SiteTaskOwnershipTest extends AbstractControllerIntegrationTestCase
 		parent::setUp();
 
 		// I may manage scheduled tasks on my site, so only the task IDs can be what gets refused
-		$group = $this->createGroup(['panopticon.run']);
-		$me    = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
+		$group = $this->makeGroup(SiteRole::MANAGER);
+		$me    = $this->makeAccessUser('plain', [$group]);
 
-		$this->mySite    = (int) $this->createSite(
-			['config' => json_encode(['config' => ['groups' => [$group]]])]
-		)->getId();
-		$this->theirSite = (int) $this->createSite()->getId();
+		$this->mySite    = (int) $this->makeAccessSite(null, [$group])->getId();
+		$this->theirSite = (int) $this->makeAccessSite(null)->getId();
 
 		$this->loginAs((int) $me->getId());
 	}
@@ -172,21 +174,6 @@ class SiteTaskOwnershipTest extends AbstractControllerIntegrationTestCase
 				$db->quoteName('site_id') . ' = ' . $siteId
 			)
 		)->loadResult();
-	}
-
-	private function createGroup(array $privileges): int
-	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
-
-		return (int) $db->insertid();
 	}
 
 	private function createTask(?int $siteId, string $type): int

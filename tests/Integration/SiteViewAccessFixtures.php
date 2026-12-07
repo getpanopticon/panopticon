@@ -13,14 +13,16 @@ defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Library\Task\CallbackInterface;
 use Akeeba\Panopticon\Library\Task\Status;
-use Akeeba\Panopticon\Model\Groups;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Awf\Registry\Registry;
 
 /**
- * A site full of secrets, and users with various levels of access to it.
+ * A site full of secrets, and users with various levels of access to it (see AccessFixtures).
  */
 trait SiteViewAccessFixtures
 {
+	use AccessFixtures;
+
 	protected static function secrets(): array
 	{
 		return [
@@ -31,40 +33,63 @@ trait SiteViewAccessFixtures
 	}
 
 	/**
-	 * Create a site and log in as a user of the given kind. Returns the site ID.
+	 * Create a site full of secrets and log in as a user of the given kind. Returns the site ID.
+	 *
+	 * Kinds: `viewer` (member of a Viewer group attached to the site); `manager` (member of a Manager group attached
+	 * to it); `none-group` (member of a role-none group attached to it); `allsites-viewer` and `allsites-manager`
+	 * (member of an all-sites group which is not attached); `selfserve-owner` (Self-serve flag, owns it); `owner`
+	 * (owns it, no Self-serve flag); `super`; `stranger` (a plain user with nothing to do with it).
 	 */
 	protected function loginViewerOfNewSite(string $kind): int
 	{
-		$groupPrivileges = match ($kind)
-		{
-			'group' => ['panopticon.view'],
-			'group-run-only' => ['panopticon.run'],
-			'group-admin' => ['panopticon.view', 'panopticon.admin'],
-			default => null,
-		};
+		$groupIds   = [];
+		$memberOf   = [];
+		$userKind   = 'plain';
+		$isOwner    = false;
 
-		$parameters = match ($kind)
+		switch ($kind)
 		{
-			'global' => ['acl.panopticon.view' => 1],
-			'owner-editown' => ['acl.panopticon.editown' => 1],
-			'super' => ['acl.panopticon.super' => 1],
-			default => [],
-		};
+			case 'viewer':
+				$groupIds[] = $memberOf[] = $this->makeGroup(SiteRole::VIEWER);
+				break;
 
-		$groupId = null;
+			case 'manager':
+				$groupIds[] = $memberOf[] = $this->makeGroup(SiteRole::MANAGER);
+				break;
 
-		if ($groupPrivileges !== null)
-		{
-			$group = new Groups($this->container);
-			$group->reset();
-			$group->title = 'View access ' . bin2hex(random_bytes(3));
-			$group->setPrivileges($groupPrivileges);
-			$group->save();
-			$groupId                  = (int) $group->getId();
-			$parameters['usergroups'] = [$groupId];
+			case 'none-group':
+				$groupIds[] = $memberOf[] = $this->makeGroup(SiteRole::NONE);
+				break;
+
+			case 'allsites-viewer':
+				$memberOf[] = $this->makeGroup(SiteRole::VIEWER, true);
+				break;
+
+			case 'allsites-manager':
+				$memberOf[] = $this->makeGroup(SiteRole::MANAGER, true);
+				break;
+
+			case 'selfserve-owner':
+				$userKind = 'selfserve';
+				$isOwner  = true;
+				break;
+
+			case 'owner':
+				$isOwner = true;
+				break;
+
+			case 'super':
+				$userKind = 'super';
+				break;
+
+			case 'stranger':
+				break;
+
+			default:
+				throw new \InvalidArgumentException('Unknown kind ' . $kind);
 		}
 
-		$user   = $this->createUser(['parameters' => $parameters]);
+		$user   = $this->makeAccessUser($userKind, $memberOf);
 		$config = [
 			'cmsType'      => 'joomla',
 			'config'       => [
@@ -72,7 +97,6 @@ trait SiteViewAccessFixtures
 				'password'                   => 'SECRET-HTTPPASS',
 				'diaxeiristis_sunthimatiko'  => 'SECRET-ADMINPASS',
 				'somethingNew'               => 'SECRET-UNKNOWN',
-				'groups'                     => $groupId === null ? [] : [$groupId],
 			],
 			'core'         => [
 				'current'    => ['version' => '5.2.0'],
@@ -99,17 +123,12 @@ trait SiteViewAccessFixtures
 			],
 		];
 
-		// Saving a site records the current user as its creator.
-		$creator = in_array($kind, ['owner', 'owner-editown'], true) ? $user : $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$this->loginAs((int) $creator->getId());
-
-		$site = $this->container->mvcFactory->makeTempModel('Site');
-		$site->save([
-			'name'    => 'View access ' . bin2hex(random_bytes(3)),
-			'url'     => 'https://someone:SECRET-URLPASS@example.test/api',
-			'enabled' => 1,
-			'config'  => json_encode($config),
-		]);
+		$site = $this->makeAccessSite(
+			$isOwner ? (int) $user->getId() : null,
+			$groupIds,
+			$config,
+			'https://someone:SECRET-URLPASS@example.test/api'
+		);
 
 		$this->loginAs((int) $user->getId());
 

@@ -8,6 +8,7 @@
 namespace Akeeba\Panopticon\Model;
 
 use Akeeba\Panopticon\Library\Enumerations\CMSType;
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Akeeba\Panopticon\Model\Trait\ApplyUserGroupsToSiteQueryTrait;
 use Awf\Mvc\Model;
 
@@ -181,7 +182,7 @@ class Extensioninstall extends Model
 				$query->jsonExtract($db->quoteName('config'), '$.extensions.list') . ' IS NOT NULL'
 			);
 
-		$this->applyUserGroupsToQuery($query);
+		$this->applyUserGroupsToQuery($query, SiteRole::MANAGER);
 
 		$rows   = $db->setQuery($query)->loadColumn();
 		$values = [];

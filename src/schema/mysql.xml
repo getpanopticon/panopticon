@@ -1023,11 +1023,38 @@ ALTER TABLE `#__groups`
 ]]></query>
         </action>
 
+        <!-- Groups: access role for the sites the group applies to (none, viewer, manager). NULL = not converted yet -->
+        <action table="#__groups" canfail="1">
+            <condition type="missing" value="role"/>
+            <query><![CDATA[
+ALTER TABLE `#__groups`
+    ADD COLUMN `role` VARCHAR(16) NULL DEFAULT NULL;
+]]></query>
+        </action>
+
+        <!-- Groups: the group counts as attached to every site, current and future -->
+        <action table="#__groups" canfail="1">
+            <condition type="missing" value="all_sites"/>
+            <query><![CDATA[
+ALTER TABLE `#__groups`
+    ADD COLUMN `all_sites` TINYINT(1) NOT NULL DEFAULT 0;
+]]></query>
+        </action>
+
+        <!-- Groups: members receive site notification emails (NULL = the role default) -->
+        <action table="#__groups" canfail="1">
+            <condition type="missing" value="site_emails"/>
+            <query><![CDATA[
+ALTER TABLE `#__groups`
+    ADD COLUMN `site_emails` TINYINT(1) NULL DEFAULT NULL;
+]]></query>
+        </action>
+
         <!--
             Groups: normalise `privileges` into a JSON array.
 
             The default "Users" group used to be seeded with the JSON object `{}`, and saving a group could store an
-            object such as {"0": "panopticon.view", "2": "panopticon.admin"} because array_filter() preserves keys. Any
+            object such as {"0": "name1", "2": "name2"} because array_filter() preserves keys. Any
             such row made the group edit page, and the group ACL checks, throw a TypeError.
         -->
         <action table="#__groups" canfail="1">

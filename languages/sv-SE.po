@@ -365,58 +365,18 @@ msgstr "Superanvändare"
 
 #, phpformat
 msgctxt "PANOPTICON_PRIVILEGE_SUPER_HELP"
-msgid "Gives access to application-level configuration and automatically grants all other permissions on all sites."
-msgstr "Ger åtkomst till applikationsnivåkonfiguration och tilldelar automatiskt alla andra behörigheter på alla platser."
+msgid "Can do everything: change Panopticon\'s configuration, manage users and groups, and see and manage every site."
+msgstr "Kan göra allt: ändra Panopticons konfiguration, hantera användare och grupper, samt se och hantera alla webbplatser."
 
 #, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_VIEW"
-msgid "View"
-msgstr "Visa"
+msgctxt "PANOPTICON_PRIVILEGE_SELFSERVE"
+msgid "Self-serve"
+msgstr "Självbetjäning"
 
 #, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_VIEW_HELP"
-msgid "Allows viewing site overview pages."
-msgstr "Tillåter visning av webbplatsöversiktssidor."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADMIN"
-msgid "Administration"
-msgstr "Administration"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADMIN_HELP"
-msgid "Allows (re)configuring any sites."
-msgstr "Tillåter (om)konfiguration av alla platser."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_RUN"
-msgid "Execute"
-msgstr "Utför"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_RUN_HELP"
-msgid "Allows scheduling updates, taking backups, etc."
-msgstr "Tillåter schemaläggning av uppdateringar, att ta backup, etc."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADDOWN"
-msgid "Add Own"
-msgstr "Lägg till egen"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_ADDOWN_HELP"
-msgid "Allows adding new sites, owned by the user. The user can always view them. To edit them they additionally need either the Administration or the Self-Manage privilege."
-msgstr "Tillåter att lägga till nya webbplatser, ägda av användaren. Användaren kan alltid visa dem. För att redigera dem behövs dessutom antingen behörigheten Administration eller behörigheten Självhantering."
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_EDITOWN"
-msgid "Self-Manage"
-msgstr "Självhantering"
-
-#, phpformat
-msgctxt "PANOPTICON_PRIVILEGE_EDITOWN_HELP"
-msgid "Applies only to the sites the user created. Allows viewing and editing them, and executing actions on them such as updates, backups and scans. It does not allow deleting, publishing or unpublishing them."
-msgstr "Gäller endast de webbplatser som användaren har skapat. Tillåter att visa och redigera dem och att utföra åtgärder på dem, till exempel uppdateringar, säkerhetskopior och genomsökningar. Det går inte att ta bort, publicera eller avpublicera dem."
+msgctxt "PANOPTICON_PRIVILEGE_SELFSERVE_HELP"
+msgid "Can add sites, and manages the sites they added, except for publishing and unpublishing them. Adding a site gives no access to it without this flag. Access to all other sites comes from the user\'s groups."
+msgstr "Kan lägga till webbplatser och hanterar de webbplatser de lagt till, utom att publicera och avpublicera dem. Utan denna flagga ger tillägg av en webbplats ingen åtkomst till den. Åtkomst till alla andra webbplatser kommer från användarens grupper."
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_FIELD_CREATED_ON"
@@ -3585,8 +3545,8 @@ msgstr "Webbplatsägande"
 
 #, phpformat
 msgctxt "PANOPTICON_LBL_SITE_OWNERSHIP_NON_SUPER"
-msgid "If you need the site ownership information modified please contact a user with administration or superuser privileges."
-msgstr "Om du behöver ändra information om webbplatsägande, kontakta en användare med administrativa eller superanvändarprivilegier."
+msgid "If you need the site ownership information modified please contact a Superuser."
+msgstr "Om du behöver ändra information om webbplatsägande, kontakta en Superanvändare."
 
 #, phpformat
 msgctxt "PANOPTICON_SITES_LBL_GROUPS_INFO"
@@ -6498,24 +6458,24 @@ msgid "Connection Doctor access"
 msgstr "Åtkomst till Connection Doctor"
 
 #, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_OWN"
-msgid "Create / Edit Own Site"
-msgstr "Skapa/redigera egen webbplats"
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_MANAGER"
+msgid "Superusers and Managers"
+msgstr "Superanvändare och hanterare"
 
 #, phpformat
-msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_ADMIN"
-msgid "Global Create / Edit Sites"
-msgstr "Globalt skapa/redigera webbplatser"
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SELFSERVE"
+msgid "Superusers, Managers and Self-serve users"
+msgstr "Superanvändare, hanterare och användare med självbetjäning"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_SUPER"
-msgid "Super Users only"
+msgid "Superusers only"
 msgstr "Endast superanvändare"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_CONNECTION_DOCTOR_ACCESS_HELP"
-msgid "Who is allowed to run the Connection Doctor? The Connection Doctor shows you the raw response received from the site, which is what makes it useful for diagnosing a site whose API has been broken by a third party plugin. It also means whoever runs it can read the response from any URL they are able to enter.<br><br><strong>Create / Edit Own Site</strong> is the default and how Panopticon has always worked: anyone who can add or edit a site can run the Connection Doctor on it.<br><br>Choose <strong>Global Create / Edit Sites</strong> or <strong>Super Users only</strong> if you let people you do not fully trust add their own sites. Self-service users will then be unable to diagnose their own connection problems, and you become responsible for supporting them."
-msgstr "Vem får köra Connection Doctor? Connection Doctor visar det råa svaret från webbplatsen, vilket gör den användbar för att diagnostisera en webbplats vars API har förstörts av ett tredjepartstillägg. Det innebär också att den som kör den kan läsa svaret från vilken URL som helst som hen kan ange.<br><br><strong>Skapa/redigera egen webbplats</strong> är standard och det sätt Panopticon alltid har fungerat på: alla som kan lägga till eller redigera en webbplats kan köra Connection Doctor på den.<br><br>Välj <strong>Globalt skapa/redigera webbplatser</strong> eller <strong>Endast superanvändare</strong> om du låter personer som du inte helt litar på lägga till egna webbplatser. Självbetjäningsanvändare kan då inte diagnostisera sina egna anslutningsproblem, och du blir ansvarig för att ge dem support."
+msgid "Who is allowed to run the Connection Doctor? The Connection Doctor shows you the raw response received from the site, which is what makes it useful for diagnosing a site whose API has been broken by a third party plugin. It also means whoever runs it can read the response from any URL they are able to enter.<br><br><strong>Superusers and Managers</strong> is the default: Superusers, and the Managers of a site (through a group), can run the Connection Doctor on it.<br><br><strong>Superusers, Managers and Self-serve users</strong> also lets Self-serve users diagnose the connection problems of the sites they own, and of the site they are adding. Choose it only if you trust them.<br><br><strong>Superusers only</strong> is the strictest choice. Choose it if you let people you do not fully trust manage sites. They will then be unable to diagnose their own connection problems, and you become responsible for supporting them."
+msgstr "Vem får köra Connection Doctor? Connection Doctor visar det råa svaret från webbplatsen, vilket gör den användbar för att diagnostisera en webbplats vars API har förstörts av ett tredjepartstillägg. Det innebär också att den som kör den kan läsa svaret från vilken URL som helst som hen kan ange.<br><br><strong>Superanvändare och hanterare</strong> är standardvalet: superanvändare och en webbplats hanterare (via en grupp) kan köra Connection Doctor på den.<br><br><strong>Superanvändare, hanterare och användare med självbetjäning</strong> låter även användare med självbetjäning diagnostisera anslutningsproblem för webbplatser de äger och för webbplatsen de håller på att lägga till. Välj detta bara om du litar på dem.<br><br><strong>Endast superanvändare</strong> är det strängaste valet. Välj det om du låter personer du inte litar fullt ut på hantera webbplatser. De kan då inte diagnostisera sina egna anslutningsproblem, och du ansvarar för deras support."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_FORBIDDEN_IP_RANGES"
@@ -6931,6 +6891,16 @@ msgstr "Omedelbar mejlsändning"
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_IMMEDIATE_EMAIL_HELP"
 msgid "Enable to sends emails right when they are generated. Disable to enqueue emails for batch sending at a later time. If you have dozens to hundreds of recipients for every email you should disable this option to prevent timeouts."
 msgstr "Aktivera för att skicka e-post direkt när de genereras. Inaktivera för att köa e-post för batch-sändning vid senare tidpunkt. Om du har dussintals till hundratals mottagare för varje e-post bör du inaktivera detta alternativ för att förhindra timeout."
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS"
+msgid "Superusers receive site emails"
+msgstr "Superanvändare får e-post om webbplatser"
+
+#, phpformat
+msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_SUPERUSER_SITE_EMAILS_HELP"
+msgid "Enable (recommended for most installations) to send every email about a site to the Superusers, as well as to the people who look after that site. Disable on a self-service monitoring service, where the Superuser runs the service, not the customers' sites, and would otherwise receive every email about every customer's site. Emails about Panopticon itself, such as a new Panopticon version or a registration awaiting approval, always go to all Superusers."
+msgstr "Aktivera (rekommenderas för de flesta installationer) för att skicka varje e-postmeddelande om en webbplats även till superanvändarna, utöver de personer som ansvarar för webbplatsen. Inaktivera på en självbetjäningstjänst för övervakning, där superanvändaren driver tjänsten och inte kundernas webbplatser, och annars skulle få varje e-postmeddelande om varje kunds webbplats. E-postmeddelanden om Panopticon självt, till exempel en ny Panopticon-version eller en registrering som väntar på godkännande, går alltid till alla superanvändare."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MAIL_INLINE_IMAGES"
@@ -7484,8 +7454,8 @@ msgstr "Tvinga MFA för superanvändare"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_ADMIN"
-msgid "Force MFA for Administrators"
-msgstr "Tvinga MFA för administratörer"
+msgid "Force MFA for Managers"
+msgstr "Tvinga MFA för hanterare"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_MFA_FORCE_GROUPS"
@@ -8018,6 +7988,71 @@ msgid "Group Name"
 msgstr "Gruppnamn"
 
 #, phpformat
+msgctxt "PANOPTICON_GROUPS_TABLE_HEAD_ACCESS"
+msgid "Access"
+msgstr "Åtkomst"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_LBL_ALL_SITES"
+msgid "All sites"
+msgstr "Alla webbplatser"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_NONE"
+msgid "No access"
+msgstr "Ingen åtkomst"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_VIEWER"
+msgid "Viewer"
+msgstr "Läsare"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_ROLE_MANAGER"
+msgid "Manager"
+msgstr "Hanterare"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE"
+msgid "Role"
+msgstr "Roll"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_NONE"
+msgid "<strong>No access</strong>: the group organises sites and selects email recipients, API token limits and MCP tool restrictions, without giving access to any site."
+msgstr "<strong>Ingen åtkomst</strong>: gruppen organiserar webbplatser och väljer e-postmottagare, gränser för API-token och begränsningar av MCP-verktyg, utan att ge åtkomst till någon webbplats."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_VIEWER"
+msgid "<strong>Viewer</strong>: members see the group\'s sites, their extensions and their Site Reports, and can reload their information."
+msgstr "<strong>Läsare</strong>: medlemmar ser gruppens webbplatser, deras tillägg och deras webbplatsrapporter, och kan läsa in deras information på nytt."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ROLE_HELP_MANAGER"
+msgid "<strong>Manager</strong>: members can also edit, update, back up and scan the group\'s sites, schedule tasks for them, install extensions, delete them, and publish or unpublish them."
+msgstr "<strong>Hanterare</strong>: medlemmar kan dessutom redigera, uppdatera, säkerhetskopiera och skanna gruppens webbplatser, schemalägga uppgifter för dem, installera tillägg, ta bort dem samt publicera och avpublicera dem."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ALL_SITES"
+msgid "Applies to all sites"
+msgstr "Gäller alla webbplatser"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_ALL_SITES_HELP"
+msgid "Members have the group\'s role on every site, current and future, without being Superusers. When this is off, the role applies only to the sites which belong to this group."
+msgstr "Medlemmar har gruppens roll på varje webbplats, nuvarande och framtida, utan att vara superanvändare. Är detta avstängt gäller rollen bara de webbplatser som tillhör gruppen."
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_SITE_EMAILS"
+msgid "Members receive emails about the group\'s sites"
+msgstr "Medlemmar får e-post om gruppens webbplatser"
+
+#, phpformat
+msgctxt "PANOPTICON_GROUPS_FIELD_SITE_EMAILS_HELP"
+msgid "Members get the notifications about the sites the group gives them access to. Not available for the role No access. For a new group this follows the role (on for Manager, off for Viewer) until you change it."
+msgstr "Medlemmar får aviseringar om de webbplatser som gruppen ger dem åtkomst till. Inte tillgängligt för rollen Ingen åtkomst. För en ny grupp följer detta rollen (på för Hanterare, av för Läsare) tills du ändrar det."
+
+#, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_TITLE"
 msgid "Group Name"
 msgstr "Gruppnamn"
@@ -8128,19 +8163,9 @@ msgid "White"
 msgstr "Vit"
 
 #, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS"
-msgid "Permissions"
-msgstr "Behörigheter"
-
-#, phpformat
 msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS_GROUPS"
 msgid "Permissions &amp; Groups"
 msgstr "Behörigheter &amp; Grupper"
-
-#, phpformat
-msgctxt "PANOPTICON_GROUPS_FIELD_PERMISSIONS_HELP"
-msgid "These privileges will be given to a user belonging to this group for any site which belongs to this group. To let the user see a site\'s overview you need to give them the View privilege."
-msgstr "Dessa privilegier ges till en användare som tillhör den här gruppen för alla webbplatser som tillhör gruppen. För att låta användaren se en webbplats översikt måste du ge dem Visa-privilegiet."
 
 #, phpformat
 msgctxt "PANOPTICON_GROUP_ERR_TITLE_EMPTY"
@@ -8306,6 +8331,11 @@ msgstr "Behörigheter"
 msgctxt "PANOPTICON_USERS_LBL_FIELD_GROUPS"
 msgid "Groups"
 msgstr "Grupper"
+
+#, phpformat
+msgctxt "PANOPTICON_USERS_LBL_FIELD_GROUPS_HELP"
+msgid "Access to sites comes from the role of the groups the user belongs to. A group whose role is No access does not give access to any site."
+msgstr "Åtkomst till webbplatser kommer från rollen hos de grupper användaren tillhör. En grupp med rollen Ingen åtkomst ger ingen åtkomst till någon webbplats."
 
 #, phpformat
 msgctxt "PANOPTICON_USERS_LBL_EDIT_PROFILE"
@@ -11134,8 +11164,8 @@ msgstr "Tvinga inloggning med nyckel (passkey) för superanvändare"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PASSKEY_LOGIN_FORCE_ADMIN"
-msgid "Force passkey login for Administrators"
-msgstr "Tvinga inloggning med nyckel (passkey) för administratörer"
+msgid "Force passkey login for Managers"
+msgstr "Tvinga inloggning med nyckel (passkey) för hanterare"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET"
@@ -11174,8 +11204,8 @@ msgstr "Lösenordsåterställning tillåten för superanvändare"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_ADMIN"
-msgid "Password reset allowed for Administrators"
-msgstr "Lösenordsåterställning tillåten för administratörer"
+msgid "Password reset allowed for Managers"
+msgstr "Lösenordsåterställning tillåten för hanterare"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS"
@@ -11184,8 +11214,8 @@ msgstr "Lösenordsåterställning tillåten för dessa grupper"
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_PWRESET_GROUPS_HELP"
-msgid "Leaving empty will allow users in any user group to reset their password. Superuser and administrator restrictions take precedence over this option."
-msgstr "Om det lämnas tomt kan användare i vilken användargrupp som helst återställa sitt lösenord. Begränsningar för superanvändare och administratörer har företräde framför detta alternativ."
+msgid "Leaving empty will allow users in any user group to reset their password. Superuser and Manager restrictions take precedence over this option."
+msgstr "Om det lämnas tomt kan användare i vilken användargrupp som helst återställa sitt lösenord. Begränsningar för superanvändare och Hanterare har företräde framför detta alternativ."
 
 #, phpformat
 msgctxt "PANOPTICON_SYSCONFIG_LBL_FIELD_USER_REGISTRATION"
@@ -13397,3 +13427,123 @@ msgstr "Gäller endast Joomla!-tillägg. Installerar automatiskt en tilläggsupp
 msgctxt "PANOPTICON_SYSCONFIG_LBL_EXTENSIONS_SECURITY_PREFERENCE"
 msgid "Security Override"
 msgstr "Säkerhetsåsidosättning"
+
+#, phpformat
+msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_VIEWERS"
+msgid "All sites – viewers"
+msgstr "Alla webbplatser – läsare"
+
+#, phpformat
+msgctxt "PANOPTICON_PERMISSIONS_MIGRATION_GROUP_ALLSITES_MANAGERS"
+msgid "All sites – managers"
+msgstr "Alla webbplatser – hanterare"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_HEAD"
+msgid "Panopticon 2.6.0 changed how permissions work"
+msgstr "Panopticon 2.6.0 har ändrat hur behörigheter fungerar"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BODY"
+msgid "Panopticon 2.6.0 replaced its permissions with Superuser, Self-serve, and Viewer or Manager groups, and converted your users and groups automatically. The users and groups below ended up with different access than before. Read <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> to learn more."
+msgstr "Panopticon 2.6.0 har ersatt sina behörigheter med Superanvändare, Självbetjäning och grupper för Läsare eller Hanterare, och har konverterat dina användare och grupper automatiskt. Användarna och grupperna nedan har nu annan åtkomst än tidigare. Läs <a href='%s' target='_blank'>Permissions in Panopticon 2.6.0</a> för mer information."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_REPORTS"
+msgid "Viewers now also see the Site Reports of their sites."
+msgstr "Läsare ser nu även Webbplatsrapporterna för sina webbplatser."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_USERS_HEAD"
+msgid "Users whose access changed"
+msgstr "Användare vars åtkomst har ändrats"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_GROUPS_HEAD"
+msgid "Groups whose meaning changed"
+msgstr "Grupper vars betydelse har ändrats"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_USER"
+msgid "User"
+msgstr "Användare"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_GROUP"
+msgid "Group"
+msgstr "Grupp"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_BEFORE"
+msgid "Before"
+msgstr "Före"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_NOW"
+msgid "Now"
+msgstr "Nu"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TH_TODO"
+msgid "What to do"
+msgstr "Vad du ska göra"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADMIN"
+msgid "Administration"
+msgstr "Administration"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_VIEW"
+msgid "View"
+msgstr "Visa"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_RUN"
+msgid "Execute"
+msgstr "Kör"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_ADDOWN"
+msgid "Add Own"
+msgstr "Lägg till egna"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_OLD_EDITOWN"
+msgid "Edit Own"
+msgstr "Redigera egna"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOTHING"
+msgid "Nothing"
+msgstr "Ingenting"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_NOW_GROUPS"
+msgid "Groups: %s"
+msgstr "Grupper: %s"
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADDOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Har ingen åtkomst till de webbplatser som hen lade till. Ge hen Självbetjäning, eller lägg hen i en grupp för dessa webbplatser."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_EDITOWN_ONLY"
+msgid "Has no access to the sites they added. Make them Self-serve, or put them in a group for those sites."
+msgstr "Har ingen åtkomst till de webbplatser som hen lade till. Ge hen Självbetjäning, eller lägg hen i en grupp för dessa webbplatser."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_ADMIN_NO_ADD"
+msgid "Manages all sites, but can no longer add sites or change sites' groups. Make them Self-serve if they should add sites."
+msgstr "Hanterar alla webbplatser, men kan inte längre lägga till webbplatser eller ändra webbplatsernas grupper. Ge hen Självbetjäning om hen ska lägga till webbplatser."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_TODO_GROUP_WIDENED"
+msgid "Their group now gives Manager access to its sites."
+msgstr "Hens grupp ger nu Hanterare-åtkomst till sina webbplatser."
+
+#, phpformat
+msgctxt "PANOPTICON_MAIN_PERMNOTICE_BTN_DISMISS"
+msgid "Dismiss"
+msgstr "Avfärda"

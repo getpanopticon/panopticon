@@ -12,6 +12,7 @@ namespace Akeeba\Panopticon\Tests\Integration\Controller\Users;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Controller\Users;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Tests\Integration\Controller\AbstractControllerIntegrationTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -20,6 +21,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class SaveAuthorityTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
 	private int $me;
 
 	private int $victim;
@@ -30,8 +33,8 @@ class SaveAuthorityTest extends AbstractControllerIntegrationTestCase
 	{
 		parent::setUp();
 
-		$this->me     = (int) $this->createUser()->getId();
-		$this->victim = (int) $this->createUser(['parameters' => ['acl.panopticon.super' => 1]])->getId();
+		$this->me     = (int) $this->makeAccessUser('plain')->getId();
+		$this->victim = (int) $this->makeAccessUser('super')->getId();
 
 		$this->victimBefore = $this->userRow($this->victim);
 
@@ -140,7 +143,7 @@ class SaveAuthorityTest extends AbstractControllerIntegrationTestCase
 	#[DataProvider('taskProvider')]
 	public function testSuperUserWithDisagreeingIdsIsRefused(string $task): void
 	{
-		$other = (int) $this->createUser()->getId();
+		$other = (int) $this->makeAccessUser('plain')->getId();
 		$before = $this->userRow($other);
 		$this->loginAs($this->victim);
 
@@ -150,7 +153,7 @@ class SaveAuthorityTest extends AbstractControllerIntegrationTestCase
 			'username'    => 'renamed_' . $other,
 			'name'        => 'Edited by super',
 			'email'       => 'edited@example.test',
-			'permissions' => ['panopticon.super'],
+			'permissions' => ['panopticon.super' => 'on'],
 		]);
 
 		$this->assertSame($before, $this->userRow($other));

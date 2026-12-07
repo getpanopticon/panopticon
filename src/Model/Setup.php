@@ -10,6 +10,7 @@ namespace Akeeba\Panopticon\Model;
 defined('AKEEBA') || die;
 
 use Akeeba\Panopticon\Container;
+use Akeeba\Panopticon\Library\Permissions\LegacyPermissionsMigration;
 use Akeeba\Panopticon\Library\Task\Status;
 use Awf\Database\Driver;
 use Awf\Database\Installer;
@@ -322,6 +323,24 @@ class Setup extends Model
 		$dbInstaller = new Installer($this->container);
 		$dbInstaller->setXmlDirectory($this->container->basePath . '/src/schema');
 		$dbInstaller->updateSchema();
+
+		self::runPostSchemaMigrations($this->container);
+	}
+
+	/**
+	 * Run the data migrations which must follow every schema update, on every upgrade route.
+	 *
+	 * Called by installDatabase() (setup wizard, self-update, Composer script), the database:update CLI command and
+	 * the test bootstrap. Add any future data migration here, so no route can miss it.
+	 *
+	 * @param   Container  $container  The application container
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public static function runPostSchemaMigrations(Container $container): void
+	{
+		(new LegacyPermissionsMigration($container))->migrate();
 	}
 
 	public function getSetupParameters(): array
@@ -422,9 +441,6 @@ class Setup extends Model
 		$user->bind($data);
 		$user->setPassword($params['user.password']);
 		$user->setPrivilege('panopticon.super', true);
-		$user->setPrivilege('panopticon.admin', true);
-		$user->setPrivilege('panopticon.run', true);
-		$user->setPrivilege('panopticon.view', true);
 
 		$user->getParameters()->set('consent.tos', true);
 		$user->getParameters()->set('consent.timestamp', time());

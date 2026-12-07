@@ -21,7 +21,7 @@ use Akeeba\Panopticon\Task\Trait\SaveSiteTrait;
 /**
  * MCP tool: schedule a CMS (Joomla/WordPress) core update for a site.
  *
- * Mirrors `POST /api/v1/site/:id/cmsupdate` (scope `sites:cms-update`, per-site `panopticon.run`).
+ * Mirrors `POST /api/v1/site/:id/cmsupdate` (scope `sites:cms-update`, Manager access to the site).
  *
  * @since  2.2.0
  */
@@ -71,7 +71,7 @@ class ScheduleCmsUpdate extends AbstractTool
 
 	public function __invoke(int $site_id = 0, int $id = 0, bool $force = false): array
 	{
-		$site    = $this->getSiteWithPermission($site_id ?: $id, 'run');
+		$site    = $this->getSiteWithPermission($site_id ?: $id, 'manage');
 		$user    = $this->getUser();
 		$cmsType = $site->cmsType();
 

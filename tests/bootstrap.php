@@ -183,7 +183,7 @@ $container = \Akeeba\Panopticon\Factory::getContainer();
 $container->appConfig->loadConfiguration();
 
 // Wire up the Panopticon User subclass + privilege plugin. The live Application does this in
-// its bootstrap path; tests must do it explicitly so $user->authorise(...) works.
+// its bootstrap path; tests must do it explicitly so privilege lookups work.
 \Akeeba\Panopticon\Application\BootstrapUtilities::setUpUserManager();
 
 // Sanity: the loaded dbname must equal the .env.test value (defence against config.php winning
@@ -220,6 +220,9 @@ try
 	$installer = new \Awf\Database\Installer($container);
 	$installer->setXmlDirectory(APATH_ROOT . '/src/schema');
 	$installer->updateSchema();
+
+	// The same post-schema data migrations every upgrade route runs
+	\Akeeba\Panopticon\Model\Setup::runPostSchemaMigrations($container);
 }
 catch (\Throwable $e)
 {

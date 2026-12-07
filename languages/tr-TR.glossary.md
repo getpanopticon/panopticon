@@ -110,6 +110,12 @@ Database backup | Veritabanı yedeklemesi |
 User | Kullanıcı |
 Users | Kullanıcılar |
 Superuser | Süper Kullanıcı |
+Viewer | Görüntüleyici | Group role / user flag (2.6.0 permissions)
+Manager | Yönetici | Group role / user flag (2.6.0 permissions)
+Self-serve | Self-servis | Group role / user flag (2.6.0 permissions)
+Role | Rol | Group role (2.6.0 permissions)
+No access | Erişim Yok | Group role / user without access
+Access | Erişim | Column of the groups list
 Username | Kullanıcı adı |
 Password | Şifre | Everywhere; do not use "Parola"
 Login | Giriş |

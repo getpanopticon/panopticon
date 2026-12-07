@@ -12,7 +12,11 @@ defined('AKEEBA') || die;
  * @var \Akeeba\Panopticon\Model\Groups     $model
  */
 $model      = $this->getModel();
-$privileges = $model->getPrivileges();
+$role       = $model->getRole();
+$allSites   = $model->appliesToAllSites();
+// A new group's emails switch follows its role until the user changes it
+$siteEmails = $model->getId() ? $model->receivesSiteEmails() : $role->defaultSiteEmails();
+$isNewGroup = !$model->getId();
 $token      = $this->container->session->getCsrfToken()->getValue();
 
 $colourHelper  = $this->container->helper->colour;
@@ -128,41 +132,57 @@ $mcpDisallowedTools = $model->getMcpDisallowedTools();
         </fieldset>
     </div>
 
-    <div class="row mb-3">
-        <fieldset class="d-flex">
-            <legend class="col-sm-3 col-form-label">
-                @lang('PANOPTICON_GROUPS_FIELD_PERMISSIONS')
-            </legend>
-            <div class="col-sm-9" id="permissions">
-                <div class="w-100 d-flex flex-column gap-2">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" role="switch"
-                            name="permissions[panopticon.view]"
-                            {{ in_array('panopticon.view', $privileges) ? 'checked' : '' }}
-                            id="permissions_view">
-                        <label class="form-check-label" for="permissions_view">@lang('PANOPTICON_PRIVILEGE_VIEW')</label>
-                        <div class="form-text">@lang('PANOPTICON_PRIVILEGE_VIEW_HELP')</div>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" role="switch"
-                            name="permissions[panopticon.run]"
-                            {{ in_array('panopticon.run', $privileges) ? 'checked' : '' }}
-                            id="permissions_run">
-                        <label class="form-check-label" for="permissions_run">@lang('PANOPTICON_PRIVILEGE_RUN')</label>
-                        <div class="form-text">@lang('PANOPTICON_PRIVILEGE_RUN_HELP')</div>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" role="switch"
-                            name="permissions[panopticon.admin]"
-                            {{ in_array('panopticon.admin', $privileges) ? 'checked' : '' }}
-                            id="permissions_admin">
-                        <label class="form-check-label" for="permissions_admin">@lang('PANOPTICON_PRIVILEGE_ADMIN')</label>
-                        <div class="form-text">@lang('PANOPTICON_PRIVILEGE_ADMIN_HELP')</div>
-                    </div>
+    <div class="row mb-3" id="group-access">
+        <label for="role" class="col-sm-3 col-form-label">
+            @lang('PANOPTICON_GROUPS_FIELD_ROLE')
+        </label>
+        <div class="col-sm-9">
+            <select class="form-select" name="role" id="role" data-new-group="{{{ $isNewGroup ? '1' : '0' }}}">
+                @foreach(\Akeeba\Panopticon\Library\Permissions\SiteRole::cases() as $option)
+                <option value="{{{ $option->value }}}" {{ $option === $role ? 'selected' : '' }}
+                        data-site-emails="{{{ $option->defaultSiteEmails() ? '1' : '0' }}}">
+                    @lang('PANOPTICON_GROUPS_ROLE_' . strtoupper($option->value))
+                </option>
+                @endforeach
+            </select>
+            <ul class="form-text ps-3 mb-0">
+                <li>@lang('PANOPTICON_GROUPS_FIELD_ROLE_HELP_NONE')</li>
+                <li>@lang('PANOPTICON_GROUPS_FIELD_ROLE_HELP_VIEWER')</li>
+                <li>@lang('PANOPTICON_GROUPS_FIELD_ROLE_HELP_MANAGER')</li>
+            </ul>
+        </div>
+    </div>
 
-                </div>
+    <div class="row mb-3">
+        <div class="col-sm-3 col-form-label">
+            <label for="all_sites">@lang('PANOPTICON_GROUPS_FIELD_ALL_SITES')</label>
+        </div>
+        <div class="col-sm-9">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch"
+                       name="all_sites" id="all_sites" value="1"
+                       {{ $allSites ? 'checked' : '' }}>
             </div>
-        </fieldset>
+            <div class="form-text">@lang('PANOPTICON_GROUPS_FIELD_ALL_SITES_HELP')</div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-sm-3 col-form-label">
+            <label for="site_emails">@lang('PANOPTICON_GROUPS_FIELD_SITE_EMAILS')</label>
+        </div>
+        <div class="col-sm-9">
+            <div class="form-check form-switch">
+                {{-- The hidden field makes an unticked switch arrive as "off"; the script disables both for the role "No access" --}}
+                <input type="hidden" name="site_emails" value="0" id="site_emails_off"
+                       {{ $role === \Akeeba\Panopticon\Library\Permissions\SiteRole::NONE ? 'disabled' : '' }}>
+                <input class="form-check-input" type="checkbox" role="switch"
+                       name="site_emails" id="site_emails" value="1"
+                       {{ $siteEmails ? 'checked' : '' }}
+                       {{ $role === \Akeeba\Panopticon\Library\Permissions\SiteRole::NONE ? 'disabled' : '' }}>
+            </div>
+            <div class="form-text">@lang('PANOPTICON_GROUPS_FIELD_SITE_EMAILS_HELP')</div>
+        </div>
     </div>
 
     <div class="row mb-3">

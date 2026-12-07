@@ -110,6 +110,12 @@ Database backup | Copia de seguridad de la base de datos |
 User | Usuario |
 Users | Usuarios |
 Superuser | Superusuario |
+Viewer | Lector | Group role / user flag (2.6.0 permissions)
+Manager | Gestor | Group role / user flag (2.6.0 permissions)
+Self-serve | Autoservicio | Group role / user flag (2.6.0 permissions)
+Role | Rol | Group role (2.6.0 permissions)
+No access | Sin acceso | Group role / user without access
+Access | Acceso | Column of the groups list
 Username | Nombre de usuario |
 Password | Contraseña |
 Login | Inicio de sesión |

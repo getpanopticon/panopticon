@@ -110,6 +110,12 @@ Database backup | Záloha databáze |
 User | Uživatel |
 Users | Uživatelé |
 Superuser | Superuživatel |
+Viewer | Čtenář | Group role / user flag (2.6.0 permissions)
+Manager | Správce | Group role / user flag (2.6.0 permissions)
+Self-serve | Samoobsluha | Group role / user flag (2.6.0 permissions)
+Role | Role | Group role (2.6.0 permissions)
+No access | Žádný přístup | Group role / user without access
+Access | Přístup | Column of the groups list
 Username | Uživatelské jméno |
 Password | Heslo |
 Login | Přihlásit se |

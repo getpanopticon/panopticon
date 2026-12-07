@@ -63,8 +63,8 @@ class Overrides extends DataController
 
 		$user = $this->getContainer()->userManager->getUser();
 
-		// Viewing a site's template overrides requires the admin privilege on that specific site.
-		if (!$user->authorise('panopticon.admin', $this->site))
+		// Viewing a site's template overrides requires managing that specific site.
+		if (!$user->canManageSite($this->site))
 		{
 			throw new AccessDenied();
 		}

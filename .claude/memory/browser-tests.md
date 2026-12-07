@@ -19,8 +19,10 @@ harness: `tests/browser/README.md`. Status: **provisional** wherever marked belo
   `COPY tests/WebServer/...` fails). `tests/browser/docker/Dockerfile.php` takes the vhost and entrypoint from an
   additional build context instead. Keep that if you touch either.
 - **State is set up programmatically.** Users and groups via the CLI (`user:add`, `group:add`); sites via SQL (their
-  `config` JSON). The CLI commands `user:add`, `user:create` and `group:add` exit non-zero on success (AWF's
-  `saveUser()` returns void), so `provision()` ignores the status and verifies the rows. `user:create` always makes a
+  `config` JSON). `user:add`, `user:create` and `group:add` exit 0 on success and non-zero on failure
+  (`tests/Integration/CliCommand/UserAndGroupExitCodeTest.php`); `provision()` still verifies the rows. A limited user
+  gets Self-serve with `user:add --permission panopticon.selfserve`; a group's access comes from `group:add --role
+  viewer|manager` (and `--all-sites`). `user:create` always makes a
   **Super User**: use `user:add` for a limited user.
 - **Seed what the templates read.** Config timestamps (`core.lastAttempt`, `extensions.lastAttempt`) are Unix integers;
   a string 500s the page in `timeAgo()`. Extension entries need `authorEmail` and `naughtyUpdates`, or the templates log

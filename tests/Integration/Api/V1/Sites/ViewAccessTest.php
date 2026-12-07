@@ -52,7 +52,7 @@ class ViewAccessTest extends AbstractApiIntegrationTestCase
 
 		foreach (self::readHandlers() as $name => [$handler])
 		{
-			foreach (['global', 'group', 'owner'] as $viewer)
+			foreach (['viewer', 'allsites-viewer', 'manager', 'selfserve-owner'] as $viewer)
 			{
 				$cases["$name, $viewer"] = [$handler, $viewer];
 			}
@@ -69,47 +69,86 @@ class ViewAccessTest extends AbstractApiIntegrationTestCase
 		$this->assertSame(200, $this->invokeHandler($handler, ['id' => $id])['status']);
 	}
 
-	#[DataProvider('readHandlers')]
-	public function testGroupWithoutViewIsDenied(string $handler): void
+	public static function deniedKinds(): array
 	{
-		$id = $this->loginViewerOfNewSite('group-run-only');
+		$cases = [];
+
+		foreach (self::readHandlers() as $name => [$handler])
+		{
+			foreach (['none-group', 'owner', 'stranger'] as $kind)
+			{
+				$cases["$name, $kind"] = [$handler, $kind];
+			}
+		}
+
+		return $cases;
+	}
+
+	/**
+	 * A group whose role is none gives no access, and neither does owning a site without the Self-serve flag.
+	 */
+	#[DataProvider('deniedKinds')]
+	public function testNoAccessIsDenied(string $handler, string $kind): void
+	{
+		$id = $this->loginViewerOfNewSite($kind);
 
 		$this->assertSame(403, $this->invokeHandler($handler, ['id' => $id])['status']);
 	}
 
-	#[DataProvider('refreshHandlers')]
-	public function testOwnerWithoutViewMayNotRefresh(string $handler): void
+	public static function refreshDenied(): array
 	{
-		$id = $this->loginViewerOfNewSite('owner');
+		$cases = [];
+
+		foreach (self::refreshHandlers() as $name => [$handler])
+		{
+			foreach (['none-group', 'owner', 'stranger'] as $kind)
+			{
+				$cases["$name, $kind"] = [$handler, $kind];
+			}
+		}
+
+		return $cases;
+	}
+
+	#[DataProvider('refreshDenied')]
+	public function testWithoutViewMayNotRefresh(string $handler, string $kind): void
+	{
+		$id = $this->loginViewerOfNewSite($kind);
 
 		$this->assertSame(403, $this->invokeHandler($handler, ['id' => $id])['status']);
 	}
 
-	#[DataProvider('refreshHandlers')]
-	public function testEditOwnOwnerMayRefresh(string $handler): void
+	public static function refreshAllowed(): array
+	{
+		$cases = [];
+
+		foreach (self::refreshHandlers() as $name => [$handler])
+		{
+			foreach (['viewer', 'allsites-viewer', 'manager', 'selfserve-owner'] as $kind)
+			{
+				$cases["$name, $kind"] = [$handler, $kind];
+			}
+		}
+
+		return $cases;
+	}
+
+	#[DataProvider('refreshAllowed')]
+	public function testViewerMayRefresh(string $handler, string $kind): void
 	{
 		$this->stubRefreshTasks();
-		$id = $this->loginViewerOfNewSite('owner-editown');
+		$id = $this->loginViewerOfNewSite($kind);
 
 		$this->assertSame(200, $this->invokeHandler($handler, ['id' => $id])['status']);
 	}
 
-	#[DataProvider('refreshHandlers')]
-	public function testViewerMayRefresh(string $handler): void
+	public static function viewersWithoutManage(): array
 	{
-		$this->stubRefreshTasks();
-		$id = $this->loginViewerOfNewSite('group');
-
-		$this->assertSame(200, $this->invokeHandler($handler, ['id' => $id])['status']);
+		return ['viewer group' => ['viewer'], 'all-sites viewer group' => ['allsites-viewer']];
 	}
 
-	public static function viewersWithoutAdmin(): array
-	{
-		return ['global view' => ['global'], 'group view' => ['group'], 'owner' => ['owner']];
-	}
-
-	#[DataProvider('viewersWithoutAdmin')]
-	public function testSiteSecretsAreRemovedWithoutAdmin(string $viewer): void
+	#[DataProvider('viewersWithoutManage')]
+	public function testSiteSecretsAreRemovedWithoutManage(string $viewer): void
 	{
 		$id       = $this->loginViewerOfNewSite($viewer);
 		$response = $this->invokeHandler(Get::class, ['id' => $id]);
@@ -125,8 +164,8 @@ class ViewAccessTest extends AbstractApiIntegrationTestCase
 		$this->assertSame('1.0.0', $data['config']['extensions']['list']['42']['version']['current']);
 	}
 
-	#[DataProvider('viewersWithoutAdmin')]
-	public function testDownloadKeysAreRemovedWithoutAdmin(string $viewer): void
+	#[DataProvider('viewersWithoutManage')]
+	public function testDownloadKeysAreRemovedWithoutManage(string $viewer): void
 	{
 		$id       = $this->loginViewerOfNewSite($viewer);
 		$response = $this->invokeHandler(ExtensionsList::class, ['id' => $id]);
@@ -142,13 +181,18 @@ class ViewAccessTest extends AbstractApiIntegrationTestCase
 		$this->assertSame(['supported' => true, 'valid' => true], $extension['downloadkey']);
 	}
 
-	public static function administrators(): array
+	public static function managers(): array
 	{
-		return ['super user' => ['super'], 'group admin' => ['group-admin']];
+		return [
+			'super user'       => ['super'],
+			'manager group'    => ['manager'],
+			'all-sites manager' => ['allsites-manager'],
+			'self-serve owner' => ['selfserve-owner'],
+		];
 	}
 
-	#[DataProvider('administrators')]
-	public function testAdministratorsGetEverything(string $viewer): void
+	#[DataProvider('managers')]
+	public function testManagersGetEverything(string $viewer): void
 	{
 		$id = $this->loginViewerOfNewSite($viewer);
 

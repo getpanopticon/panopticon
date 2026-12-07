@@ -32,8 +32,10 @@ class Html extends \Awf\Mvc\DataView\Html
 		$this->setTitle($this->getLanguage()->text('PANOPTICON_EXTENSIONS_TITLE'));
 
 		// Groups map
-		$this->groupMap     = $this->getModel('groups')->getGroupMap();
-		$this->groupColours = $this->getModel('groups')->getGroupColours();
+		// Only the groups of the sites this user can see; a group title must not leak from a site they cannot view
+		$currentUser        = $this->container->userManager->getUser();
+		$this->groupMap     = $this->getModel('groups')->getGroupMap(true, $currentUser);
+		$this->groupColours = $this->getModel('groups')->getGroupColours(true, $currentUser);
 
 		$this->lists = new \stdClass();
 

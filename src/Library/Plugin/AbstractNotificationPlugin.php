@@ -46,7 +46,7 @@ abstract class AbstractNotificationPlugin extends PanopticonPlugin
 	 *
 	 * @param   Registry  $data     The same Registry passed to EmailSendingTrait::enqueueEmail(): keys
 	 *                              include `template`, `language`, `email_variables`,
-	 *                              `email_variables_by_lang`, `permissions`, `recipient_id`, `email_cc`,
+	 *                              `email_variables_by_lang`, `audience`, `recipient_id`, `email_cc`,
 	 *                              `email_groups`, `only_email_groups`.
 	 * @param   int|null  $siteId   The site this notification refers to, or NULL for system-level.
 	 * @param   int[]     $userIds  Pre-resolved recipient user IDs (see RecipientResolver). Plugins

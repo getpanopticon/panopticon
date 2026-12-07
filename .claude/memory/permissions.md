@@ -1,76 +1,142 @@
-# Permissions: what each one means
+# Permissions
 
-Do not change what a privilege means, or what an action needs, without asking the maintainer.
+Do not change who may do what without asking the maintainer. The model below was decided on 2026-12-07 (gh-1131) and
+ships in 2.6.0. Do not reopen a decision here without asking.
 
-This describes what the code does now. Version 2.6.0 replaces this model: see `permissions-2.6.0.md`, and read it before
-any work on permissions which is meant to last past 2.6.0.
+**Why:** 2.5.x had six independent privileges, three of them grantable globally or through a group, plus special rules
+for a site's creator, which made combinations nobody could reason about. Most permission fixes made for 2.6.0 were one
+page, the API or a task deciding differently from another.
 
-**Decided** below means the maintainer confirmed the rule (2026-12-07). **Current** means it is only what the code does
-today: follow it, but do not cite it as intended, and ask when it gets in the way.
+**How to apply:** read this file before writing any privilege check, or any action, button or API route which needs
+one. Ask the policy (see "Checking"); never test group membership or flags by hand.
 
-**Why:** the meanings were never written down, so different pages, the API and tasks each guessed. Actions accepted the
-wrong privilege, Self-Manage worked on other people's sites, users could grant themselves privileges, and the task API
-could reach other sites and server files.
+## The model
 
-**How to apply:** find the action below and use the same check. For an action which is not listed, ask, then add it.
+There are two levels of access to a site: **view** and **manage**. Manage includes view. Access only adds up: no
+denials, no partial grants.
 
-## The privileges
+| Action                                                                           | Superuser | Self-serve | Viewer group | Manager group |
+|----------------------------------------------------------------------------------|-----------|------------|--------------|---------------|
+| Configuration, users, groups, mail templates, logs, all scheduled tasks, update  | yes       |            |              |               |
+| See a site, its extensions and Site Reports; reload its information             | all       | own sites  | group's      | group's       |
+| Edit a site; updates, backups, scans, its scheduled tasks, ext. install, DL keys | all       | own sites  |              | group's       |
+| Delete a site                                                                    | all       | own sites  |              | group's       |
+| Publish or unpublish a site                                                      | all       |            |              | group's       |
+| Add a site                                                                       | yes       | yes        |              |               |
+| Change a site's groups or owner (also through Batch)                             | yes       |            |              |               |
 
-Valid names: `super`, `admin`, `view`, `run`, `addown`, `editown` (prefixed `panopticon.`). There is no `read`.
+- **Superuser** (`panopticon.super`, stored at `$.acl.panopticon.super` in `#__users.parameters`): everything.
+- **Self-serve** (`panopticon.selfserve`, `$.acl.panopticon.selfserve`): may add sites and manage the sites they created
+  (`#__sites.created_by`), except publishing and unpublishing them. "Own sites" needs the flag **and** ownership.
+- **Group role**: `#__groups.role` is `none`, `viewer` or `manager` (`SiteRole`; NULL only until the upgrade migration
+  has run). It applies to members on the sites attached to the group (`$.config.groups` of the site) **or** on every
+  site if the group's `all_sites` is on. A group with role `none` gives no access; it still organises sites, selects
+  email recipients, sets API token limits and MCP tool restrictions, and can be the registration default group.
+- Managers cannot add sites; Viewers cannot do anything but look and reload.
+- The only global privilege flags are `super` and `selfserve`. `tests/Integration/Permissions/AccessMatrix.php` is the
+  single source of truth for who may do what: 73 hand-written rows, user kind x ownership x group role x action. Add a
+  row there when you add an action; never edit a row to make a test pass.
 
-| Privilege | UI name        | Means                                      | Granted                |
-|-----------|----------------|--------------------------------------------|------------------------|
-| `super`   | Superuser      | Everything, including application settings | globally               |
-| `admin`   | Administration | (Re)configuring a site                     | globally or by a group |
-| `view`    | View           | Seeing a site                              | globally or by a group |
-| `run`     | Execute        | Scheduling updates, taking backups, etc.   | globally or by a group |
-| `addown`  | Add Own        | Adding sites, which the user then owns     | globally               |
-| `editown` | Self-Manage    | See below                                  | globally               |
+## Decisions and their reasons (do not "fix" them)
 
-- Only `super` implies other privileges. **`admin` does not include `run`**, nor the other way around.
-- The UI name was "Edit Own" up to 2.5.0. The identifier stays `panopticon.editown`: it is stored in user records and
-  used by CLI scripts and API clients.
-- **Self-Manage** applies only to sites the user created (`created_by`), and only if they hold the privilege. On those sites
-  it allows **editing the site** and includes **`view`** and **`run`**. It does not include `admin`, so no deleting, publishing or
-  unpublishing, also not through the edit form or the site payload of the API. It gives nothing on anyone else's site. (Stored data may grant it through a group; same limits.)
-- Decided: a site's **creator** may always see it, with or without `view`. Otherwise someone with Add Own would have to
-  ask an administrator for View on each site they add, before carrying on. Do not "fix" this.
-  This is reading only (`canReadSite()`): without Self-Manage, reloading its information still takes `view`.
-- Global privileges apply to every site; group privileges only to the sites the group is attached to.
+1. **The role is on the group**, not on each membership. Reason: the upgrade then maps a group's old switches to one
+   role. A client's viewers and managers are two groups, both attached to its sites.
+2. **Only Superusers change a site's groups or owner**, Batch included. Reason: otherwise one manager could lock the
+   other managers out of a site, very likely by accident.
+3. **Self-serve users may delete their sites, but not publish or unpublish them.** Reason: publishing affects server
+   resources; a Superuser who unpublishes a misbehaving site must not be undone by its owner. Deleting lets an owner
+   drop a site they handed over, without a Superuser.
+4. **Creating a site gives no access without the Self-serve flag.** Reason: the intent of the old setups which allowed
+   it is unknowable. This ended the 2.5.x "the creator may always see it" rule; do not bring it back.
+5. **Groups can apply to all sites.** Reason: agency staff who are not the owner can manage every site without becoming
+   Superusers. It is an option of any group, because a group has one role.
+6. **Viewers may reload a site's information.** Reason: not a privileged operation; viewers know when a site changed.
+7. **Managers cannot add sites.** Reason: managing and adding are different jobs; adding makes the server request
+   URLs of the user's choosing.
+8. **Reports are open to everyone who can view the site**, limited to those sites. Reason: a client in a viewer group
+   gets a live picture of the work done. Reports without a site (`default_misc_action`) stay Superuser-only.
+9. **Site emails** go to one audience: Superusers (only if `superuser_site_emails` is on, default on; `.env`
+   `PANOPTICON_SUPERUSER_SITE_EMAILS`), members of Viewer/Manager groups of the site whose `site_emails` is on, and the
+   site's Self-serve owner; plus the explicit email groups and `recipient_id`. A new group's `site_emails` defaults to
+   its role (Manager yes, Viewer and none no); a role-none group never gives emails whatever `site_emails` says.
+   System emails (self-update found, registration awaiting approval) go to all Superusers regardless of the switch.
+   Reason: a self-service service wants only owners emailed and its Superuser not flooded; an agency may want clients
+   emailed. Panopticon cannot know, so each group chooses.
+10. **A group which had only Execute, or only Administration, became a Manager group.** 2.6.0 deliberately has no role
+    which can act on a site without being able to configure it: it made no sense. The documentation says so.
+11. **Edit Own without Add Own got nothing on upgrade**, and Add Own alone got nothing (decisions 4 and 11): a
+    Superuser decides. Making them Self-serve would quietly let them add sites.
+12. **Global Administrators became managers of all sites, not Self-serve** (decision 7). Superusers converted by the
+    migration only lose their old keys; they are not put in the All-sites groups and not made Self-serve.
+13. **The security options which named "Administrators"** (`mfa_admin`, `passkey_login_force_admin`, `pwreset_admin`)
+    mean **Managers**: members of any group whose role is Manager, all-sites groups included. Config keys and `.env`
+    names are unchanged; no config migration was needed.
+14. **Connection Doctor access** (`connection_doctor_access`) is `super`, `manager` (default) or `selfserve`. Stored
+    legacy values keep working when read: `admin` is `manager`, `own` is `selfserve`, anything unknown is `manager`
+    (`AccessPolicy::normaliseConnectionDoctorMode()`). Reason: `config.php` and `.env` files cannot all be rewritten.
 
 ## Checking
 
-- Per site: `$user->authorise('panopticon.<priv>', $site)`. It already handles `super`, groups, and Self-Manage including
-  `view` and `run`; never add `|| editown` next to those checks.
-- `$user->getPrivilege()` only looks at global privileges. Use it alone only when there is no site (e.g. adding one), or
-  when the rule says "global".
-- To read: `$user->canReadSite($site)` (API: `getReadableSite()`).
+- One policy answers both PHP and SQL, so they cannot drift: `Library\Permissions\AccessPolicy`, `$container->accessPolicy`.
+  The `User` wrappers are thin: `isSuperUser()`, `isSelfServe()`, `canAddSites()`, `canViewSite()`, `canManageSite()`,
+  `canPublishSite()`, `canChangeSiteGroupsOrOwner()`, `canManageAnySite()`, `isInManagerGroup()`. Site arguments take a
+  `Site` or an ID. Never write `|| isSelfServe()` next to them.
+- Lists, reports and counters: `AccessPolicy::scopeSites($query, $user, SiteRole::VIEWER|MANAGER, $alias)` (a minimum
+  of NONE is treated as VIEWER). There is no model alias for `#__sites`: pass the alias you used.
+- Email audiences: `AccessPolicy::siteAudienceUserIds()` and `RecipientResolver`; the per-group rule is
+  `Groups::siteEmailsFor()`. `superuserCondition()` / `superuserIds()` match the stored flag as `true`, `1` and `"1"`.
+- ACL tokens in controllers' `$aclChecks` (`ACLTrait`): `super`, `addsites`, `view`, `manage`, `publish`; `manageany`
+  in the menu. `'#'` (any logged-in user) is true only for Superusers; that is on purpose (`ReadOnlyConfigTest`).
+- API and MCP: `getSiteWithPermission($id, 'view'|'manage')` accepts only those two (anything else throws
+  `LogicException`); `getReadableSite()` is view, `getEditableSite()` is manage. The `enabled` flag needs
+  `canPublishSite()` (on Add, only a Superuser may send `enabled: false`); groups need
+  `canChangeSiteGroupsOrOwner()`. A task's `storage` is shown only to Superusers and those who manage its site
+  (`Task::toApiArrayFor()`). Without manage access never return a site's configuration except through
+  `SiteSecretsFilter`.
+- View templates still call the flag `canRun`; it now means `canManageSite()`.
+- An action on a site ID which does not exist is refused by the ACL (`AccessDenied`), even for a Superuser; the AJAX
+  path answers HTTP 500.
+- Checking membership in a Manager group without a site: `isInManagerGroup()` (false for a Superuser in no such group).
 
-## What each action needs
+## Removed names
 
-| Action | Needs | Status | Enforced by |
-|---|---|---|---|
-| Schedule, cancel or reset CMS and extension updates; fix the core update site | `run` | Decided | `ACLTrait`, `Coreupdates`, `Extupdates`, API and MCP |
-| Take a backup, run the file scanner, check core files | `run` | Decided | `ACLTrait`, the integration traits |
-| Scheduled task pages of a site (backups, scans, checksums, summaries) | `run` | Decided | `*tasks` controllers, `SiteTaskGuardTrait` |
-| Add or change a task through the API | `run` | Decided | `Api\V1\Task\Add`, `Modify` |
-| Install extensions | `admin` **or** `run` | Decided | `Extensioninstall`, `Task\ExtensionInstall`, `guardTaskParams()` |
-| Edit a site | `admin`, or Self-Manage | Decided | `Sites::canAddEditOrSave()`, `Api\V1\Site\Modify`, `Site::canEdit()` |
-| Configure a site's automatic updates | as editing | Decided | same |
-| Change a site's groups, Batch | global `admin` | Decided | `Sites::applySave()`, `Sites::batch()`, `Site::restoreGroups()` |
-| Delete a site | `admin`, never through Self-Manage | Decided | `ACLTrait` (`sites` `*` default) |
-| Read tasks through the API or MCP | `run`, like the web pages | Decided | `Api\V1\Task\Get`, `GetList`, MCP |
-| See a task's `storage` (internal state, may hold secrets) | `admin` as well | Current | `Task::toApiArrayFor()` |
-| Which task types non-super users may manage through the API | those confined to their site | Current | `guardTaskType()` |
-| Application settings, users, groups, all tasks, reports, self-update | `super` | Current | `ACLTrait::$aclChecks` |
-| Add a site | global `addown` or `admin` | Current | `ACLTrait`, `Api\V1\Site\Add` |
-| Publish, unpublish a site, by any route | `admin`, never through Self-Manage | Decided | `ACLTrait`, `Sites::applySave()`, `Site::applyApiPayload()` |
-| Delete or relink backups, Admin Tools actions other than a scan | `admin` | Current | `ACLTrait` (`sites` `*` default) |
-| Reload site or extension information | `view`, which Self-Manage includes | Decided | `ACLTrait`, `Api\V1\Site\Refresh` |
-| Read and set download keys, web and API | as editing | Decided | `Sites::dlkey()`, `getEditableSite()` |
-| Read a site's configuration and secrets in the API / MCP | `admin` | Current | `SiteSecretsFilter` |
+`panopticon.view`, `.run`, `.admin`, `.addown`, `.editown` and the methods `User::authorise()`, `User::canReadSite()`,
+`getGroupPrivileges()` and `Groups::setPrivileges()/getPrivileges()` no longer exist. Their data is converted on upgrade.
+`Groups::normalisePrivileges()` remains for the migration alone, which reads the old `#__groups.privileges` column with it;
+nothing else may read that column. `Library\Permissions\RemovedPrivileges` lists the names and their replacements: `User::getPrivilege()`
+returns false for a removed name, for everybody including Superusers, and logs one warning naming the replacement; the
+CLI refuses them with an error. The architecture scan `tests/Unit/Architecture/RemovedPrivilegeNamesTest.php` fails the
+build if code outside its allow-list mentions one; `tests/Integration/Permissions/StaleLegacyDataTest.php` covers old data.
 
-Current: notification emails about a site go to those with `admin` or Self-Manage
-(`Library\Notification\RecipientResolver`).
+**Why:** old names must fail closed, never grant: a script written for 2.5.x which still asks for `panopticon.admin`
+gets "no", not "yes".
 
-Related: `security-self-review.md`, `task-params-authority.md`.
+**How to apply:** never add an alias for an old name. New code that needs a replacement uses the policy, not a flag.
+
+## The upgrade migration
+
+`Library\Permissions\LegacyPermissionsMigration` converts users and groups. It runs on every upgrade route (self-update,
+Docker, CLI) through `Setup::runPostSchemaMigrations(Container)`, is idempotent, and leaves a record in `#__akeeba_common`
+(key `permissions_migration_260`) listing, per user, what they had and what they have now. A clean install has no record.
+It creates "All sites – viewers" and "All sites – managers" (en dash; titles from language strings) only if someone needs
+them. Mapping: `super` stays; `addown`+`editown` become Self-serve; either alone gives nothing; global `view` joins the
+viewers group; global `run`/`admin` join the managers group; a group with `view` only is a viewer, with `run` and/or
+`admin` a manager, with nothing role none. The record drives the dashboard notice for Superusers
+(`ViewTemplates/Main/permissions_upgrade.blade.php`, task `main.dismissPermissionsNotice`, `['super']`, CSRF) which links
+to the wiki page `Permissions-in-Panopticon-2.6.0`; keep that page name.
+
+## Things the code does not say
+
+- AWF's `Privilege::getPrivilege()` **remembers unknown names** and `onBeforeSave()` writes them back to the user's
+  parameters, so reading a removed name would have re-stored it. `Application\UserPrivileges` overrides it: unknown
+  names get the default and are never stored. Do not drop that override.
+- `User::getPrivilege()` is true for every name when the user is a Superuser, unknown names included; only the removed
+  names are false for them too.
+- Tests which commit (the task queue on the CMS-update path) leak rows the transaction rollback cannot undo. A matrix
+  test which can commit must call `AccessFixtures::purgeCommittedAccessFixtures()` from `tearDown()` (it deletes "Access
+  site %" / "Access group %" rows). Tests which swap the Application must restore it in `tearDown()`, or the language
+  leaks into later tests.
+- Web input already strips tags from names and usernames; escaping them in templates is defence in depth, and still
+  required.
+
+Related: `security-self-review.md`, `task-params-authority.md`, `testing.md`.

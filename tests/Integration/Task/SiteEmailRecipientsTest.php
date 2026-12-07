@@ -14,6 +14,7 @@ defined('AKEEBA') || die;
 use Akeeba\Panopticon\Library\Queue\QueueInterface;
 use Akeeba\Panopticon\Library\Queue\QueueItem;
 use Akeeba\Panopticon\Model\Site;
+use Akeeba\Panopticon\Tests\Integration\AccessFixtures;
 use Akeeba\Panopticon\Task\ActionSummaryEmail;
 use Akeeba\Panopticon\Task\JoomlaUpdateDirector;
 use Akeeba\Panopticon\Task\SendMail;
@@ -33,6 +34,10 @@ use Psr\Log\AbstractLogger;
  */
 class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 {
+	use AccessFixtures;
+
+	private mixed $originalSuperuserSiteEmails = null;
+
 	private mixed $originalMailer = null;
 
 	private mixed $originalQueueFactory = null;
@@ -59,6 +64,9 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		// The test runs the sendmail task itself, so it must not also run on enqueueing.
 		$this->originalImmediateEmail = $this->container->appConfig->get('immediate_email', 1);
 		$this->container->appConfig->set('immediate_email', 0);
+
+		$this->originalSuperuserSiteEmails = $this->container->appConfig->get('superuser_site_emails', true);
+		$this->container->appConfig->set('superuser_site_emails', true);
 	}
 
 	protected function tearDown(): void
@@ -67,6 +75,7 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		$this->container['mailer']       = $this->originalMailer;
 		$this->container['queueFactory'] = $this->originalQueueFactory;
 		$this->container->appConfig->set('immediate_email', $this->originalImmediateEmail);
+		$this->container->appConfig->set('superuser_site_emails', $this->originalSuperuserSiteEmails);
 
 		parent::tearDown();
 	}
@@ -81,62 +90,66 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 
 	public function testSuperUserReceivesReportForSiteWithoutGroups(): void
 	{
-		$super = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$site  = $this->createSite(['config' => json_encode(['config' => ['groups' => []]])]);
+		$super = $this->makeAccessUser('super');
+		$site  = $this->makeAccessSite(null);
 
 		$recipients = $this->sendSiteReport((int) $site->getId());
 
 		$this->assertContains($super->getEmail(), $recipients, $this->dumpLog());
 	}
 
-	/**
-	 * @dataProvider groupIdStorageProvider
-	 */
-	public function testReportForGroupedSiteReachesSuperUsersAndGroupAdministrators(bool $asString): void
+	public function testSuperUserDoesNotReceiveSiteEmailsWhenSwitchedOff(): void
 	{
-		$adminGroup = $this->createGroup(['panopticon.view', 'panopticon.admin']);
-		$viewGroup  = $this->createGroup(['panopticon.view']);
-		$cast       = fn(int $id) => $asString ? (string) $id : $id;
+		$super   = $this->makeAccessUser('super');
+		$group   = $this->makeGroup('manager');
+		$manager = $this->makeAccessUser('plain', [$group]);
+		$site    = $this->makeAccessSite(null, [$group]);
 
-		$super  = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$admin  = $this->createUser(['parameters' => ['usergroups' => [$cast($adminGroup)]]]);
-		$viewer = $this->createUser(['parameters' => ['usergroups' => [$cast($viewGroup)]]]);
-		$site   = $this->createSite(
-			['config' => json_encode(['config' => ['groups' => [$cast($adminGroup), $cast($viewGroup)]]])]
-		);
+		$this->container->appConfig->set('superuser_site_emails', false);
 
 		$recipients = $this->sendSiteReport((int) $site->getId());
 
-		$this->assertContains($super->getEmail(), $recipients, 'Super User' . $this->dumpLog());
-		$this->assertContains($admin->getEmail(), $recipients, 'Group administrator' . $this->dumpLog());
-		$this->assertNotContains($viewer->getEmail(), $recipients, 'View-only member' . $this->dumpLog());
+		$this->assertNotContains($super->getEmail(), $recipients, 'Super User' . $this->dumpLog());
+		$this->assertContains($manager->getEmail(), $recipients, 'Manager' . $this->dumpLog());
 	}
 
 	/**
 	 * @dataProvider groupIdStorageProvider
 	 */
-	public function testUpdateSummaryForGroupedSiteReachesSuperUsersAndGroupAdministrators(bool $asString): void
+	public function testReportForGroupedSiteReachesSuperUsersAndManagers(bool $asString): void
 	{
-		$adminGroup = $this->createGroup(['panopticon.view', 'panopticon.admin']);
-		$viewGroup  = $this->createGroup(['panopticon.view']);
+		$adminGroup = $this->makeGroup('manager');
+		$viewGroup  = $this->makeGroup('viewer');
 		$cast       = fn(int $id) => $asString ? (string) $id : $id;
 
-		$super  = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$admin  = $this->createUser(['parameters' => ['usergroups' => [$cast($adminGroup)]]]);
-		$viewer = $this->createUser(['parameters' => ['usergroups' => [$cast($viewGroup)]]]);
-		$site   = $this->createSite(
-			[
-				'config' => json_encode(
-					[
-						'config' => ['groups' => [$cast($adminGroup), $cast($viewGroup)]],
-						'core'   => [
-							'canUpgrade' => true,
-							'current'    => ['version' => '5.0.0'],
-							'latest'     => ['version' => '5.0.1'],
-						],
-					]
-				),
-			]
+		$super  = $this->makeAccessUser('super');
+		$admin  = $this->makeAccessUser('plain', [$cast($adminGroup)]);
+		$viewer = $this->makeAccessUser('plain', [$cast($viewGroup)]);
+		$site   = $this->makeAccessSite(null, [$cast($adminGroup), $cast($viewGroup)]);
+
+		$recipients = $this->sendSiteReport((int) $site->getId());
+
+		$this->assertContains($super->getEmail(), $recipients, 'Super User' . $this->dumpLog());
+		$this->assertContains($admin->getEmail(), $recipients, 'Manager group member' . $this->dumpLog());
+		$this->assertNotContains($viewer->getEmail(), $recipients, 'Viewer group member' . $this->dumpLog());
+	}
+
+	/**
+	 * @dataProvider groupIdStorageProvider
+	 */
+	public function testUpdateSummaryForGroupedSiteReachesSuperUsersAndManagers(bool $asString): void
+	{
+		$adminGroup = $this->makeGroup('manager');
+		$viewGroup  = $this->makeGroup('viewer');
+		$cast       = fn(int $id) => $asString ? (string) $id : $id;
+
+		$super  = $this->makeAccessUser('super');
+		$admin  = $this->makeAccessUser('plain', [$cast($adminGroup)]);
+		$viewer = $this->makeAccessUser('plain', [$cast($viewGroup)]);
+		$site   = $this->makeAccessSite(
+			null,
+			[$cast($adminGroup), $cast($viewGroup)],
+			['core' => ['canUpgrade' => true, 'current' => ['version' => '5.0.0'], 'latest' => ['version' => '5.0.1']]]
 		);
 
 		$recipients = $this->runTaskAndSendMail(
@@ -144,25 +157,19 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		);
 
 		$this->assertContains($super->getEmail(), $recipients, 'Super User' . $this->dumpLog());
-		$this->assertContains($admin->getEmail(), $recipients, 'Group administrator' . $this->dumpLog());
-		$this->assertNotContains($viewer->getEmail(), $recipients, 'View-only member' . $this->dumpLog());
+		$this->assertContains($admin->getEmail(), $recipients, 'Manager group member' . $this->dumpLog());
+		$this->assertNotContains($viewer->getEmail(), $recipients, 'Viewer group member' . $this->dumpLog());
 	}
 
 	public function testUpdateSummaryReachesTheSitesCcAddresses(): void
 	{
-		$super = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$site  = $this->createSite(
+		$super = $this->makeAccessUser('super');
+		$site  = $this->makeAccessSite(
+			null,
+			[],
 			[
-				'config' => json_encode(
-					[
-						'config' => ['core_update' => ['email' => ['cc' => 'John Doe <john@example.test>']]],
-						'core'   => [
-							'canUpgrade' => true,
-							'current'    => ['version' => '5.0.0'],
-							'latest'     => ['version' => '5.0.1'],
-						],
-					]
-				),
+				'config' => ['core_update' => ['email' => ['cc' => 'John Doe <john@example.test>']]],
+				'core'   => ['canUpgrade' => true, 'current' => ['version' => '5.0.0'], 'latest' => ['version' => '5.0.1']],
 			]
 		);
 
@@ -176,11 +183,11 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 
 	public function testReportWithEmailGroupsReachesMembersWithStringGroupIds(): void
 	{
-		$groupId = $this->createGroup(['panopticon.view']);
+		$groupId = $this->makeGroup('none');
 
-		$super  = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$member = $this->createUser(['parameters' => ['usergroups' => [(string) $groupId]]]);
-		$site   = $this->createSite(['config' => json_encode(['config' => ['groups' => [$groupId]]])]);
+		$super  = $this->makeAccessUser('super');
+		$member = $this->makeAccessUser('plain', [(string) $groupId]);
+		$site   = $this->makeAccessSite(null, [$groupId]);
 
 		$recipients = $this->sendSiteReport((int) $site->getId(), ['email_groups' => [$groupId]]);
 
@@ -201,23 +208,14 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 	 */
 	public function testReportsOnlyGoToGroupsOfTheSite(string $taskClass): void
 	{
-		$foreign = $this->createGroup(['panopticon.view']);
+		$foreign = $this->makeGroup('manager');
 
-		$super    = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$outsider = $this->createUser(['parameters' => ['usergroups' => [$foreign]]]);
-		$site     = $this->createSite(
-			[
-				'config' => json_encode(
-					[
-						'config' => ['groups' => []],
-						'core'   => [
-							'canUpgrade' => true,
-							'current'    => ['version' => '5.0.0'],
-							'latest'     => ['version' => '5.0.1'],
-						],
-					]
-				),
-			]
+		$super    = $this->makeAccessUser('super');
+		$outsider = $this->makeAccessUser('plain', [$foreign]);
+		$site     = $this->makeAccessSite(
+			null,
+			[],
+			['core' => ['canUpgrade' => true, 'current' => ['version' => '5.0.0'], 'latest' => ['version' => '5.0.1']]]
 		);
 
 		$recipients = $this->runTaskAndSendMail(
@@ -240,20 +238,21 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 	/**
 	 * @dataProvider notificationProvider
 	 */
-	public function testNotificationReachesEveryoneWhoManagesTheSite(string $senderClass, string $template): void
+	public function testNotificationReachesTheSiteAudience(string $senderClass, string $template): void
 	{
-		$adminGroup = $this->createGroup(['panopticon.view', 'panopticon.admin']);
+		$managerGroup = $this->makeGroup('manager');
+		$viewerGroup  = $this->makeGroup('viewer');
+		$viewerMails  = $this->makeGroup('viewer', false, true);
 
-		$super      = $this->createUser(['parameters' => ['acl.panopticon.super' => 1]]);
-		$admin      = $this->createUser(['parameters' => ['acl.panopticon.admin' => 1]]);
-		$groupAdmin = $this->createUser(['parameters' => ['usergroups' => [$adminGroup]]]);
-		$owner      = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$bystander  = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$siteId     = (int) $this->createSite(
-			[
-				'created_by' => (int) $owner->getId(),
-				'config'     => json_encode(['config' => ['groups' => [$adminGroup]]]),
-			]
+		$super      = $this->makeAccessUser('super');
+		$manager    = $this->makeAccessUser('plain', [$managerGroup]);
+		$viewer     = $this->makeAccessUser('plain', [$viewerGroup]);
+		$viewerMail = $this->makeAccessUser('plain', [$viewerMails]);
+		$owner      = $this->makeAccessUser('selfserve');
+		$bystander  = $this->makeAccessUser('selfserve');
+		$unrelated  = $this->makeAccessUser('plain', [$this->makeGroup('manager')]);
+		$siteId     = (int) $this->makeAccessSite(
+			(int) $owner->getId(), [$managerGroup, $viewerGroup, $viewerMails]
 		)->getId();
 
 		$this->loginAs(0);
@@ -271,10 +270,12 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 		$recipients = $this->sentAddresses();
 
 		$this->assertContains($super->getEmail(), $recipients, 'Super User');
-		$this->assertContains($admin->getEmail(), $recipients, 'Administrator');
-		$this->assertContains($groupAdmin->getEmail(), $recipients, 'Group administrator');
-		$this->assertContains($owner->getEmail(), $recipients, 'Owner with Edit Own');
-		$this->assertNotContains($bystander->getEmail(), $recipients, 'Edit Own on a site of someone else');
+		$this->assertContains($manager->getEmail(), $recipients, 'Manager group member');
+		$this->assertContains($viewerMail->getEmail(), $recipients, 'Viewer group member who receives site emails');
+		$this->assertContains($owner->getEmail(), $recipients, 'Self-serve owner');
+		$this->assertNotContains($viewer->getEmail(), $recipients, 'Viewer group member');
+		$this->assertNotContains($bystander->getEmail(), $recipients, 'Self-serve user on a site of someone else');
+		$this->assertNotContains($unrelated->getEmail(), $recipients, 'Manager of an unrelated group');
 	}
 
 	/**
@@ -319,21 +320,6 @@ class SiteEmailRecipientsTest extends AbstractControllerIntegrationTestCase
 	private function sentAddresses(): array
 	{
 		return array_merge([], ...$this->mailLog->getArrayCopy());
-	}
-
-	private function createGroup(array $privileges): int
-	{
-		$db = $this->container->db;
-		$db->setQuery(
-			$db->getQuery(true)
-				->insert($db->quoteName('#__groups'))
-				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
-				->values(
-					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
-				)
-		)->execute();
-
-		return (int) $db->insertid();
 	}
 
 	private function dumpLog(): string

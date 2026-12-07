@@ -95,7 +95,7 @@ class SelfUpdateFinder extends AbstractCallback
 						'OLD_VERSION' => defined('AKEEBA_PANOPTICON_VERSION')
 							? AKEEBA_PANOPTICON_VERSION : 'dev',
 					],
-					'permissions'     => ['panopticon.super'],
+					'audience'        => 'superusers',
 				]
 			);
 

@@ -104,35 +104,11 @@ class Modify extends AbstractApiHandler
 	}
 
 	/**
-	 * Check whether the given user can modify the given site. Mirrors `Sites::canAddEditOrSave()`.
+	 * Check whether the given user can modify the given site. Same rule as the web interface: manage access.
 	 */
-	private function canModify(\Awf\User\User $user, Site $site): bool
+	private function canModify(\Akeeba\Panopticon\Library\User\User $user, Site $site): bool
 	{
-		if ($user->getId() <= 0)
-		{
-			return false;
-		}
-
-		if ($user->getPrivilege('panopticon.super'))
-		{
-			return true;
-		}
-
-		$canAdmin   = $user->authorise('panopticon.admin', $site);
-		$canEditOwn = $user->authorise('panopticon.editown', $site);
-		$myOwnSite  = (int) $user->getId() === (int) $site->created_by;
-
-		if ($canAdmin)
-		{
-			return true;
-		}
-
-		if ($myOwnSite && $canEditOwn)
-		{
-			return true;
-		}
-
-		return false;
+		return $user->getId() > 0 && $user->canManageSite($site);
 	}
 
 }

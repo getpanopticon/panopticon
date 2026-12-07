@@ -97,15 +97,15 @@ class Sites extends DataController
 
 	    $data['groups_remove'] = $removeGroups;
 
-	    // The `sites => batch` ACL only checks that the user is logged in. A site's groups grant privileges on it, so
-	    // only global administrators may change them (super users have this privilege too).
+	    // The `sites => batch` ACL only checks that the user is logged in. A site's groups grant access to it, so only
+	    // Superusers may change them.
 	    $user = $this->container->userManager->getUser();
 
 	    try
 	    {
 		    $ids = $this->getIDsFromRequest($model, false);
 
-		    if (empty($ids) || !$user->getPrivilege('panopticon.admin'))
+		    if (empty($ids) || !$user->canChangeSiteGroupsOrOwner())
 		    {
 			    throw new RuntimeException(
 				    $this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403
@@ -149,7 +149,7 @@ class Sites extends DataController
 			throw new RuntimeException($this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
 		}
 
-		$this->assertConnectionDoctorAccess();
+		$this->assertConnectionDoctorAccess($site);
 
 		try
 		{
@@ -244,23 +244,16 @@ class Sites extends DataController
 	 * unreachable for a host which is not a working Joomla site. It leaks the same weak error string as everything
 	 * else, not a response body, and gating ordinary Joomla API diagnostics would hurt legitimate use for no gain.
 	 *
+	 * @param   SiteModel|null  $site  The site the Doctor is run on; NULL for a site which is being added
+	 *
 	 * @return  void
 	 * @throws  RuntimeException  If the current user may not use the Connection Doctor.
 	 * @since   1.4.0
 	 */
-	private function assertConnectionDoctorAccess(): void
+	private function assertConnectionDoctorAccess(?SiteModel $site): void
 	{
-		$mode = $this->container->appConfig->get('connection_doctor_access', 'own');
-		$user = $this->container->userManager->getUser();
-
-		// Note: the panopticon.super privilege implies every other privilege; the checks below are explicit anyway.
-		$allowed = match ($mode)
-		{
-			'super' => (bool) $user->getPrivilege('panopticon.super'),
-			'admin' => $user->getPrivilege('panopticon.super') || $user->getPrivilege('panopticon.admin'),
-			// 'own', the default: the canAddEditOrSave() check made by the caller is the entire gate, as before.
-			default => true,
-		};
+		$user    = $this->container->userManager->getUser();
+		$allowed = $this->container->accessPolicy->canUseConnectionDoctor($user, $site);
 
 		if ($allowed)
 		{
@@ -1326,10 +1319,7 @@ class Sites extends DataController
 
 			$user = $this->container->userManager->getUser();
 
-			if (
-				$user->getId() <= 0
-				|| !($user->authorise('panopticon.view', $site) || $user->authorise('panopticon.admin', $site))
-			)
+			if ($user->getId() <= 0 || !$user->canViewSite($site))
 			{
 				return [];
 			}
@@ -1470,8 +1460,8 @@ class Sites extends DataController
 			return false;
 		}
 
-		// To add a site I need one of the super (implied), admin, or addown privileges
-		if (!$user->getPrivilege('panopticon.admin') && !$user->getPrivilege('panopticon.addown'))
+		// To add a site I need to be a Superuser or Self-serve
+		if (!$user->canAddSites())
 		{
 			return false;
 		}
@@ -1483,18 +1473,15 @@ class Sites extends DataController
 	 * Can the current user read (open the overview page of) this site?
 	 *
 	 * The `read` ACL entry is `*`, so the per-site check has to happen here, against the real site. The rule matches
-	 * what the Browse page lists: a Super User, or a user with the `view` privilege on the site (globally or through
-	 * one of the site's groups), or the user who created the site.
-	 *
-	 * Deliberate decision: `editown` alone does NOT grant read access. canAddEditOrSave() lets an owner with
-	 * `editown` edit their own site, but the site's creator can read it anyway (the Browse page lists it), so
-	 * `editown` adds nothing here.
+	 * what the Browse page lists: a Super User, the owner of the site if they have the Self-serve flag, or a member
+	 * of a Viewer or Manager group of the site (or which applies to all sites). Having created the site means
+	 * nothing without the Self-serve flag.
 	 *
 	 * @param   SiteModel  $site  The site to check
 	 *
 	 * @return  bool
 	 */
-	protected function canReadSite(SiteModel $site): bool
+	protected function userMayReadSite(SiteModel $site): bool
 	{
 		$user = $this->container->userManager->getUser();
 
@@ -1503,8 +1490,7 @@ class Sites extends DataController
 			return false;
 		}
 
-		return $user->authorise('panopticon.view', $site)
-		       || (int) $site->created_by === (int) $user->getId();
+		return $user->canViewSite($site);
 	}
 
 	protected function onBeforeRead(): bool
@@ -1517,7 +1503,7 @@ class Sites extends DataController
 			$this->getIDsFromRequest($model, true);
 		}
 
-		if (!$this->canReadSite($model))
+		if (!$this->userMayReadSite($model))
 		{
 			throw new AccessDenied();
 		}
@@ -1746,12 +1732,7 @@ class Sites extends DataController
 			return false;
 		}
 
-		if ($user->getPrivilege('panopticon.super'))
-		{
-			return true;
-		}
-
-		return $user->authorise('panopticon.run', $site);
+		return $user->canManageSite($site);
 	}
 
 	/**
@@ -1778,76 +1759,14 @@ class Sites extends DataController
 			return false;
 		}
 
-		// If I am a superuser I can edit/save any site without any restrictions.
-		if ($user->getPrivilege('panopticon.super'))
+		// A new site: I need to be allowed to add sites
+		if (empty($site->getId()))
 		{
-			return true;
+			return $user->canAddSites();
 		}
 
-		/**
-		 * EXISTING SITE
-		 *
-		 * If I am here, I have an existing site and I want to know if I can view it for editing, or save changes to it.
-		 */
-
-		/**
-		 * To edit/save a site I must either have the admin privilege, or it must be my site and I have the editown
-		 * privilege. Either way, I also need the view privilege to actually be able to see the site to begin with!
-		 */
-		$myOwnSite  = $user->getId() === $site->created_by;
-		$newSite    = $site->created_by === null;
-		$canAdmin   = $user->authorise('panopticon.admin', $site);
-		$canSee     = $user->authorise('panopticon.view', $site);
-		$canAddOwn  = $user->authorise('panopticon.addown', $site);
-		// A new site has no owner yet; it will be mine, so only holding the privilege matters
-		$canEditOwn = $newSite
-			? $user->getPrivilege('panopticon.editown')
-			: $user->authorise('panopticon.editown', $site);
-
-		// If I can admin and see the site with global privileges that's enough for any add or edit.
-		if ($canAdmin && $canSee)
-		{
-			return true;
-		}
-
-		// If it's a new site, or my site, and I can both global admin and edit own (therefore see own) that's enough.
-		if (($newSite || $myOwnSite) && $canAdmin && $canEditOwn)
-		{
-			return true;
-		}
-
-		// If it's a new site (and I don't fall into the cases above) I need add own and edit own
-		if ($newSite && $canAddOwn && $canEditOwn)
-		{
-			return true;
-		}
-
-		// If it's a new site and we haven't caught it above, no good.
-		if ($newSite)
-		{
-			return false;
-		}
-
-		// Editing my own site without global admin or edit own? No good.
-		if ($myOwnSite && !($canAdmin || $canEditOwn))
-		{
-			return false;
-		}
-
-		// Editing someone else's site without global admin? No good.
-		if (!$myOwnSite && !$canAdmin)
-		{
-			return false;
-		}
-
-		// Editing my own existing site, and I already have admin or edit own. I need to be able to see the site.
-		if ($myOwnSite)
-		{
-			return $canSee || $canEditOwn;
-		}
-
-		// Editing someone else's site, and I already have global admin. I need to be able to see the site.
-		return $canSee;
+		// An existing site: I need to manage it
+		return $user->canManageSite($site);
 	}
 
 	/**
@@ -1893,8 +1812,8 @@ class Sites extends DataController
 		}
 
 		$user      = $this->container->userManager->getUser();
-		$canAdmin  = $user->authorise('panopticon.admin', $model);
-		$canAddOwn = $user->authorise('panopticon.addown', $model);
+		$canPublish = $user->canPublishSite($model);
+		$canAssign  = $user->canChangeSiteGroupsOrOwner();
 
 		$id     = $model->getId() ?: 0;
 		$status = true;
@@ -1916,6 +1835,11 @@ class Sites extends DataController
 			$groups = (array) ($config->get('config.groups', []) ?: []);
 			$config->set('config.apiKey', $token);
 
+			// What the site had stored as groups which receive the log files, before the form data is applied
+			$storedLogGroups = array_values(
+				array_filter(\Awf\Utils\ArrayHelper::toInteger((array) ($config->get('config.core_update.email_log_groups', []) ?: [])))
+			);
+
 			// Get the connection-relevant information BEFORE making any changes to the site
 			$currentConnectionInfo = [
 				'url'      => $model->url,
@@ -1930,9 +1854,9 @@ class Sites extends DataController
 			// Handle the "enabled" field
 			$data['enabled'] = in_array(strtolower($data['enabled'] ?? ''), ['on', 'checked', 1, true]);
 
-			// Publishing needs Administration. Everyone else keeps what the site has, and adds published sites. Their
-			// checkbox is disabled, therefore not submitted, so the input says nothing.
-			if (!$canAdmin)
+			// Publishing needs to be a Superuser or Manager of the site. Everyone else keeps what the site has, and adds
+			// published sites. Their checkbox is disabled, therefore not submitted, so the input says nothing.
+			if (!$canPublish)
 			{
 				$data['enabled'] = $id ? (int) $model->enabled : 1;
 			}
@@ -1957,8 +1881,8 @@ class Sites extends DataController
 				}
 			}
 
-			// Handle the group assignments, ONLY if I am a superuser or global admin
-			if ($user->getPrivilege('panopticon.admin'))
+			// Handle the group assignments, ONLY if I am a Superuser
+			if ($canAssign)
 			{
 				$newGroups = $this->input->get('groups', [], 'array');
 				$newGroups = is_array($newGroups) ? $newGroups : [$newGroups];
@@ -1972,25 +1896,16 @@ class Sites extends DataController
 
 			// Handle array config keys that may be absent from POST when empty (multi-select with no selection)
 			$rawEmailLogGroups = $data['config']['config.core_update.email_log_groups'] ?? null;
+			$emailLogGroups    = SiteModel::filterEmailLogGroupsFor($user, $rawEmailLogGroups, $storedLogGroups, $groups);
 
-			if ($rawEmailLogGroups !== null)
-			{
-				$config->set(
-					'config.core_update.email_log_groups',
-					array_values(array_filter(\Awf\Utils\ArrayHelper::toInteger((array) $rawEmailLogGroups)))
-				);
-			}
-			else
-			{
-				// Key absent from POST → user cleared the selection → fall back to global setting
-				$config->set('config.core_update.email_log_groups', null);
-			}
+			// NULL: the key is absent from POST and nothing is kept → user cleared the selection → global setting
+			$config->set('config.core_update.email_log_groups', $emailLogGroups);
 
 			// Apply the config parameters
 			$data['config'] = $config->toString('JSON');
 
-			// If I do not have global admin permissions I must not save incoming ownership information
-			if (!$user->getPrivilege('panopticon.admin'))
+			// If I am not a Superuser I must not save incoming ownership information
+			if (!$canAssign)
 			{
 				unset($data['created_by']);
 				unset($data['created_on']);
@@ -2024,10 +1939,10 @@ class Sites extends DataController
 			$model->check();
 
 			/**
-			 * If the user does not have the admin privilege but is saving the site because of the addown privilege we
-			 * must make sure that the site is in owned by the current user.
+			 * Only a Superuser may hand a site to someone else. A new site added by anyone else is owned by them (the
+			 * model sets the owner to the current user when none is given, and none was).
 			 */
-			if (!$canAdmin && $canAddOwn && ($user->getId() !== $model->created_by))
+			if (!$canAssign && empty($id) && ((int) $user->getId() !== (int) $model->created_by))
 			{
 				throw new RuntimeException($this->getLanguage()->text('AWF_APPLICATION_ERROR_ACCESS_FORBIDDEN'), 403);
 			}

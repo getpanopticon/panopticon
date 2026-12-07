@@ -23,7 +23,7 @@ use Awf\Registry\Registry;
 /**
  * MCP tool: per-site health summary.
  *
- * Mirrors `GET /api/v1/site/:id/status` (same `panopticon.view` or creator ACL), reporting a four-value health status
+ * Mirrors `GET /api/v1/site/:id/status` (same view access), reporting a four-value health status
  * (ok / warning / error / unknown) for each monitored area of the site.
  *
  * @since  2.2.0
