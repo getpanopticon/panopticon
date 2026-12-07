@@ -63,7 +63,7 @@ class Add extends AbstractApiHandler
 			{
 				$this->sendJsonError(
 					403,
-					'You do not have admin permission on the target site.',
+					'You do not have the Execute privilege on the target site.',
 					'auth.forbidden'
 				);
 			}
@@ -135,7 +135,7 @@ class Add extends AbstractApiHandler
 		);
 
 		$this->sendJsonResponse(
-			$model->toApiArray(),
+			$model->toApiArrayFor($user),
 			201,
 			'Task created successfully.'
 		);

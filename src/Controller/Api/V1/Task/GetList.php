@@ -19,7 +19,7 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  * Returns a paginated list of tasks, optionally filtered by site_id, type, and enabled status.
  *
  * ACL: super-user (mirrors the legacy `view=tasks` ACL). When a non-super-user has
- * `panopticon.admin` on a specific site, they may filter by that `site_id` to retrieve the
+ * `panopticon.run` on a specific site, they may filter by that `site_id` to retrieve the
  * tasks scoped to that site.
  *
  * @since  1.4.0
@@ -36,21 +36,21 @@ class GetList extends AbstractApiHandler
 
 		if (!$isSuper)
 		{
-			// Non-super users MUST scope the query to a single site they administer.
+			// Non-super users MUST scope the query to a single site they have Execute on.
 			if ($siteId === null || $siteId <= 0)
 			{
 				$this->sendJsonError(
 					403,
-					'Listing tasks requires super-user privileges; non-super users must filter by an administered site_id.',
+					'Listing tasks requires super-user privileges; non-super users must filter by a site_id they have the Execute privilege on.',
 					'auth.forbidden'
 				);
 			}
 
-			if (!$user->authorise('panopticon.admin', $siteId))
+			if (!$user->authorise('panopticon.run', $siteId))
 			{
 				$this->sendJsonError(
 					403,
-					'You do not have admin permission on this site.',
+					'You do not have the Execute privilege on this site.',
 					'auth.forbidden'
 				);
 			}
@@ -92,7 +92,7 @@ class GetList extends AbstractApiHandler
 		/** @var TaskModel $task */
 		foreach ($items as $task)
 		{
-			$tasks[] = $task->toApiArray();
+			$tasks[] = $task->toApiArrayFor($user);
 		}
 
 		$this->sendJsonResponse(

@@ -7,6 +7,7 @@
 
 namespace Akeeba\Panopticon\Model;
 
+use Akeeba\Panopticon\Library\User\User;
 use Akeeba\Panopticon\Exception\InvalidTaskType;
 use Akeeba\Panopticon\Helper\TaskUtils;
 use Akeeba\Panopticon\Library\Task\AbstractCallback;
@@ -165,6 +166,32 @@ class Task extends DataModel
 			'locked'          => $this->locked,
 			'priority'        => (int) $this->priority,
 		];
+	}
+
+	/**
+	 * The task as the given user may see it through the API and MCP.
+	 *
+	 * The storage is the task's internal state, which the web pages never show. It may hold secrets, such as the password
+	 * of a core update in progress, so it takes Administration on the site.
+	 *
+	 * @param   User  $user  The user reading the task. Whether they may read it at all is the caller's business.
+	 *
+	 * @return  array
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function toApiArrayFor(User $user): array
+	{
+		$data = $this->toApiArray();
+
+		if (
+			!$user->getPrivilege('panopticon.super')
+			&& (empty($this->site_id) || !$user->authorise('panopticon.admin', (int) $this->site_id))
+		)
+		{
+			$data['storage'] = [];
+		}
+
+		return $data;
 	}
 
 	/**

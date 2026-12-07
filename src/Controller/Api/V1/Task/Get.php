@@ -18,7 +18,7 @@ use Akeeba\Panopticon\Library\Enumerations\ApiScope;
  *
  * Returns full details for a single task.
  *
- * ACL: super-user always; OR `panopticon.admin` on the task's site (for site-bound tasks).
+ * ACL: super-user always; OR `panopticon.run` on the task's site (for site-bound tasks).
  *
  * @since  1.4.0
  */
@@ -53,7 +53,7 @@ class Get extends AbstractApiHandler
 		{
 			$siteId = $model->site_id === null ? 0 : (int) $model->site_id;
 
-			if ($siteId <= 0 || !$user->authorise('panopticon.admin', $siteId))
+			if ($siteId <= 0 || !$user->authorise('panopticon.run', $siteId))
 			{
 				$this->sendJsonError(
 					403,
@@ -63,6 +63,6 @@ class Get extends AbstractApiHandler
 			}
 		}
 
-		$this->sendJsonResponse($model->toApiArray());
+		$this->sendJsonResponse($model->toApiArrayFor($user));
 	}
 }

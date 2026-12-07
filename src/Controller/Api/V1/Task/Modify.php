@@ -143,6 +143,6 @@ class Modify extends AbstractApiHandler
 			['fields' => array_keys($updateData)]
 		);
 
-		$this->sendJsonResponse($model->toApiArray());
+		$this->sendJsonResponse($model->toApiArrayFor($user));
 	}
 }

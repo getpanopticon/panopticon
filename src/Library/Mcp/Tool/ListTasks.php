@@ -16,8 +16,8 @@ use Akeeba\Panopticon\Model\Task as TaskModel;
 /**
  * MCP tool: list scheduled tasks.
  *
- * Mirrors `GET /api/v1/tasks`. Super Users can list all tasks; other users must pass a `site_id` they administer
- * (`panopticon.admin`) and only see that site's tasks — exactly as the API enforces.
+ * Mirrors `GET /api/v1/tasks`. Super Users can list all tasks; other users must pass a `site_id` they have Execute on
+ * (`panopticon.run`) and only see that site's tasks — exactly as the API enforces.
  *
  * @since  2.2.0
  */
@@ -31,7 +31,7 @@ class ListTasks extends AbstractTool
 	public function getDescription(): string
 	{
 		return 'List scheduled background tasks (such as updates, backups and scans). Super Users may list all '
-			. 'tasks; other users must provide the ID of a site they administer to list that site\'s tasks.';
+			. 'tasks; other users must provide the ID of a site they have the Execute privilege on to list its tasks.';
 	}
 
 	public function getRequiredScope(): ?ApiScope
@@ -84,13 +84,13 @@ class ListTasks extends AbstractTool
 			if ($site_id === null || $site_id <= 0)
 			{
 				throw new \RuntimeException(
-					'Listing tasks requires Super User privileges; other users must provide a site_id they administer.'
+					'Listing tasks requires Super User privileges; other users must provide a site_id they have the Execute privilege on.'
 				);
 			}
 
-			if (!$user->authorise('panopticon.admin', $site_id))
+			if (!$user->authorise('panopticon.run', $site_id))
 			{
-				throw new \RuntimeException('You do not have admin permission on this site.');
+				throw new \RuntimeException('You do not have the Execute privilege on this site.');
 			}
 		}
 
@@ -126,7 +126,7 @@ class ListTasks extends AbstractTool
 		/** @var TaskModel $task */
 		foreach ($items as $task)
 		{
-			$tasks[] = $task->toApiArray();
+			$tasks[] = $task->toApiArrayFor($user);
 		}
 
 		return [

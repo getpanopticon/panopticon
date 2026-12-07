@@ -16,7 +16,7 @@ use Akeeba\Panopticon\Model\Task as TaskModel;
 /**
  * MCP tool: get a single scheduled task by ID.
  *
- * Mirrors `GET /api/v1/task/:id`: Super Users always; otherwise `panopticon.admin` on the task's site.
+ * Mirrors `GET /api/v1/task/:id`: Super Users always; otherwise `panopticon.run` on the task's site.
  *
  * @since  2.2.0
  */
@@ -77,12 +77,12 @@ class GetTask extends AbstractTool
 		{
 			$siteId = $model->site_id === null ? 0 : (int) $model->site_id;
 
-			if ($siteId <= 0 || !$user->authorise('panopticon.admin', $siteId))
+			if ($siteId <= 0 || !$user->authorise('panopticon.run', $siteId))
 			{
 				throw new \RuntimeException('You do not have permission to view this task.');
 			}
 		}
 
-		return $model->toApiArray();
+		return $model->toApiArrayFor($user);
 	}
 }
