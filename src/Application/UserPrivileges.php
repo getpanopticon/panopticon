@@ -23,6 +23,7 @@ class UserPrivileges extends Privilege
 			'view'    => false,
 			'addown'  => false,
 			'editown' => false,
+			'selfserve' => false,
 		];
 	}
 

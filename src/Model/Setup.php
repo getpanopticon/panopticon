@@ -422,9 +422,6 @@ class Setup extends Model
 		$user->bind($data);
 		$user->setPassword($params['user.password']);
 		$user->setPrivilege('panopticon.super', true);
-		$user->setPrivilege('panopticon.admin', true);
-		$user->setPrivilege('panopticon.run', true);
-		$user->setPrivilege('panopticon.view', true);
 
 		$user->getParameters()->set('consent.tos', true);
 		$user->getParameters()->set('consent.timestamp', time());

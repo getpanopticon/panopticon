@@ -51,6 +51,28 @@ class User extends \Awf\User\User implements ContainerAwareInterface
 		return $result;
 	}
 
+	/**
+	 * Is this user a Superuser?
+	 *
+	 * @return  bool
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function isSuperUser(): bool
+	{
+		return (bool) $this->getPrivilege('panopticon.super');
+	}
+
+	/**
+	 * Does this user have the Self-serve flag? Being a Superuser does not imply it.
+	 *
+	 * @return  bool
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function isSelfServe(): bool
+	{
+		return (bool) parent::getPrivilege('panopticon.selfserve');
+	}
+
 	public function authorise(string $privilege, int|Site $site): bool
 	{
 		// Self-Manage never applies by itself: only to the sites I created. See .claude/memory/permissions.md

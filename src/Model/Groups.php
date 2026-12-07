@@ -9,6 +9,7 @@ namespace Akeeba\Panopticon\Model;
 
 defined('AKEEBA') || die;
 
+use Akeeba\Panopticon\Library\Permissions\SiteRole;
 use Awf\Container\Container;
 use Awf\Mvc\DataModel;
 use Awf\Utils\ArrayHelper;
@@ -21,6 +22,9 @@ use Awf\Utils\ArrayHelper;
  * @property string      $privileges            JSON-encoded list of privileges
  * @property int|null    $api_token_limit       Per-group API token limit override; NULL uses the global default.
  * @property string|null $mcp_disallowed_tools  JSON-encoded list of MCP tool names this group is denied access to.
+ * @property string|null $role                 Role on the sites the group applies to: none, viewer, manager. NULL until converted.
+ * @property int         $all_sites             1 if the group counts as attached to every site.
+ * @property int|null    $site_emails           1 if members receive site emails; NULL means the role's default.
  */
 class Groups extends DataModel
 {
@@ -66,7 +70,97 @@ class Groups extends DataModel
 
 		$this->colour = $this->getContainer()->helper->colour->sanitise($this->colour);
 
+		$role = $this->getRole();
+
+		$this->role        = $role->value;
+		$this->all_sites   = empty($this->all_sites) ? 0 : 1;
+		$this->site_emails = $this->site_emails === null || $this->site_emails === ''
+			? ($role->defaultSiteEmails() ? 1 : 0)
+			: (empty($this->site_emails) ? 0 : 1);
+
 		return $this;
+	}
+
+	/**
+	 * Get the role this group gives its members on the sites it applies to.
+	 *
+	 * @return  SiteRole  NULL, empty or unknown stored values are `none`.
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function getRole(): SiteRole
+	{
+		return SiteRole::fromStored($this->role);
+	}
+
+	/**
+	 * Set the role of the group. A string which is not a known role becomes `none`.
+	 *
+	 * @param   SiteRole|string  $role
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function setRole(SiteRole|string $role): void
+	{
+		$this->role = ($role instanceof SiteRole ? $role : SiteRole::fromStored($role))->value;
+	}
+
+	/**
+	 * Does the group count as attached to every site, current and future?
+	 *
+	 * @return  bool
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function appliesToAllSites(): bool
+	{
+		return !empty($this->all_sites);
+	}
+
+	/**
+	 * @param   bool  $allSites
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function setAppliesToAllSites(bool $allSites): void
+	{
+		$this->all_sites = $allSites ? 1 : 0;
+	}
+
+	/**
+	 * Do the members of this group receive site notification emails?
+	 *
+	 * Never for a group whose role is `none`. Otherwise the stored value, or the role's default when it is NULL.
+	 *
+	 * @return  bool
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function receivesSiteEmails(): bool
+	{
+		$role = $this->getRole();
+
+		if ($role === SiteRole::NONE)
+		{
+			return false;
+		}
+
+		if ($this->site_emails === null || $this->site_emails === '')
+		{
+			return $role->defaultSiteEmails();
+		}
+
+		return !empty($this->site_emails);
+	}
+
+	/**
+	 * @param   bool|null  $receives  NULL means the role's default.
+	 *
+	 * @return  void
+	 * @since   __DEPLOY_VERSION__
+	 */
+	public function setReceivesSiteEmails(?bool $receives): void
+	{
+		$this->site_emails = $receives === null ? null : ($receives ? 1 : 0);
 	}
 
 	public function getPrivileges(): array
@@ -169,6 +263,12 @@ class Groups extends DataModel
 		$this->mcp_disallowed_tools = empty($tools) ? null : json_encode($tools);
 	}
 
+	/**
+	 * @param   string[]  $privileges
+	 *
+	 * @return  void
+	 * @deprecated 2.6.0 Removed in step 11 of gh-1131; use setRole()
+	 */
 	public function setPrivileges(array $privileges): void
 	{
 		// array_filter() preserves keys, so array_values() has to come last, otherwise we'd store a JSON object.
@@ -180,6 +280,9 @@ class Groups extends DataModel
 		);
 
 		$this->privileges = json_encode($privileges);
+
+		// Transitional: keep the role in step with the legacy privileges.
+		$this->setRole(SiteRole::fromLegacyPrivileges($privileges));
 	}
 
 	/**
