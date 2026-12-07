@@ -4,6 +4,7 @@ Akeeba Panopticon 2.6.0
 ! Upgraded to Guzzle 8: user_code making HTTP requests may need changes; HTTPS now needs TLS 1.2+
 ! Upgraded to PHPMailer 7 (security fixes): user_code or plugins which extend or inspect the mailer may need changes
 ! Scheduling updates, backups, scans and scheduled tasks needs Execute; Administration alone no longer does
+! Ever deleted a user group? Check each user's groups; the user edit page may have saved wrong ones [gh-1130]
 + Joomla! extension updates show their security level; security releases turn the updates badge red [gh-1120]
 + Security update override: auto-install Joomla! extension updates at or above a chosen security level [gh-1120]
 + "Security Update Found" email and push notification for Joomla! extension security releases [gh-1120]
@@ -21,6 +22,7 @@ Akeeba Panopticon 2.6.0
 # [HIGH] Domain name expiry warning emails failed with an error, yet the site was marked as already emailed [gh-1119]
 # [HIGH] Uptime monitor: sites with a search string were always reported as down [gh-1127]
 # [HIGH] Reports and other site emails never reached the site group's Administrators on MariaDB [gh-1130]
+# [HIGH] After deleting a user group, editing users saved the wrong groups, giving wrong privileges [gh-1130]
 # [HIGH] Site up/down and core update emails only reached Super Users, not others who manage the site
 # [HIGH] Self-Manage let users manage scheduled reports, backups and scans of sites they did not create
 # [HIGH] Managing one site's schedules allowed deleting or changing any scheduled task, even system ones

@@ -131,11 +131,12 @@ JS;
                             @lang('PANOPTICON_USERS_LBL_FIELD_GROUPS')
                         </label>
                         <div class="col-sm-9">
+                            {{-- Use +, not array_merge(): the latter renumbers the keys, which are the group IDs --}}
                             {{ $this->container->html->select->genericList(
-                                data: array_merge([(object) [
+                                data: [(object) [
                                     'value' => '',
                                     'text' => $this->getLanguage()->text('PANOPTICON_SITES_LBL_GROUPS_PLACEHOLDER')
-                                ]], $this->getModel()->getGroupsForSelect()),
+                                ]] + $this->getModel()->getGroupsForSelect(),
                                 name: 'groups[]',
                                 attribs: [
                                     'class' => 'form-select js-choice',
