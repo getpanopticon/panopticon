@@ -32,11 +32,14 @@ class SiteTaskOwnershipTest extends AbstractControllerIntegrationTestCase
 	{
 		parent::setUp();
 
-		$me   = $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]]);
-		$them = $this->createUser();
+		// I may manage scheduled tasks on my site, so only the task IDs can be what gets refused
+		$group = $this->createGroup(['panopticon.run']);
+		$me    = $this->createUser(['parameters' => ['usergroups' => [$group]]]);
 
-		$this->mySite    = (int) $this->createSite(['created_by' => (int) $me->getId()])->getId();
-		$this->theirSite = (int) $this->createSite(['created_by' => (int) $them->getId()])->getId();
+		$this->mySite    = (int) $this->createSite(
+			['config' => json_encode(['config' => ['groups' => [$group]]])]
+		)->getId();
+		$this->theirSite = (int) $this->createSite()->getId();
 
 		$this->loginAs((int) $me->getId());
 	}
@@ -169,6 +172,21 @@ class SiteTaskOwnershipTest extends AbstractControllerIntegrationTestCase
 				$db->quoteName('site_id') . ' = ' . $siteId
 			)
 		)->loadResult();
+	}
+
+	private function createGroup(array $privileges): int
+	{
+		$db = $this->container->db;
+		$db->setQuery(
+			$db->getQuery(true)
+				->insert($db->quoteName('#__groups'))
+				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
+				->values(
+					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
+				)
+		)->execute();
+
+		return (int) $db->insertid();
 	}
 
 	private function createTask(?int $siteId, string $type): int

@@ -41,13 +41,7 @@ trait CoreChecksumsIntegrationTrait
 
 		$model->findOrFail($id);
 
-		$canEditMine = $user->getId() == $model->created_by && $user->getPrivilege('panopticon.editown');
-
-		if (
-			!$user->authorise('panopticon.run', $model)
-			&& !$user->authorise('panopticon.admin', $model)
-			&& !$canEditMine
-		)
+		if (!$user->authorise('panopticon.run', $model))
 		{
 			return false;
 		}

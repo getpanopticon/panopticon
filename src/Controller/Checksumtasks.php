@@ -71,10 +71,7 @@ class Checksumtasks extends DataController
 
 		$user = $this->getContainer()->userManager->getUser();
 
-		if (
-			!$user->authorise('panopticon.admin', $this->site)
-			&& !$user->authorise('panopticon.editown', $this->site)
-		)
+		if (!$user->authorise('panopticon.run', $this->site))
 		{
 			throw new AccessDenied();
 		}

@@ -1755,8 +1755,7 @@ class Sites extends DataController
 			return true;
 		}
 
-		return $user->authorise('panopticon.admin', $site)
-		       || $user->authorise('panopticon.run', $site);
+		return $user->authorise('panopticon.run', $site);
 	}
 
 	/**

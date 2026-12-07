@@ -195,6 +195,13 @@ trait ACLTrait
 			'schedulejoomlaupdate'               => ['run'],
 			'clearupdatescheduleerror'           => ['run'],
 			'clearextensionupdatesscheduleerror' => ['run'],
+			'unschedulejoomlaupdate'             => ['run'],
+			'schedulewordpressupdate'            => ['run'],
+			'unschedulewordpressupdate'          => ['run'],
+			'resetextensionupdate'               => ['run'],
+			'akeebabackupenqueue'                => ['run'],
+			'admintoolsenqueue'                  => ['run'],
+			'corechecksumsenqueue'               => ['run'],
 			// The extension/plugin update scheduling tasks identify the target site via `site_id`, not
 			// `id` (which holds an extension id / plugin slug), so the per-site ACL check below (keyed on
 			// `id`) would authorise the wrong object. Authority for these is enforced in-controller by

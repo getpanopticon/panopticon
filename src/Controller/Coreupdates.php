@@ -89,11 +89,8 @@ class Coreupdates extends DataController
 				continue;
 			}
 
-			// You can only schedule updates if you have the admin or editown privilege on the site
-			$haveGlobalPrivilege = $user->authorise('panopticon.admin', $site);
-			$canEditOwn          = $user->authorise('panopticon.editown', $site) && $site->created_by == $user->getId();
-
-			if (!$haveGlobalPrivilege && !$canEditOwn)
+			// You can only schedule updates if you have the Execute privilege on the site
+			if (!$user->authorise('panopticon.run', $site))
 			{
 				continue;
 			}
@@ -167,11 +164,8 @@ class Coreupdates extends DataController
 				continue;
 			}
 
-			// You can only cancel updates if you have the admin or editown privilege on the site
-			$haveGlobalPrivilege = $user->authorise('panopticon.admin', $site);
-			$canEditOwn          = $user->authorise('panopticon.editown', $site) && $site->created_by == $user->getId();
-
-			if (!$haveGlobalPrivilege && !$canEditOwn)
+			// You can only cancel updates if you have the Execute privilege on the site
+			if (!$user->authorise('panopticon.run', $site))
 			{
 				continue;
 			}

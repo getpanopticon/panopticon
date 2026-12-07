@@ -157,11 +157,13 @@ $logCategoryMap = [
 
         {{-- Actions --}}
         <div class="d-flex flex-row flex-wrap gap-2 mt-3">
-            <a href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&force=1&%s=1', $this->item->id, $token))"
-               class="btn btn-primary" role="button">
-                <span class="fa fa-rotate" aria-hidden="true"></span>
-                @lang('PANOPTICON_SITES_LBL_UPDATE_DOCTOR_RESCHEDULE')
-            </a>
+            @if ($this->canRun)
+                <a href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&force=1&%s=1', $this->item->id, $token))"
+                   class="btn btn-primary" role="button">
+                    <span class="fa fa-rotate" aria-hidden="true"></span>
+                    @lang('PANOPTICON_SITES_LBL_UPDATE_DOCTOR_RESCHEDULE')
+                </a>
+            @endif
 
             @if (!$results->logMissing)
                 <a href="@route(sprintf('index.php?view=log&task=read&logfile=%s', urlencode($results->logFileName)))"

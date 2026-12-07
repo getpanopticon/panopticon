@@ -1,0 +1,389 @@
+<?php
+/**
+ * @package   panopticon
+ * @copyright Copyright (c)2023-2026 Nicholas K. Dionysopoulos / Akeeba Ltd
+ * @license   https://www.gnu.org/licenses/agpl-3.0.txt GNU Affero General Public License, version 3 or later
+ */
+
+declare(strict_types=1);
+
+namespace Akeeba\Panopticon\Tests\Integration\Controller;
+
+defined('AKEEBA') || die;
+
+use Akeeba\Panopticon\Controller\Actionsummarytasks;
+use Akeeba\Panopticon\Controller\Backuptasks;
+use Akeeba\Panopticon\Controller\Checksumtasks;
+use Akeeba\Panopticon\Controller\Coreupdates;
+use Akeeba\Panopticon\Controller\Extupdates;
+use Akeeba\Panopticon\Controller\Scannertasks;
+use Akeeba\Panopticon\Controller\Sites;
+use Akeeba\Panopticon\Controller\Updatesummarytasks;
+use Akeeba\Panopticon\Exception\AccessDenied;
+use Akeeba\Panopticon\Library\Queue\QueueInterface;
+use Akeeba\Panopticon\Library\Queue\QueueItem;
+use Akeeba\Panopticon\View\Sites\Html;
+
+/**
+ * Scheduling updates, taking backups, running scans and managing a site's scheduled tasks needs the Execute (`run`)
+ * privilege on that site. Neither Administration nor Edit Own stand in for it.
+ */
+class ExecutePrivilegeTest extends AbstractControllerIntegrationTestCase
+{
+	private int $runner;
+
+	private int $administrator;
+
+	private int $owner;
+
+	private int $runGroup;
+
+	private int $adminGroup;
+
+	protected function setUp(): void
+	{
+		parent::setUp();
+
+		$this->runGroup      = $this->createGroup(['panopticon.view', 'panopticon.run']);
+		$this->adminGroup    = $this->createGroup(['panopticon.view', 'panopticon.admin']);
+		$this->runner        = (int) $this->createUser(['parameters' => ['usergroups' => [$this->runGroup]]])->getId();
+		$this->administrator = (int) $this->createUser(['parameters' => ['usergroups' => [$this->adminGroup]]])->getId();
+		$this->owner         = (int) $this->createUser(['parameters' => ['acl.panopticon.editown' => 1]])->getId();
+	}
+
+	public static function siteTaskProvider(): array
+	{
+		$tasks = [
+			'scheduleJoomlaUpdate', 'unscheduleJoomlaUpdate', 'scheduleWordPressUpdate', 'unscheduleWordPressUpdate',
+			'clearUpdateScheduleError', 'clearExtensionUpdatesScheduleError', 'resetExtensionUpdate',
+			'fixJoomlaCoreUpdateSite', 'akeebaBackupEnqueue', 'adminToolsEnqueue', 'coreChecksumsEnqueue',
+		];
+
+		return array_combine($tasks, array_map(fn($t) => [$t], $tasks));
+	}
+
+	/**
+	 * @dataProvider siteTaskProvider
+	 */
+	public function testSiteActionsNeedExecute(string $task): void
+	{
+		$siteId = $this->site();
+		$input  = ['view' => 'sites', 'id' => $siteId];
+
+		$this->loginAs($this->runner);
+		$this->runAclCheck(Sites::class, $task, $input);
+
+		foreach (['Administration' => $this->administrator, 'Edit Own' => $this->owner] as $who => $userId)
+		{
+			$this->loginAs($userId);
+
+			try
+			{
+				$this->runAclCheck(Sites::class, $task, $input);
+				$this->fail("$who must not be enough");
+			}
+			catch (AccessDenied)
+			{
+				$this->addToAssertionCount(1);
+			}
+		}
+	}
+
+	public function testSchedulingAnExtensionUpdateNeedsExecute(): void
+	{
+		$siteId = $this->site();
+		$method = new \ReflectionMethod(Sites::class, 'canScheduleUpdateForSite');
+		$method->setAccessible(true);
+
+		foreach ([[$this->runner, true], [$this->administrator, false], [$this->owner, false]] as [$userId, $expected])
+		{
+			$this->loginAs($userId);
+			$site = $this->container->mvcFactory->makeTempModel('Site');
+			$site->findOrFail($siteId);
+
+			$this->assertSame($expected, $method->invoke(new Sites($this->container), $site), "User $userId");
+		}
+	}
+
+	public static function scheduleControllerProvider(): array
+	{
+		return [
+			'Scheduled Action Summary' => [Actionsummarytasks::class, 'actionsummaryemail'],
+			'Scheduled Update Summary' => [Updatesummarytasks::class, 'updatesummaryemail'],
+			'Backup schedules'         => [Backuptasks::class, 'akeebabackup'],
+			'File scanner schedules'   => [Scannertasks::class, 'filescanner'],
+			'Core checksum schedules'  => [Checksumtasks::class, 'corechecksums'],
+		];
+	}
+
+	/**
+	 * @dataProvider scheduleControllerProvider
+	 */
+	public function testScheduledTaskPagesNeedExecute(string $controller, string $type): void
+	{
+		$siteId = $this->site();
+		$taskId = $this->createTask($siteId, $type);
+		$input  = [
+			'view'    => strtolower(substr(strrchr($controller, '\\'), 1)),
+			'site_id' => $siteId,
+			'id'      => $taskId,
+		];
+
+		foreach ([$this->administrator, $this->owner] as $userId)
+		{
+			$this->loginAs($userId);
+
+			try
+			{
+				$this->dispatch($controller, 'remove', $input);
+				$this->fail('Access must be denied');
+			}
+			catch (AccessDenied)
+			{
+				$this->assertRowCount('#__tasks', $taskId, 1);
+			}
+		}
+
+		$this->loginAs($this->runner);
+		$this->dispatch($controller, 'remove', $input);
+
+		$this->assertRowCount('#__tasks', $taskId, 0);
+	}
+
+	public static function cmsProvider(): array
+	{
+		return ['Joomla' => ['joomla', 'joomlaupdate'], 'WordPress' => ['wordpress', 'wordpressupdate']];
+	}
+
+	/**
+	 * @dataProvider cmsProvider
+	 */
+	public function testCoreUpdatesPageNeedsExecute(string $cmsType, string $taskType): void
+	{
+		$siteId = $this->site(['cmsType' => $cmsType]);
+		$input  = ['view' => 'coreupdates', 'eid' => [$siteId]];
+
+		foreach ([$this->administrator, $this->owner] as $userId)
+		{
+			$this->loginAs($userId);
+			$this->dispatch(Coreupdates::class, 'scheduledUpdates', $input);
+		}
+
+		$this->assertSame(0, $this->countTasks($siteId, $taskType));
+
+		$this->loginAs($this->runner);
+		$this->dispatch(Coreupdates::class, 'scheduledUpdates', $input);
+
+		$this->assertSame(1, $this->countTasks($siteId, $taskType));
+	}
+
+	public function testCancellingCoreUpdatesNeedsExecute(): void
+	{
+		$siteId = $this->site(['cmsType' => 'joomla']);
+		$input  = ['view' => 'coreupdates', 'eid' => [$siteId]];
+
+		$this->loginAs($this->runner);
+		$this->dispatch(Coreupdates::class, 'scheduledUpdates', $input);
+
+		$this->loginAs($this->administrator);
+		$this->dispatch(Coreupdates::class, 'cancelUpdates', $input);
+		$this->assertSame(1, $this->countTasks($siteId, 'joomlaupdate', true), 'Still scheduled');
+
+		$this->loginAs($this->runner);
+		$this->dispatch(Coreupdates::class, 'cancelUpdates', $input);
+		$this->assertSame(0, $this->countTasks($siteId, 'joomlaupdate', true), 'Cancelled');
+	}
+
+	public function testExtensionUpdatesPageNeedsExecute(): void
+	{
+		$siteId = $this->site(['cmsType' => 'joomla']);
+		$input  = ['view' => 'extupdates', 'eid' => [$siteId . '_123']];
+		$real   = $this->container->queueFactory;
+
+		// The real queue commits, which would defeat the test's rollback
+		unset($this->container['queueFactory']);
+		$this->container['queueFactory'] = $this->makeInMemoryQueueFactory();
+
+		try
+		{
+			foreach ([$this->administrator, $this->owner] as $userId)
+			{
+				$this->loginAs($userId);
+				$this->dispatch(Extupdates::class, 'update', $input);
+			}
+
+			$this->assertSame(0, $this->countTasks($siteId, 'extensionsupdate'));
+
+			$this->loginAs($this->runner);
+			$this->dispatch(Extupdates::class, 'update', $input);
+
+			$this->assertSame(1, $this->countTasks($siteId, 'extensionsupdate'));
+		}
+		finally
+		{
+			unset($this->container['queueFactory']);
+			$this->container['queueFactory'] = $real;
+		}
+	}
+
+	public function testButtonsAreShownToThoseWithExecuteOnly(): void
+	{
+		$siteId  = $this->site(
+			[
+				'cmsType' => 'joomla',
+				'core'    => [
+					'canUpgrade' => true,
+					'current'    => ['version' => '5.0.0'],
+					'latest'     => ['version' => '5.0.1'],
+				],
+			]
+		);
+		$markers = [
+			'task=scheduleJoomlaUpdate', 'task=coreChecksumsEnqueue', 'view=checksumtasks', 'view=backuptasks',
+			'akeebaBackupTakeButton',
+		];
+
+		$this->loginAs($this->runner);
+		$html = $this->renderSiteSections($siteId);
+
+		foreach ($markers as $marker)
+		{
+			$this->assertStringContainsString($marker, $html, 'Execute');
+		}
+
+		$this->loginAs($this->administrator);
+		$html = $this->renderSiteSections($siteId);
+
+		foreach ($markers as $marker)
+		{
+			$this->assertStringNotContainsString($marker, $html, 'Administration only');
+		}
+	}
+
+	/**
+	 * Render the sections of the site page which offer actions, as if Akeeba Backup were connected.
+	 */
+	private function renderSiteSections(int $siteId): string
+	{
+		$site = $this->container->mvcFactory->makeTempModel('Site');
+		$site->findOrFail($siteId);
+
+		$view = new Html($this->container);
+		$view->setDefaultModel($site);
+
+		set_error_handler(fn() => true, E_WARNING | E_NOTICE | E_DEPRECATED);
+
+		try
+		{
+			$view->prepareSiteReadData();
+
+			(new \ReflectionProperty($view, 'backupRecords'))->setValue($view, []);
+			(new \ReflectionProperty($view, 'backupProfiles'))->setValue($view, []);
+
+			return $view->loadAnyTemplate('Sites/item_joomlaupdate')
+			       . $view->loadAnyTemplate('Sites/item_corechecksums')
+			       . $view->loadAnyTemplate('Sites/item_backup');
+		}
+		finally
+		{
+			restore_error_handler();
+		}
+	}
+
+	/**
+	 * A site both groups have privileges on, created by the Edit Own user.
+	 */
+	private function site(array $config = []): int
+	{
+		$config['config']['groups'] = [$this->runGroup, $this->adminGroup];
+
+		return (int) $this->createSite(
+			['created_by' => $this->owner, 'config' => json_encode($config)]
+		)->getId();
+	}
+
+	private function createTask(int $siteId, string $type): int
+	{
+		$db   = $this->container->db;
+		$task = (object) [
+			'site_id'         => $siteId,
+			'type'            => $type,
+			'params'          => '{}',
+			'cron_expression' => '0 0 * * *',
+			'enabled'         => 0,
+			'last_exit_code'  => 0,
+		];
+		$db->insertObject('#__tasks', $task);
+
+		return (int) $db->insertid();
+	}
+
+	private function countTasks(int $siteId, string $type, bool $enabledOnly = false): int
+	{
+		$db    = $this->container->db;
+		$query = $db->getQuery(true)
+			->select('COUNT(*)')
+			->from($db->quoteName('#__tasks'))
+			->where($db->quoteName('site_id') . ' = ' . $siteId)
+			->where($db->quoteName('type') . ' = ' . $db->quote($type));
+
+		if ($enabledOnly)
+		{
+			$query->where($db->quoteName('enabled') . ' = 1');
+		}
+
+		return (int) $db->setQuery($query)->loadResult();
+	}
+
+	private function createGroup(array $privileges): int
+	{
+		$db = $this->container->db;
+		$db->setQuery(
+			$db->getQuery(true)
+				->insert($db->quoteName('#__groups'))
+				->columns([$db->quoteName('title'), $db->quoteName('privileges')])
+				->values(
+					$db->quote('Group ' . bin2hex(random_bytes(4))) . ', ' . $db->quote(json_encode($privileges))
+				)
+		)->execute();
+
+		return (int) $db->insertid();
+	}
+
+	private function makeInMemoryQueueFactory(): object
+	{
+		return new class {
+			public function makeQueue(string $queueIdentifier): QueueInterface
+			{
+				return new class implements QueueInterface {
+					private array $items = [];
+
+					public function push(QueueItem $item, \DateTime|int|string|null $time = null): void
+					{
+						$this->items[] = $item;
+					}
+
+					public function pop(): ?QueueItem
+					{
+						return array_shift($this->items);
+					}
+
+					public function clear(array $conditions = []): void
+					{
+						$this->items = [];
+					}
+
+					public function countByCondition(array $conditions = []): int
+					{
+						return count($this->items);
+					}
+
+					public function count(): int
+					{
+						return count($this->items);
+					}
+				};
+			}
+		};
+	}
+}

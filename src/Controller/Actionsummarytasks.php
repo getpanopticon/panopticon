@@ -64,7 +64,7 @@ class Actionsummarytasks extends DataController
 		// First, do the standard ACL check
 		$this->aclCheck($task);
 
-		// In all cases we need a site_id in the request and ensure the current user has admin privileges on the site
+		// In all cases we need a site_id in the request and ensure the current user has the Execute privilege on the site
 		$siteId = $this->input->getInt('site_id', null);
 		/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 		$this->site = $this->getModel('Site');
@@ -80,10 +80,7 @@ class Actionsummarytasks extends DataController
 
 		$user = $this->getContainer()->userManager->getUser();
 
-		if (
-			!$user->authorise('panopticon.admin', $this->site)
-			&& !$user->authorise('panopticon.editown', $this->site)
-		)
+		if (!$user->authorise('panopticon.run', $this->site))
 		{
 			throw new AccessDenied();
 		}

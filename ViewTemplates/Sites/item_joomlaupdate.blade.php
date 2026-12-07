@@ -117,11 +117,13 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
             @endif
             @lang('PANOPTICON_SITE_LBL_JUPDATE_ALT_FIX')
             <div class="mt-3 mb-1 px-3">
-                <a class="btn btn-success w-100" role="button"
-                   data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=fixJoomlaCoreUpdateSite&id=%d&%s=1', $this->item->id, $token))">
-                    <span class="fa fa-wrench" aria-hidden="true"></span>
-                    @lang('PANOPTICON_SITE_LBL_JUPDATE_COREUPDATESITEFIX_BTN')
-                </a>
+                @if ($this->canRun)
+                    <a class="btn btn-success w-100" role="button"
+                       data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=fixJoomlaCoreUpdateSite&id=%d&%s=1', $this->item->id, $token))">
+                        <span class="fa fa-wrench" aria-hidden="true"></span>
+                        @lang('PANOPTICON_SITE_LBL_JUPDATE_COREUPDATESITEFIX_BTN')
+                    </a>
+                @endif
             </div>
         </div>
     @elseif ($this->siteConfig->get('core.canUpgrade', false))
@@ -301,11 +303,13 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
         @endif
 
         {{-- Button to reset the error (by removing the failed task) --}}
-        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
-           class="btn btn-primary" role="button">
-            <span class="fa fa-eraser" aria-hidden="true"></span>
-            @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
-        </a>
+        @if ($this->canRun)
+            <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
+               class="btn btn-primary" role="button">
+                <span class="fa fa-eraser" aria-hidden="true"></span>
+                @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
+            </a>
+        @endif
         {{-- Button to diagnose the failure with the Joomla Update Doctor --}}
         <a href="@route(sprintf('index.php?view=site&task=updateDoctor&id=%d&%s=1', $this->item->id, $token))"
            class="btn btn-outline-info" role="button">
@@ -319,17 +323,21 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
     @endif
 
     @if ($showScheduleButton)
-        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
-           class="btn btn-outline-warning" role="button">
-            <span class="fa fa-clock" aria-hidden="true"></span>
-            @sprintf('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_UPDATE', $this->escape($latestVersion))
-        </a>
+        @if ($this->canRun)
+            <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
+               class="btn btn-outline-warning" role="button">
+                <span class="fa fa-clock" aria-hidden="true"></span>
+                @sprintf('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_UPDATE', $this->escape($latestVersion))
+            </a>
+        @endif
     @elseif($showCancelScheduleButton)
-        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=unscheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
-           class="btn btn-outline-danger" role="button">
-            <span class="fa fa-cancel" aria-hidden="true"></span>
-            @lang('PANOPTICON_SITE_LBL_JUPDATE_UNSCHEDULE_UPDATE')
-        </a>
+        @if ($this->canRun)
+            <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=unscheduleJoomlaUpdate&id=%d&%s=1', $this->item->id, $token))"
+               class="btn btn-outline-danger" role="button">
+                <span class="fa fa-cancel" aria-hidden="true"></span>
+                @lang('PANOPTICON_SITE_LBL_JUPDATE_UNSCHEDULE_UPDATE')
+            </a>
+        @endif
     @endif
 @stop
 
@@ -364,11 +372,13 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
             <div class="mt-2 pt-3">
                 @if (!$this->joomlaUpdateRunState->isValidRefreshState())
                     <p>
-                        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&force=1&%s=1', $this->item->id, $token))"
-                           class="btn btn-outline-secondary" role="button">
-                            <span class="fa fa-clock" aria-hidden="true"></span>
-                            @sprintf('PANOPTICON_SITE_LBL_JUPDATE_BTN_REFRESH_CORE_PROMPT', $this->escape($latestVersion))
-                        </a>
+                        @if ($this->canRun)
+                            <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=scheduleJoomlaUpdate&id=%d&force=1&%s=1', $this->item->id, $token))"
+                               class="btn btn-outline-secondary" role="button">
+                                <span class="fa fa-clock" aria-hidden="true"></span>
+                                @sprintf('PANOPTICON_SITE_LBL_JUPDATE_BTN_REFRESH_CORE_PROMPT', $this->escape($latestVersion))
+                            </a>
+                        @endif
                     </p>
                 @endif
                 <p class="small text-muted">
@@ -419,11 +429,13 @@ $isSecurity               = $versionFamilyInfo?->security ?? null;
                     @endif
 
                     {{-- Button to reset the error (by removing the failed task) --}}
-                    <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
-                       class="btn btn-primary mt-3" role="button">
-                        <span class="fa fa-eraser" aria-hidden="true"></span>
-                        @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
-                    </a>
+                    @if ($this->canRun)
+                        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=site&task=clearUpdateScheduleError&id=%d&%s=1', $this->item->id, $token))"
+                           class="btn btn-primary mt-3" role="button">
+                            <span class="fa fa-eraser" aria-hidden="true"></span>
+                            @lang('PANOPTICON_SITE_LBL_JUPDATE_SCHEDULE_CLEAR_ERROR')
+                        </a>
+                    @endif
                     {{-- Button to diagnose the failure with the Joomla Update Doctor --}}
                     <a href="@route(sprintf('index.php?view=site&task=updateDoctor&id=%d&%s=1', $this->item->id, $token))"
                        class="btn btn-outline-info mt-3" role="button">

@@ -82,21 +82,25 @@ $lastFailure   = $this->coreChecksumsLastFailure;
         @endif
 
         <div class="d-flex flex-row gap-2">
-            <a href="@route(sprintf(
-                            'index.php?view=sites&task=coreChecksumsEnqueue&id=%d&%s=1',
-                            $this->item->getId(),
-                            $token
-                        ))"
-               data-pnp-ajax="action"
-               class="btn btn-primary btn-sm" role="button">
-                <span class="fa fa-play" aria-hidden="true"></span>
-                @lang('PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_RUN')
-            </a>
-            <a href="@route(sprintf('index.php?view=checksumtasks&site_id=%d&manual=0', $this->item->getId()))"
-               class="btn btn-secondary btn-sm" role="button">
-                <span class="fa fa-clock" aria-hidden="true"></span>
-                @lang('PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_SCHEDULE')
-            </a>
+            @if ($this->canRun)
+                <a href="@route(sprintf(
+                                'index.php?view=sites&task=coreChecksumsEnqueue&id=%d&%s=1',
+                                $this->item->getId(),
+                                $token
+                            ))"
+                   data-pnp-ajax="action"
+                   class="btn btn-primary btn-sm" role="button">
+                    <span class="fa fa-play" aria-hidden="true"></span>
+                    @lang('PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_RUN')
+                </a>
+            @endif
+            @if ($this->canRun)
+                <a href="@route(sprintf('index.php?view=checksumtasks&site_id=%d&manual=0', $this->item->getId()))"
+                   class="btn btn-secondary btn-sm" role="button">
+                    <span class="fa fa-clock" aria-hidden="true"></span>
+                    @lang('PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_SCHEDULE')
+                </a>
+            @endif
         </div>
     </div>
 </div>

@@ -123,6 +123,9 @@ class Html extends DataViewHtml
 	 */
 	protected bool $canEdit = false;
 
+	/** @var bool Can the user schedule updates, take backups, run scans etc. on this site? */
+	protected bool $canRun = false;
+
 	/**
 	 * May the current user run the Connection Doctor?
 	 *
@@ -266,6 +269,7 @@ class Html extends DataViewHtml
 		/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 		$this->item    = $this->getModel();
 		$this->canEdit = $this->item->canEdit();
+		$this->canRun  = $this->container->userManager->getUser()->authorise('panopticon.run', $this->item);
 
 		$this->addWikiHelpButton();
 
@@ -457,6 +461,7 @@ class Html extends DataViewHtml
 		/** @noinspection PhpFieldAssignmentTypeMismatchInspection */
 		$this->item             = $this->getModel();
 		$this->canEdit          = $this->item->canEdit();
+		$this->canRun           = $this->container->userManager->getUser()->authorise('panopticon.run', $this->item);
 		$this->siteConfig       = $this->item->getConfig();
 		$this->connectorVersion = $this->siteConfig->get('core.panopticon.version');
 		$this->connectorAPI     = $this->siteConfig->get('core.panopticon.api');
@@ -681,7 +686,11 @@ class Html extends DataViewHtml
 			);
 		}
 
-		$this->container->application->getDocument()->getToolbar()->addButton($dropdown);
+		// Everything in this menu manages scheduled tasks
+		if ($this->canRun)
+		{
+			$this->container->application->getDocument()->getToolbar()->addButton($dropdown);
+		}
 
 		if ($this->canEdit)
 		{
@@ -805,16 +814,19 @@ class Html extends DataViewHtml
 		$document->lang('PANOPTICON_SITE_LBL_AJAX_DONE');
 		$document->lang('PANOPTICON_APP_LBL_MESSAGE_CLOSE');
 
-		$document->addScriptOptions(
-			'akeebabackup', [
-				'enqueue' => $router->route(
-					sprintf(
-						'index.php?view=sites&task=akeebaBackupEnqueue&id=%d&%s=1', $this->item->id,
-						$this->container->session->getCsrfToken()->getValue()
-					)
-				),
-			]
-		);
+		if ($this->canRun)
+		{
+			$document->addScriptOptions(
+				'akeebabackup', [
+					'enqueue' => $router->route(
+						sprintf(
+							'index.php?view=sites&task=akeebaBackupEnqueue&id=%d&%s=1', $this->item->id,
+							$this->container->session->getCsrfToken()->getValue()
+						)
+					),
+				]
+			);
+		}
 
 		$document->addScriptOptions(
 			'panopticon.siteRefresh', [

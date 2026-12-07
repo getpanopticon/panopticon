@@ -75,15 +75,17 @@ $token   = $this->container->session->getCsrfToken()->getValue();
         @endif
 
         <div class="mt-3">
-            <a href="@route(sprintf(
-                            'index.php?view=sites&task=coreChecksumsEnqueue&id=%d&%s=1',
-                            $this->site->getId(),
-                            $token
-                        ))"
-               class="btn btn-primary" role="button">
-                <span class="fa fa-play" aria-hidden="true"></span>
-                @lang('PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_RUN')
-            </a>
+            @if ($this->canRun)
+                <a href="@route(sprintf(
+                                'index.php?view=sites&task=coreChecksumsEnqueue&id=%d&%s=1',
+                                $this->site->getId(),
+                                $token
+                            ))"
+                   class="btn btn-primary" role="button">
+                    <span class="fa fa-play" aria-hidden="true"></span>
+                    @lang('PANOPTICON_SITE_LBL_CORECHECKSUMS_BTN_RUN')
+                </a>
+            @endif
         </div>
     </div>
 </div>

@@ -26,6 +26,8 @@ class Html extends BaseHtmlView
 
 	public ?bool $lastStatus = null;
 
+	public bool $canRun = false;
+
 	public function onBeforeBrowse()
 	{
 		$this->addButton(
@@ -40,6 +42,8 @@ class Html extends BaseHtmlView
 			]
 		);
 		$this->setTitle($this->getLanguage()->text('PANOPTICON_CORECHECKSUMS_TITLE'));
+
+		$this->canRun = $this->container->userManager->getUser()->authorise('panopticon.run', $this->site);
 
 		/** @var Corechecksums $model */
 		$model = $this->getModel();

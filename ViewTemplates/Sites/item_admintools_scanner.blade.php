@@ -80,12 +80,14 @@ $token = $this->container->session->getCsrfToken()->getValue();
                     @plural('PANOPTICON_SITES_LBL_ADMINTOOLS_MANUAL_ERROR', $manualError)
                 </div>
                 <div>
-                    <a href="@route(sprintf('index.php?view=scannertasks&site_id=%d&manual=1', $this->item->getId()))"
-                       role="button" class="btn btn-sm btn-outline-info "
-                    >
-                        <span class="fa fa-list" aria-hidden="true"></span>
-                        @lang('PANOPTICON_SCANNERTASKS_LBL_VIEW_MANUAL')
-                    </a>
+                    @if ($this->canRun)
+                        <a href="@route(sprintf('index.php?view=scannertasks&site_id=%d&manual=1', $this->item->getId()))"
+                           role="button" class="btn btn-sm btn-outline-info "
+                        >
+                            <span class="fa fa-list" aria-hidden="true"></span>
+                            @lang('PANOPTICON_SCANNERTASKS_LBL_VIEW_MANUAL')
+                        </a>
+                    @endif
 
                     {{--
                     <a href=""
@@ -104,19 +106,23 @@ $token = $this->container->session->getCsrfToken()->getValue();
     <div class="row row-cols-lg-auto g-4 align-items-center mb-3 p-2">
     {{-- PHP File Change Scanner Schedule --}}
     <div class="col-12">
-        <a href="@route(sprintf('index.php?view=scannertasks&site_id=%d&manual=0', $this->item->getId()))"
-           role="button" class="btn btn-success">
-            <span class="fa fa-calendar-alt me-1" aria-hidden="true"></span>
-            @lang('PANOPTICON_SITES_LBL_ADMINTOOLS_SCHEDULE')
-        </a>
+        @if ($this->canRun)
+            <a href="@route(sprintf('index.php?view=scannertasks&site_id=%d&manual=0', $this->item->getId()))"
+               role="button" class="btn btn-success">
+                <span class="fa fa-calendar-alt me-1" aria-hidden="true"></span>
+                @lang('PANOPTICON_SITES_LBL_ADMINTOOLS_SCHEDULE')
+            </a>
+        @endif
     </div>
 
     <div class="col-12 flex-grow-1">
-        <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=sites&task=adminToolsEnqueue&id=%d&%s=1', $this->item->id,$this->container->session->getCsrfToken()->getValue()))"
-           class="btn btn-primary" role="button" id="adminToolsScanButton">
-            <span class="fa fa-play me-1" aria-hidden="true"></span>
-            @lang('PANOPTICON_SITES_LBL_ADMINTOOLS_STARTSCAN')
-        </a>
+        @if ($this->canRun)
+            <a data-pnp-ajax="action" href="@route(sprintf('index.php?view=sites&task=adminToolsEnqueue&id=%d&%s=1', $this->item->id,$this->container->session->getCsrfToken()->getValue()))"
+               class="btn btn-primary" role="button" id="adminToolsScanButton">
+                <span class="fa fa-play me-1" aria-hidden="true"></span>
+                @lang('PANOPTICON_SITES_LBL_ADMINTOOLS_STARTSCAN')
+            </a>
+        @endif
     </div>
 
     <div class="col-12">
