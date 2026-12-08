@@ -1,6 +1,7 @@
 <?php die(); ?>
 Akeeba Panopticon 2.6.0
 ================================================================================
+! Security release: fixes critical issues in earlier versions; update as soon as possible
 ! Upgraded to Guzzle 8: user_code making HTTP requests may need changes; HTTPS now needs TLS 1.2+
 ! Upgraded to PHPMailer 7 (security fixes): user_code or plugins which extend or inspect the mailer may need changes
 ! New permissions: Superuser, Self-serve, and Viewer or Manager groups; users and groups converted on upgrade [gh-1131]
